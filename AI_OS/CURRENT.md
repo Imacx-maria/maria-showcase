@@ -16,12 +16,13 @@ assembled and judged. Sequence: apps, sites, Awwwards, then the jet and the logo
 ## Known Working Behavior
 
 - The mark exists as vector in `assets/logo/` (three SVGs), checked against the source PNG: every inked pixel within one pixel (`assets/logo/README.md`).
+- The jet exists as a scripted Blender 5.3 model with its closing shot (`3d/jet/README.md`): 270 frames, 1920x1080, 30 fps, preview `3d/jet/shot/jet-hero-preview.mp4`. Cycles renders on the GPU through HIP (RX 7600 XT), about 23 s a frame.
 
 ## Known Broken Or Unproven Behavior
 
-- No visual system, no clips, no jet model yet.
+- No visual system, no clips yet.
 - MUSEU in the lockup is the least certain part of the vector (two-pixel strokes in the source); Maria's eye decides.
-- Blender 5.3 is installed on gpu; the GPU render device is not yet confirmed.
+- The jet shot has been checked as paused frames and frame-to-frame differences, not yet watched by Maria.
 
 ## Verified Facts For On-Screen Use (2026-12-04)
 
@@ -51,9 +52,14 @@ head-on, tail-on, top, underside, and any dimensioned three-view drawing.
 
 Jet: Bombardier Global Express XRS, LX-GOL. Livery "Carboneum" by Happy Design. The mark sits
 port side, forward of the door: black stencil letters, gold stroke on the 7, no "MUSEU".
+Measured on the door close-up for the model: cap height 0.248 m, 71 mm ahead of the door
+outline, pinstripe pitch 0.13 m. The port-side photo of October 2026 shows the mark about
+0.26 m higher and smaller; the model follows the close-up and photo 09. The figure aft of
+the door is in the model as a plain dark figure with no number; it is on screen, small, until
+the camera passes it at about 6 s, and out of frame for the last 3 s.
 
 ## Next Safe Action
 
 The visual system (`brand/`) and one pilot clip taken to finished quality, so Maria can judge
-the look before the other clips are built. In parallel, the jet: block the airframe in Blender
-from the reference set and match it against file 12 (port side) and the door close-up.
+the look before the other clips are built. The jet: Maria watches `3d/jet/shot/jet-hero-preview.mp4`
+and decides whether the figure aft of the door stays in frame.

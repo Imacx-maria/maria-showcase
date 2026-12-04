@@ -13,7 +13,7 @@ the curved skin at true size.
 BLENDER="C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
 "%BLENDER%" --background --python 3d/jet/build.py                      # writes 3d/jet/jet.blend
 "%BLENDER%" --background 3d/jet/jet.blend --python 3d/jet/render_hero.py -- --samples 256
-ffmpeg -framerate 30 -i 3d/jet/frames/jet_%04d.png -c:v libx264 -crf 14 -pix_fmt yuv420p 3d/jet/out/jet-hero-preview.mp4
+ffmpeg -framerate 30 -i 3d/jet/frames/jet_%04d.png -c:v libx264 -crf 14 -pix_fmt yuv420p 3d/jet/shot/jet-hero-preview.mp4
 ```
 
 `render_hero.py` skips frames that exist, so an interrupted render resumes. Frames are 16-bit
@@ -30,7 +30,7 @@ PNG, 1920x1080, 270 of them at 30 fps, in `3d/jet/frames/` (git-ignored).
 | `jetlib/scene.py` | Cycles setup and the cameras matched to the reference photos (`cameras.json`). |
 | `jetlib/hero.py` | The closing shot: apron, lights, camera move, the wash that arrives on the mark, bloom. |
 | `tools/` | Checks: `check.sh` and `compare.py` (overlay on a photo), `gridpair.py` (photo and render under one pixel grid), `fitcam.py` (camera fit from `camera_points.json`), `shots.py` and `contact.py` (test frames and sheets), `flicker.py` (consecutive-frame difference). |
-| `out/` | The preview video and the contact sheet. |
+| `shot/` | The preview video and the contact sheet. |
 
 ## Checking against the photos
 
