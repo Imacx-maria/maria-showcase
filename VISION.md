@@ -56,5 +56,4 @@ would be embarrassed to show.
 ## Open
 
 - [open] Music and sound: source and licence.
-- [open] Aresta Online is client work: confirm it can be shown.
 - [open] Where Grok appears on screen beyond the fleet beat.
