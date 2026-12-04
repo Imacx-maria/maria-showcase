@@ -5,12 +5,14 @@ Last updated: 2026-12-04
 ## Active Goal
 
 Build the assets and one standalone clip per project, dramatic and AAA, so the film can be
-assembled and judged. Sequence: apps, sites, Awwwards, then the jet and the logo.
+assembled and judged. Sequence: apps, sites, Awwwards, then the jet and the logo. Maria asked to
+try the art direction on one clip: the pilot is the IMACX site clip.
 
 ## Active Branch / Deployment / Workspace
 
 - Repo/workspace: `D:\Projects\maria-showcase` (gpu, `IMACX-GPU`)
-- Branch: `claude/visual-system-first-look` (style frames, waiting on Maria's eye); `main` holds the setup and the logo
+- Branch: `claude/visual-system-first-look` (style frames, video package, pilot clip; waiting on Maria's eye); `main` holds the setup and the logo
+- Jet: its own thread and worktree, branch `claude/jet-model`, writes only under `3d/jet/`
 - Deployment/proof URL: n/a (no Vercel page yet)
 
 ## Known Working Behavior
@@ -19,11 +21,16 @@ assembled and judged. Sequence: apps, sites, Awwwards, then the jet and the logo
 - Visual system, first look: `brand/tokens.css` (Archivo and Space Mono, Maria's own pair from the IMACX site; ink `#0a0a0a`, paper `#f4f2ee`, the mark's gold; the stroke of the 7 at 25.1 degrees as the recurring shape and the cut between clips). Two style frames in `brand/styleframes/`.
 - The mark exists as vector in `assets/logo/` (three SVGs), checked against the source PNG: every inked pixel within one pixel (`assets/logo/README.md`).
 
+- Video package `video/` (Remotion 4.0.539, React 19, pnpm): `pnpm typecheck` clean; `ImacxSite` renders to 1920x1080, 30 fps, H.264.
+- Pilot clip v1: `video/out/imacx-site-v1.mp4` (8 s, local, git-ignored). Beats: gold slant wipe, the site's intro film, hero, the F1 assembling on scroll, stage opens to the full-frame statement, wipe to ink.
+- Site footage is filmed frame by frame on a virtual clock (`video/scripts/capture-scroll.mjs`; takes for this clip: `video/scripts/capture-imacx-site.sh`). Stills sheet for any composition: `bash video/scripts/stills.sh <Id> <cols> <frames...>`.
+
 ## Known Broken Or Unproven Behavior
 
-- No visual system, no clips, no jet model yet.
+- One clip only; no jet model yet; no music or sound.
+- The pilot is silent and has not been seen by Maria. Its counter ("03 / 08") is a placeholder until the clip list is final.
 - MUSEU in the lockup is the least certain part of the vector (two-pixel strokes in the source); Maria's eye decides.
-- The style frames are a first look, not approved: Maria has not judged them yet.
+- The look is not approved: Maria asked to try it on one clip and has not judged the result. The clip layout differs from the style frames (footage left, title right; see DECISIONS).
 
 ## Verified Facts For On-Screen Use (2026-12-04)
 
@@ -63,7 +70,6 @@ port side, forward of the door: black stencil letters, gold stroke on the 7, no 
 
 ## Next Safe Action
 
-Maria judges the style frames (`brand/styleframes/styleframes-sheet.png`). On her yes, or with
-her changes, build the video package and the IMACX site clip as the pilot, taken to finished
-quality, before the other clips. In parallel, the jet: block the airframe in Blender
-from the reference set and match it against file 12 (port side) and the door close-up.
+Maria judges the pilot (`video/out/imacx-site-v1.mp4`). On her yes, or with her changes, build
+the app clips next in the same system (App V2 and IMACX Desk, on demo data), then Girly Things
+and Aresta Online (Maria: can be shown). The jet runs in its own thread.
