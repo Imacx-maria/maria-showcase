@@ -161,7 +161,7 @@ def fuselage_stations():
 
 def stripe_top_z(x):
     """Height where the pinstripes start: the window sill aft, dropping to the nose tip."""
-    return 2.78 - 0.68 * np.exp(-np.asarray(x, dtype=float) / 1.05)
+    return 2.845 - 0.81 * np.exp(-np.asarray(x, dtype=float) / 1.03)
 
 
 # Wing-body fairing: a canoe under the centre section (photo 12: lowest point 0.88 m).
@@ -273,6 +273,6 @@ MAIN_GEAR_Y = 2.03       # half of the 4.06 m track
 NOSE_WHEEL_R, MAIN_WHEEL_R = 0.268, 0.470
 
 # --- windows ----------------------------------------------------------------------------
-WINDOW_X0, WINDOW_PITCH, WINDOW_Z = 5.825, 0.819, 3.01
+WINDOW_X0, WINDOW_PITCH, WINDOW_Z = 5.825, 0.819, 3.045
 WINDOW_W, WINDOW_H = 0.285, 0.405
 N_WINDOWS_PORT, N_WINDOWS_STBD = 13, 14

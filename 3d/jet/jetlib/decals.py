@@ -22,14 +22,14 @@ PAINT_OFFSET = 0.0004
 
 # Placement of the mark (door close-up and photo 09). Cap height in metres, the station of the
 # gold stroke's upper right corner, and the height of the letters' baseline.
-MARK_CAP_H = 0.222
-MARK_RIGHT_X = 4.195
+MARK_CAP_H = 0.248
+MARK_RIGHT_X = 4.130
 MARK_BASE_Z = 2.920
 SVG_CAP, SVG_BASE, SVG_RIGHT = 124.0, 261.0, 335.01
 
-DOOR_X0, DOOR_X1 = 4.175, 5.165
+DOOR_X0, DOOR_X1 = 4.201, 5.133
 DOOR_Z0, DOOR_Z1 = 1.72, 3.78
-DOOR_STROKE = 0.045
+DOOR_STROKE = 0.052
 Z_EQ = g.Z_TOP - g.R_FUS
 
 
@@ -237,7 +237,8 @@ def build_mark():
                            (SVG_BASE - lp[:, 1]) * k], axis=1) for lp in loops]
         verts, faces = fill_mesh(local, cell=0.008)
         material = "mark_gold" if fill == "#867747" else "mark_black"
-        objs.append(decal("mark_" + material.split("_")[1], verts, faces, material, z_ref=MARK_BASE_Z))
+        objs.append(decal("mark_" + material.split("_")[1], verts, faces, material, z_ref=MARK_BASE_Z,
+                          offset=PAINT_OFFSET * 1.5))
     return objs
 
 
@@ -258,7 +259,7 @@ def _figure_outline():
     return loop
 
 
-def build_figure(height=0.52, x_centre=5.400, z_feet=2.81):
+def build_figure(height=0.554, x_centre=5.400, z_feet=2.827):
     loop = _figure_outline() * height
     loop[:, 0] += x_centre
     if not _ccw(loop, range(len(loop))):
@@ -276,10 +277,10 @@ def build_door():
     outline = rounded_rect(DOOR_X0 + h, v0 + h, DOOR_X1 - h, v1 - h, 0.13)
     verts, faces = stroke_mesh(outline, DOOR_STROKE, closed=True)
     objs.append(decal("door_outline", verts, faces, "silver_paint", z_ref=Z_EQ))
-    # honeycomb: flat-topped hexagons on the upper half, fading out toward the sill line
-    rad, line = 0.058, 0.0042
+    # honeycomb: flat-topped hexagons on the upper half, down to just above the pinstripes
+    rad, line = 0.065, 0.0070
     x_in0, x_in1 = DOOR_X0 + DOOR_STROKE + 0.012, DOOR_X1 - DOOR_STROKE - 0.012
-    v_top, v_low = v1 - DOOR_STROKE - 0.012, 0.02
+    v_top, v_low = v1 - DOOR_STROKE - 0.012, 0.075
     corner_r = 0.13 - DOOR_STROKE
 
     def inside(p):
@@ -313,14 +314,14 @@ def build_door():
                 vs, fs = stroke_mesh(np.array(run), line, step=0.006)
                 all_v.append(vs)
                 all_f += [tuple(i + base for i in fc) for fc in fs]
-                fade.append(np.clip((vs[:, 1] - v_low) / 0.14, 0, 1) * 0.62)
+                fade.append(np.full(len(vs), 0.85))
                 base += len(vs)
             run = []
     objs.append(decal("door_honeycomb", np.concatenate(all_v), all_f, "silver_fade", z_ref=Z_EQ,
                       fade=np.concatenate(fade)))
     # the small viewing port and the handle recess, as fine outlines
     zc = Z_EQ
-    for name, cx, cz, w, hh, r, lw in (("door_port", 4.72, 3.33, 0.11, 0.11, 0.03, 0.005),
+    for name, cx, cz, w, hh, r, lw in (("door_port", 4.677, 3.262, 0.20, 0.20, 0.05, 0.006),
                                        ("door_handle", 4.56, 1.99, 0.14, 0.25, 0.035, 0.007)):
         cv = f.s_of_z(cx, cz)
         path = rounded_rect(cx - w / 2, cv - hh / 2, cx + w / 2, cv + hh / 2, r)
@@ -328,7 +329,7 @@ def build_door():
         objs.append(decal(name, verts, faces, "silver_fade", z_ref=zc, offset=PAINT_OFFSET * 1.5,
                           fade=np.full(len(verts), 0.6)))
     # nose-gear door outline low on the nose
-    path = rounded_rect(2.11 - 0.19, -0.16, 2.11 + 0.19, 0.16, 0.085)
+    path = rounded_rect(2.115 - 0.177, -0.235, 2.115 + 0.177, 0.235, 0.11)
     verts, faces = stroke_mesh(path, 0.012, closed=True, step=0.005)
     objs.append(decal("nosegear_outline", verts, faces, "silver_paint", z_ref=1.84))
     return objs
@@ -350,7 +351,7 @@ def build_cabin_windows():
             bez_f += [tuple(k + sum(len(a) for a in bez_v) for k in f) for f in faces]
             bez_v.append(verts)
         tag = "port" if side < 0 else "stbd"
-        objs.append(decal(f"windows_glass_{tag}", np.concatenate(glass_v), glass_f, "glass",
+        objs.append(decal(f"windows_glass_{tag}", np.concatenate(glass_v), glass_f, "cabin_glass",
                           z_ref=g.WINDOW_Z, mirror=side > 0))
         objs.append(decal(f"windows_bezel_{tag}", np.concatenate(bez_v), bez_f, "bezel",
                           z_ref=g.WINDOW_Z, offset=0.0012, mirror=side > 0, thickness=0.0018))
@@ -399,7 +400,7 @@ def build_cockpit_glazing():
         tag = "stbd" if mirror else "port"
         objs.append(_level_patch(f"glazing_frame_{tag}", GLAZE_Z0 - fr, GLAZE_Z1 + fr,
                                  lambda z: _level_x(z, 0.0), lambda z: GLAZE_X_AFT + fr,
-                                 "bezel", 0.0008, mirror, nz=30, nx=90))
+                                 "cockpit_frame", 0.0008, mirror, nz=30, nx=90))
         objs.append(_level_patch(f"windshield_{tag}", GLAZE_Z0, GLAZE_Z1,
                                  lambda z: _level_x(z, 0.045), lambda z: _b_post(z) - 0.028,
                                  "glass", 0.0018, mirror))
