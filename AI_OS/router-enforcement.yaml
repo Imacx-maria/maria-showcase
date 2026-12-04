@@ -1,0 +1,22 @@
+phase: soft-block
+
+hot_path:
+  - ../VISION.md
+  - ENTRY.md
+  - CURRENT.md
+
+triggered:
+  decisions:
+    - DECISIONS.md
+  memory_lookup:
+    - MEMORY_INDEX.md
+  handoff_recovery:
+    - HANDOFF_INDEX.md
+  audit_continuation:
+    - AUDITS/
+
+do_not_read_by_default:
+  - HANDOFFS/
+  - RUNS/
+  - AUDITS/
+  - _archive/

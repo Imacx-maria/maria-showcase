@@ -1,0 +1,26 @@
+config_version = "0"
+
+# Generated, vendored and build output is not lint material.
+exclude_patterns = [
+  "**/node_modules/**",
+  "**/dist/**",
+  "**/build/**",
+  "**/target/**",
+  "**/vendor/**",
+  "**/generated/**",
+  "**/*.min.*",
+  "**/*.d.ts",
+]
+
+[[source]]
+name = "default"
+default = true
+
+[[plugin]]
+name = "shellcheck"
+
+[[plugin]]
+name = "trufflehog"
+
+[[plugin]]
+name = "osv-scanner"

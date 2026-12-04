@@ -1,0 +1,30 @@
+# AI_OS: only the core is committed, the same on every machine; everything else
+# stays local. Contract: <ai-brain>/shared/ai-os-core.md
+/AI_OS/*
+!/AI_OS/AGENTS.md
+!/AI_OS/BOOT.md
+!/AI_OS/ENTRY.md
+!/AI_OS/CURRENT.md
+!/AI_OS/VISION.md
+!/AI_OS/EXECUTION_CONTRACT.md
+!/AI_OS/DECISIONS.md
+!/AI_OS/DECISIONS.index.md
+!/AI_OS/AI_DECISION_LOG.md
+!/AI_OS/LESSONS.md
+!/AI_OS/MEMORY_INDEX.md
+!/AI_OS/HANDOFF_INDEX.md
+!/AI_OS/DOCS_INDEX.md
+!/AI_OS/router-enforcement.yaml
+!/AI_OS/FOLLOWUPS/
+/AI_OS/FOLLOWUPS/*
+!/AI_OS/FOLLOWUPS/*.md
+
+# Build output and heavy working files
+node_modules/
+dist/
+out/
+*.blend1
+/captures/raw/
+/3d/**/cache/
+# Third-party reference photos: used for modelling only, never published
+/refs/jet/

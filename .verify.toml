@@ -1,0 +1,8 @@
+# Steps for `python3 scripts/verify.py`. Contract: <ai-brain>/shared/project-gates.md
+
+# Lint the code this branch changed; qlty runs the plugins in .qlty/qlty.toml.
+[[step]]
+name = "lint"
+run = "qlty check --no-fix --upstream {base}"
+
+# No tests found yet. Add a `tests` step when this project has them.
