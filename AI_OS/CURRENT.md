@@ -10,18 +10,20 @@ assembled and judged. Sequence: apps, sites, Awwwards, then the jet and the logo
 ## Active Branch / Deployment / Workspace
 
 - Repo/workspace: `D:\Projects\maria-showcase` (gpu, `IMACX-GPU`)
-- Branch: `main`
+- Branch: `claude/visual-system-first-look` (style frames, waiting on Maria's eye); `main` holds the setup and the logo
 - Deployment/proof URL: n/a (no Vercel page yet)
 
 ## Known Working Behavior
 
+- Blender 5.3.0 on gpu renders on the GPU: Cycles lists `AMD Radeon RX 7600 XT [HIP]` (`3d/jet/scripts/probe_devices.py`); no OptiX or CUDA device.
+- Visual system, first look: `brand/tokens.css` (Archivo and Space Mono, Maria's own pair from the IMACX site; ink `#0a0a0a`, paper `#f4f2ee`, the mark's gold; the stroke of the 7 at 25.1 degrees as the recurring shape and the cut between clips). Two style frames in `brand/styleframes/`.
 - The mark exists as vector in `assets/logo/` (three SVGs), checked against the source PNG: every inked pixel within one pixel (`assets/logo/README.md`).
 
 ## Known Broken Or Unproven Behavior
 
 - No visual system, no clips, no jet model yet.
 - MUSEU in the lockup is the least certain part of the vector (two-pixel strokes in the source); Maria's eye decides.
-- Blender 5.3 is installed on gpu; the GPU render device is not yet confirmed.
+- The style frames are a first look, not approved: Maria has not judged them yet.
 
 ## Verified Facts For On-Screen Use (2026-12-04)
 
@@ -49,11 +51,19 @@ sits between the cockpit side window and the door; the silhouette is aft of the 
 carry "LX-GOL" in faint grey; the starboard side shows no mark (one frame only). Missing:
 head-on, tail-on, top, underside, and any dimensioned three-view drawing.
 
+Filming on demo data, routes found but not yet tried: App V2 keeps prototype pages with their own
+data files at its repo root (`Dashboard.html`, `assets/*-data.js`); IMACX Desk has a standalone UI
+(`ui/IMACX Desk.html`) and `tests/fixtures`.
+
+Film format, taken from the earlier Remotion project (`imacx-tutoriais-video`): 1920x1080, 30 fps,
+H.264, one composition driven by JSON props.
+
 Jet: Bombardier Global Express XRS, LX-GOL. Livery "Carboneum" by Happy Design. The mark sits
 port side, forward of the door: black stencil letters, gold stroke on the 7, no "MUSEU".
 
 ## Next Safe Action
 
-The visual system (`brand/`) and one pilot clip taken to finished quality, so Maria can judge
-the look before the other clips are built. In parallel, the jet: block the airframe in Blender
+Maria judges the style frames (`brand/styleframes/styleframes-sheet.png`). On her yes, or with
+her changes, build the video package and the IMACX site clip as the pilot, taken to finished
+quality, before the other clips. In parallel, the jet: block the airframe in Blender
 from the reference set and match it against file 12 (port side) and the door close-up.

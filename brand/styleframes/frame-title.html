@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Style frame: project title card</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  .name { position: absolute; left: var(--margin); bottom: 150px; font: 900 232px/0.86 var(--display); font-stretch: 125%; letter-spacing: -0.035em; text-transform: uppercase; }
+  .name span { display: block; }
+  .name .thin { font-weight: 200; }
+  .line { position: absolute; left: var(--margin); bottom: 72px; width: 900px; font: 400 30px/1.3 var(--display); font-stretch: 100%; color: var(--paper-dim); }
+  .sheet { position: absolute; right: var(--margin); bottom: 72px; width: 520px; }
+  .stroke { left: 1010px; width: 560px; --w: 54px; }
+</style>
+<div class="frame">
+  <div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="top"><span class="label"><b>Maria Martins</b> &nbsp;/&nbsp; what I build</span><span class="label"><b>01</b> / 08</span></div>
+  <div class="stroke"></div>
+  <h1 class="name"><span>Imacx</span><span class="thin">App V2</span></h1>
+  <p class="line">Production management for a print and display factory. Rebuilt from zero, running in production.</p>
+  <dl class="sheet">
+    <div class="kv"><dt>Stack</dt><dd>Next.js 16 · React 19<br>TypeScript · Supabase</dd></div>
+    <div class="kv"><dt>Tests</dt><dd>Vitest · Playwright</dd></div>
+    <div class="kv"><dt>Commits</dt><dd class="num">1,630</dd></div>
+    <div class="kv"><dt>Since</dt><dd>June 2026</dd></div>
+  </dl>
+</div>

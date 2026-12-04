@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Style frame: capture with lower-third</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  .stage { position: absolute; inset: 0; perspective: 2400px; clip-path: polygon(1240px 0, 100% 0, 100% 100%, 734px 100%); }
+  .shot { position: absolute; left: 600px; top: 70px; width: 1500px; height: 844px;
+    transform: rotateY(-17deg) rotateX(5deg) rotateZ(-1.2deg); transform-origin: 40% 50%;
+    background: #000 url("capture-imacx-site.png") center / cover; border: 1px solid #f4f2ee3d;
+    box-shadow: -60px 70px 120px #000c, 0 0 0 1px #0008; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(0deg, var(--ink) 0, #0a0a0a00 22%); clip-path: polygon(1240px 0, 100% 0, 100% 100%, 734px 100%); }
+  .stroke { left: 722px; width: 518px; --w: 12px; }
+  .lower { position: absolute; left: var(--margin); bottom: 72px; width: 760px; }
+  .lower h2 { font: 900 124px/0.88 var(--display); font-stretch: 125%; letter-spacing: -0.03em; text-transform: uppercase; }
+  .lower h2 .thin { font-weight: 200; }
+  .lower p { margin: 22px 0 26px; font: 400 26px/1.3 var(--display); color: var(--paper-dim); width: 600px; }
+  .chips { display: flex; gap: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); width: max-content; }
+  .chips span { font: 400 15px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; padding: 16px 22px; color: var(--paper); border-right: 1px solid var(--rule); }
+  .chips span:first-child { padding-left: 0; }
+  .chips span:last-child { border-right: 0; color: var(--gold-lit); }
+</style>
+<div class="frame">
+  <div class="stage"><div class="shot"></div></div>
+  <div class="shade"></div>
+  <div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="stroke"></div>
+  <div class="top"><span class="label"><b>Maria Martins</b> &nbsp;/&nbsp; what I build &nbsp;/&nbsp; <b>03</b> / 08</span></div>
+  <div class="lower">
+    <h2>Imacx <span class="thin">site</span></h2>
+    <p>A factory that builds what others refuse, told as a hand-drawn race.</p>
+    <div class="chips"><span>HTML</span><span>GSAP</span><span>ScrollTrigger</span><span>Lenis</span><span>220 commits</span></div>
+  </div>
+</div>

@@ -7,7 +7,7 @@ Opened 2026-12-04. Delete when the run closes.
 
 ## Assets
 - [x] The mark as vector (`assets/logo/`), overlay-checked against the source PNG
-- [ ] Visual system: type, colour, motion rules, lower-third (`brand/`)
+- [ ] Visual system (`brand/`): tokens and two style frames done; waits on Maria's eye; motion rules still to write
 - [x] Jet reference set: 14 photos in `refs/jet/web/` with `MANIFEST.md` (local only)
 - [ ] Jet model in Blender (`3d/jet/`): airframe, livery, the mark, hero camera move
 - [ ] Video package (`video/`), Remotion like `imacx-tutoriais-video`

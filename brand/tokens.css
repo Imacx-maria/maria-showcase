@@ -1,0 +1,50 @@
+/* The film's visual system. Type and neutrals are Maria's own (the IMACX site uses the same
+   Archivo + Space Mono pair on #0a0a0a / #f4f2ee). The one accent is the gold of the CR7 mark,
+   and the one recurring shape is the mark's stroke: a bar leaning 25.1 degrees from vertical. */
+@font-face { font-family: "Archivo"; src: url("fonts/Archivo-Variable.ttf"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: "Space Mono"; src: url("fonts/SpaceMono-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Space Mono"; src: url("fonts/SpaceMono-Bold.ttf"); font-weight: 700; }
+
+:root {
+  --ink: #0a0a0a;
+  --ink-2: #141414;
+  --paper: #f4f2ee;
+  --paper-dim: #f4f2eec2;
+  --mute: #9a968f;
+  --rule: #f4f2ee2e;
+  --gold: #867747;
+  --gold-lit: #b3a06a;
+
+  --display: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "Space Mono", ui-monospace, monospace;
+
+  --slant: 25.1deg;        /* the stroke of the 7 */
+  --slope: 0.4686;         /* horizontal run per unit of height */
+  --frame-w: 1920px;
+  --frame-h: 1080px;
+  --margin: 72px;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html, body { background: var(--ink); }
+.frame {
+  position: relative; width: var(--frame-w); height: var(--frame-h); overflow: hidden;
+  background: var(--ink); color: var(--paper); font-family: var(--display);
+}
+.grid { position: absolute; inset: 0 var(--margin); display: grid; grid-template-columns: repeat(12, 1fr); pointer-events: none; }
+.grid i { border-left: 1px solid #f4f2ee0d; }
+.grid i:last-child { border-right: 1px solid #f4f2ee0d; }
+
+.label { font: 400 15px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
+.label b { font-weight: 700; color: var(--paper); }
+.top { position: absolute; top: 56px; left: var(--margin); right: var(--margin); display: flex; justify-content: space-between; }
+
+/* the stroke: a bar with the mark's slant, used as accent and as the cut between clips */
+.stroke { position: absolute; top: 0; height: 100%; background: var(--gold);
+  clip-path: polygon(calc(100% - var(--w)) 0, 100% 0, var(--w) 100%, 0 100%); }
+
+.kv { display: grid; grid-template-columns: 150px 1fr; gap: 0 24px; padding: 18px 0; border-top: 1px solid var(--rule); align-items: baseline; }
+.kv:last-child { border-bottom: 1px solid var(--rule); }
+.kv dt { font: 400 14px/1.2 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
+.kv dd { font: 500 26px/1.25 var(--display); font-stretch: 100%; color: var(--paper); }
+.kv dd.num { font: 800 54px/1 var(--display); font-stretch: 125%; letter-spacing: -0.02em; }
