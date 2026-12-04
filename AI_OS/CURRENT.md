@@ -6,12 +6,13 @@ Last updated: 2026-12-04
 
 Build the assets and one standalone clip per project, dramatic and AAA, so the film can be
 assembled and judged. Sequence: apps, sites, Awwwards, then the jet and the logo. Maria asked to
-try the art direction on one clip: the pilot is the IMACX site clip.
+try the art direction on one clip. She rejected the first pilot as PowerPoint and set two
+concepts: the film as a book, and a Swiss data piece for the GitHub numbers.
 
 ## Active Branch / Deployment / Workspace
 
 - Repo/workspace: `D:\Projects\maria-showcase` (gpu, `IMACX-GPU`)
-- Branch: `claude/visual-system-first-look` (style frames, video package, pilot clip; waiting on Maria's eye); `main` holds the setup and the logo
+- Branch: `claude/visual-system-first-look` (style frames, video package, book and GitHub pilots; waiting on Maria's eye); `main` holds the setup and the logo
 - Jet: its own thread and worktree, branch `claude/jet-model`, writes only under `3d/jet/`
 - Deployment/proof URL: n/a (no Vercel page yet)
 
@@ -21,16 +22,19 @@ try the art direction on one clip: the pilot is the IMACX site clip.
 - Visual system, first look: `brand/tokens.css` (Archivo and Space Mono, Maria's own pair from the IMACX site; ink `#0a0a0a`, paper `#f4f2ee`, the mark's gold; the stroke of the 7 at 25.1 degrees as the recurring shape and the cut between clips). Two style frames in `brand/styleframes/`.
 - The mark exists as vector in `assets/logo/` (three SVGs), checked against the source PNG: every inked pixel within one pixel (`assets/logo/README.md`).
 
-- Video package `video/` (Remotion 4.0.539, React 19, pnpm): `pnpm typecheck` clean; `ImacxSite` renders to 1920x1080, 30 fps, H.264.
-- Pilot clip v1: `video/out/imacx-site-v1.mp4` (8 s, local, git-ignored). Beats: gold slant wipe, the site's intro film, hero, the F1 assembling on scroll, stage opens to the full-frame statement, wipe to ink.
-- Site footage is filmed frame by frame on a virtual clock (`video/scripts/capture-scroll.mjs`; takes for this clip: `video/scripts/capture-imacx-site.sh`). Stills sheet for any composition: `bash video/scripts/stills.sh <Id> <cols> <frames...>`.
+- Video package `video/` (Remotion 4.0.539, React 19, three.js, pnpm): `pnpm typecheck` clean; renders 1920x1080, 30 fps, H.264. WebGL needs ANGLE (`video/remotion.config.ts`).
+- Book pilot v1: `video/out/book-pilot-v1.mp4` (14.7 s, local, git-ignored), composition `BookPilot`. Beats: the book rises under "Maria Martins"; cover spread "Dev / & Creative"; page turn to the race film and the IMACX title page; page turn to the site as a double-page plate; camera down into the plate, full frame, the F1 assembles and the statement lands; back out; page turn to the "App / V2" opener.
+- The book is real 3D (`video/src/book/`): sheets bend as they turn (`sheet.ts`), pages are textures drawn per frame from baked page designs and footage frames (`BookScene.tsx`), with cast shadows. Printed pages are designed in HTML (`Pages.tsx`) and baked with `bash video/scripts/bake-pages.sh`.
+- GitHub year v1: `video/out/github-year-v1.mp4` (8.3 s), composition `GithubYear`: one tick per day on a dial, a hand sweeping the year, the total counting up to 7,039, then a technical sheet. Data: `video/src/data/github-2026.json`, read from the GitHub API on 2026-12-04 (7,039 contributions, 184 active days of 338, streak 47 and running, busiest day 373 on 22 Oct).
+- Site footage is filmed frame by frame on a virtual clock (`video/scripts/capture-scroll.mjs`; takes for the IMACX site: `video/scripts/capture-imacx-site.sh`). Stills sheet for any composition: `bash video/scripts/stills.sh <Id> <cols> <frames...>`.
+- First look `ImacxSite` (slant wipe, lower-third) is kept in the code but superseded: Maria rejected it.
 
 ## Known Broken Or Unproven Behavior
 
-- One clip only; no jet model yet; no music or sound.
-- The pilot is silent and has not been seen by Maria. Its counter ("03 / 08") is a placeholder until the clip list is final.
+- Two pilots only (book, GitHub year); no jet model yet; no music or sound. Neither has been seen by Maria.
+- Page copy is placeholder where it is not a verified fact: "The system the factory runs on." (App page) and the folio numbers.
 - MUSEU in the lockup is the least certain part of the vector (two-pixel strokes in the source); Maria's eye decides.
-- The look is not approved: Maria asked to try it on one clip and has not judged the result. The clip layout differs from the style frames (footage left, title right; see DECISIONS).
+- The look is not approved. `brand/tokens.css` and the style frames describe the rejected first look; they are not updated to the book yet.
 
 ## Verified Facts For On-Screen Use (2026-12-04)
 
@@ -70,6 +74,7 @@ port side, forward of the door: black stencil letters, gold stroke on the 7, no 
 
 ## Next Safe Action
 
-Maria judges the pilot (`video/out/imacx-site-v1.mp4`). On her yes, or with her changes, build
-the app clips next in the same system (App V2 and IMACX Desk, on demo data), then Girly Things
-and Aresta Online (Maria: can be shown). The jet runs in its own thread.
+Maria judges the two pilots (`video/out/book-pilot-v1.mp4`, `video/out/github-year-v1.mp4`). On
+her yes, or with her changes: more creative separator pages, then the app chapters in the book
+(App V2 and IMACX Desk, on demo data), then Girly Things and Aresta Online (Maria: can be shown).
+The jet runs in its own thread.

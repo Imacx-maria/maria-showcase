@@ -30,6 +30,7 @@ out/
 /refs/jet/
 # Site and app footage (regenerable, see video/scripts/) and render scratch
 /video/public/captures/
+/video/public/book/
 /video/work/
 __pycache__/
 *.pyc

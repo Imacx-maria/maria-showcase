@@ -12,6 +12,7 @@ export const C = {
 export const F = {
   display: '"Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif',
   mono: '"Space Mono", ui-monospace, monospace',
+  serif: '"Newsreader", "Times New Roman", serif',
 } as const;
 
 export const W = 1920;
@@ -22,3 +23,14 @@ export const MARGIN = 72;
 export const SLOPE = 0.4686;
 /** How far the slant travels across the full frame height. */
 export const RUN = H * SLOPE;
+
+/** The book: page colours match the IMACX site's own paper and ink, so footage sits on the page without a seam. */
+export const BOOK = {
+  paper: "#f3f2ed",
+  ink: "#141414",
+  /** Page size in scene units (one unit is one pixel when the camera is at rest). */
+  pageW: 600,
+  pageH: 800,
+  /** Page textures are drawn at this multiple of the page size. */
+  texScale: 2,
+} as const;

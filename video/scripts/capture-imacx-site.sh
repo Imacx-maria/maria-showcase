@@ -9,6 +9,8 @@ site="${1:-D:/Projects/Imacx/imacx-homepage}"
 dest="public/captures/imacx-site"
 mkdir -p "$dest"
 cp "$site/assets/intro/intro-1080.mp4" "$dest/intro.mp4"
+mkdir -p "$dest/intro"
+ffmpeg -loglevel error -y -i "$dest/intro.mp4" -q:v 2 -start_number 0 "$dest/intro/f%05d.jpg"
 take() { # name, then the capture-scroll arguments
   local name="$1"; shift
   node scripts/capture-scroll.mjs --url "$url" --out "work/takes/$name" --fps 60 "$@"
