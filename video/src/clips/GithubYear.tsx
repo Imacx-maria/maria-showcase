@@ -1,14 +1,16 @@
 import type { CSSProperties, ReactNode } from "react";
 import { AbsoluteFill, Easing, Sequence, interpolate, useCurrentFrame } from "remotion";
 import year from "../data/github-2026.json";
+import { COL, GUT, M, Rise, RunningHead, SheetRow, ToneProvider, WIPE, at, clamp, col, columnWipe, fig, outExpo, span, useT, type Tone } from "../swiss/system";
 import { F, H, W } from "../theme";
 
-// GitHub, 2026, as four Swiss pages in GitHub's own colours. Everything sits on one
-// 12-column grid; each page has one dominant element and the rest is left empty on purpose.
+// GitHub, 2026, as four Swiss pages in GitHub's own colours, on the film's grid (swiss/system.tsx);
+// each page has one dominant element and the rest is left empty on purpose.
 //   01 the total, and the year as a dial      03 growth per month
 //   02 the rank                               04 the year in four figures
 // Contributions, streak and days come from the GitHub API (src/data/github-2026.json).
 // Rank and language shares are git-wrapped.com's, credited on screen.
+const TONE: Tone = { bg: "#0d1117", line: "#30363d", text: "#f0f6fc", mute: "#8b949e", accent: "#39d353" };
 const G = { bg: "#0d1117", line: "#30363d", text: "#f0f6fc", mute: "#8b949e", empty: "#21262d", g1: "#0e4429", g2: "#006d32", g3: "#26a641", g4: "#39d353" };
 const RANK = 0.5; // "Top 0.5%", git-wrapped.com
 const LANGUAGES = [
@@ -19,19 +21,10 @@ const LANGUAGES = [
   { name: "QML", share: 4, color: "#44a51c" },
 ];
 
-// ---- the grid
-const M = 64;
-const GUT = 24;
-const COL = (W - 2 * M - 11 * GUT) / 12;
-const col = (i: number) => M + i * (COL + GUT);
-const span = (n: number) => n * COL + (n - 1) * GUT;
-
 // ---- timing: where each page starts, in frames
 const P = { year: 0, rank: 212, growth: 296, four: 392 };
 export const GITHUB_YEAR_FRAMES = 516;
 
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const outExpo = Easing.bezier(0.16, 1, 0.3, 1);
 const back = Easing.bezier(0.3, 1.5, 0.5, 1);
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 const level = (c: number) => (c === 0 ? G.empty : c <= 4 ? G.g1 : c <= 20 ? G.g2 : c <= 80 ? G.g3 : G.g4);
@@ -64,45 +57,10 @@ const lastDate = dayDate(DAYS - 1).getUTCDate();
 // ---- shared type
 const small: CSSProperties = { font: `400 21px/1.3 ${F.display}`, color: G.mute };
 const head: CSSProperties = { font: `700 21px/1 ${F.display}` };
-const fig = (size: number): CSSProperties => ({ font: `900 ${size}px/0.82 ${F.display}`, fontStretch: "112%", letterSpacing: "-0.045em", fontVariantNumeric: "tabular-nums" });
-const at = (x: number, y: number, w?: number): CSSProperties => ({ position: "absolute", left: x, top: y, width: w });
-
-const useT = () => {
-  const frame = useCurrentFrame();
-  return (from: number, to: number, easing = outExpo) => interpolate(frame, [from, to], [0, 1], { ...clamp, easing });
-};
-
-/** A line of type rising out of its own baseline. */
-const Rise = ({ from, children, style }: { from: number; children: ReactNode; style?: CSSProperties }) => {
-  const t = useT();
-  return (
-    <div style={{ overflow: "hidden", paddingBottom: "0.1em", marginBottom: "-0.1em", ...style }}>
-      <div style={{ transform: `translateY(${(1 - t(from, from + 26)) * 106}%)` }}>{children}</div>
-    </div>
-  );
-};
-
-/** The running head: who, what, and which page. */
-const Header = ({ page }: { page: number }) => {
-  const t = useT();
-  return (
-    <>
-      <div style={{ ...at(col(0), 38, span(12)), display: "grid", gridTemplateColumns: "repeat(4, 1fr)", columnGap: GUT, font: `400 19px/1 ${F.display}`, opacity: page === 1 ? t(2, 20) : 1 }}>
-        <b>Maria Martins</b>
-        <span style={{ color: G.mute }}>github.com/Imacx-maria</span>
-        <span style={{ color: G.mute }}>GitHub, 2026</span>
-        <span style={{ textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
-          <b>0{page}</b> <span style={{ color: G.mute }}>/ 04</span>
-        </span>
-      </div>
-      <div style={{ ...at(col(0), 76, span(12)), height: 1, background: G.line, transformOrigin: "left", transform: `scaleX(${page === 1 ? t(0, 30) : 1})` }} />
-    </>
-  );
-};
 
 const Page = ({ page, children }: { page: number; children: ReactNode }) => (
   <AbsoluteFill style={{ background: G.bg }}>
-    <Header page={page} />
+    <RunningHead where="github.com/Imacx-maria" what="GitHub, 2026" page={page} of={4} enter={page === 1} />
     {children}
   </AbsoluteFill>
 );
@@ -118,18 +76,6 @@ const SWEEP = [16, 122] as const;
 const angleOf = (day: number) => ((day / 365) * 360 - 90) * (Math.PI / 180);
 const polar = (r: number, a: number): [number, number] => [CX + r * Math.cos(a), CY + r * Math.sin(a)];
 const scaleLog = (v: number, max: number) => Math.log1p(v) / Math.log1p(max);
-
-const SheetRow = ({ from, item, value, hot }: { from: number; item: string; value: string; hot?: boolean }) => {
-  const t = useT();
-  const text = t(from + 4, from + 22);
-  return (
-    <div style={{ position: "relative", display: "grid", gridTemplateColumns: `${span(2) + GUT}px 1fr`, alignItems: "center", height: 56, font: `400 23px/1 ${F.display}` }}>
-      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 1, background: G.line, transformOrigin: "left", transform: `scaleX(${t(from, from + 20)})` }} />
-      <b style={{ opacity: text, transform: `translateX(${(1 - text) * 14}px)` }}>{item}</b>
-      <span style={{ opacity: text, color: hot ? G.g4 : G.mute, transform: `translateX(${(1 - text) * 14}px)` }}>{value}</span>
-    </div>
-  );
-};
 
 const PageYear = () => {
   const frame = useCurrentFrame();
@@ -428,18 +374,6 @@ const CellBreak = () => {
   );
 };
 
-const WIPE = 14;
-/** The outgoing page leaves column by column, from the left, each column emptying upward. */
-const columnWipe = (frame: number, start: number): string => {
-  const points = ["0px 0px", `${W}px 0px`];
-  for (let i = 11; i >= 0; i--) {
-    const p = interpolate(frame, [start + i * 0.45, start + i * 0.45 + 8], [0, 1], { ...clamp, easing: Easing.bezier(0.65, 0, 0.35, 1) });
-    const bottom = H * (1 - p);
-    points.push(`${((i + 1) * W) / 12}px ${bottom}px`, `${(i * W) / 12}px ${bottom}px`);
-  }
-  return `polygon(${points.join(", ")})`;
-};
-
 export const GithubYear = () => {
   const frame = useCurrentFrame();
   const pages: { from: number; to: number; body: ReactNode; wipe: boolean }[] = [
@@ -449,6 +383,7 @@ export const GithubYear = () => {
     { from: P.four, to: GITHUB_YEAR_FRAMES, body: <PageFour />, wipe: false },
   ];
   return (
+    <ToneProvider value={TONE}>
     <AbsoluteFill style={{ background: G.bg, color: G.text, fontFamily: F.display }}>
       {/* later pages are drawn first, so an outgoing page sits on top of the one it uncovers */}
       {[...pages].reverse().map((page) => {
@@ -464,5 +399,6 @@ export const GithubYear = () => {
       })}
       <CellBreak />
     </AbsoluteFill>
+    </ToneProvider>
   );
 };

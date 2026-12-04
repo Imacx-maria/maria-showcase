@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Footage for the ImacxSite clip: three takes of the live site, plus the site's own intro film.
-# Output is git-ignored (video/public/captures/); run this once before rendering the clip.
+# Footage of the IMACX site: three takes of the live site, plus the site's own intro film.
+# Output is git-ignored (video/public/captures/); run this once before rendering a clip that uses it.
 # Usage: bash scripts/capture-imacx-site.sh [path to the imacx-homepage repo]
 set -euo pipefail
 cd "$(dirname "$0")/.."
