@@ -82,6 +82,8 @@ const PageYear = () => {
   const t = useT();
   // the hand moves quickly through the quiet months and slows where the year gets busy
   const hand = interpolate(frame, [SWEEP[0], SWEEP[1]], [0, DAYS - 1], { ...clamp, easing: Easing.bezier(0.12, 0.62, 0.3, 1) });
+  // the hand stops on the last day; the marks keep growing past it so the last days and the last week finish
+  const reach = hand + interpolate(frame, [SWEEP[1], SWEEP[1] + 10], [0, 12], clamp);
   const total = frame < SWEEP[0] ? 0 : cumulative[Math.min(DAYS - 1, Math.round(hand))];
   const ring = t(4, 34);
   const arc = t(SWEEP[1] - 4, SWEEP[1] + 22);
@@ -105,14 +107,14 @@ const PageYear = () => {
         {circle(R_WEEK - 104, 0.35)}
         {circle(70, 0.6)}
         {weeks.map((sum, w) => {
-          const grow = interpolate(hand - (w * 7 + 6), [0, 6], [0, 1], { ...clamp, easing: outExpo });
+          const grow = interpolate(reach - (w * 7 + 6), [0, 6], [0, 1], { ...clamp, easing: outExpo });
           if (grow <= 0 || sum === 0) return null;
           const [x1, y1] = polar(R_WEEK, angleOf(w * 7 + 3));
           const [x2, y2] = polar(R_WEEK - (8 + 84 * scaleLog(sum, peakWeek)) * grow, angleOf(w * 7 + 3));
           return <line key={w} x1={x1} y1={y1} x2={x2} y2={y2} stroke={level(sum / 7)} strokeWidth={6.5} />;
         })}
         {counts.map((c, day) => {
-          const grow = interpolate(hand - day, [0, 5], [0, 1], { ...clamp, easing: back });
+          const grow = interpolate(reach - day, [0, 5], [0, 1], { ...clamp, easing: back });
           if (grow <= 0) return null;
           if (c === 0) {
             const [x, y] = polar(R_BASE + 4, angleOf(day));
