@@ -25,13 +25,14 @@ concepts: the film as a book, and a Swiss data piece for the GitHub numbers.
 - Video package `video/` (Remotion 4.0.539, React 19, three.js, pnpm): `pnpm typecheck` clean; renders 1920x1080, 30 fps, H.264. WebGL needs ANGLE (`video/remotion.config.ts`).
 - Book pilot v1: `video/out/book-pilot-v1.mp4` (14.7 s, local, git-ignored), composition `BookPilot`. Beats: the book rises under "Maria Martins"; cover spread "Dev / & Creative"; page turn to the race film and the IMACX title page; page turn to the site as a double-page plate; camera down into the plate, full frame, the F1 assembles and the statement lands; back out; page turn to the "App / V2" opener.
 - The book is real 3D (`video/src/book/`): sheets bend as they turn (`sheet.ts`), pages are textures drawn per frame from baked page designs and footage frames (`BookScene.tsx`), with cast shadows. Printed pages are designed in HTML (`Pages.tsx`) and baked with `bash video/scripts/bake-pages.sh`.
-- GitHub year v1: `video/out/github-year-v1.mp4` (8.3 s), composition `GithubYear`: one tick per day on a dial, a hand sweeping the year, the total counting up to 7,039, then a technical sheet. Data: `video/src/data/github-2026.json`, read from the GitHub API on 2026-12-04 (7,039 contributions, 184 active days of 338, streak 47 and running, busiest day 373 on 22 Oct).
+- GitHub year v2: `video/out/github-year-v2.mp4` (14.7 s), composition `GithubYear`, in GitHub's own dark and green. Page one: the total on top counting up to 7,039, the year as a dial, a four-row sheet. A frame-sized contribution graph fills in as the break. Page two: animated cards (Top 0.5%, contributions per month with x133 from January to November, streak 47, active days 184, languages, most active weekday). Data: `video/src/data/github-2026.json`, read from the GitHub API on 2026-12-04; rank and language shares are git-wrapped.com's and credited on screen. v1 (paper and orange, one page) is superseded.
 - Site footage is filmed frame by frame on a virtual clock (`video/scripts/capture-scroll.mjs`; takes for the IMACX site: `video/scripts/capture-imacx-site.sh`). Stills sheet for any composition: `bash video/scripts/stills.sh <Id> <cols> <frames...>`.
 - First look `ImacxSite` (slant wipe, lower-third) is kept in the code but superseded: Maria rejected it.
 
 ## Known Broken Or Unproven Behavior
 
-- Two pilots only (book, GitHub year); no jet model yet; no music or sound. Neither has been seen by Maria.
+- Two pilots only (book, GitHub year); no jet model yet; no music or sound. Maria has seen book v1 and GitHub v1; GitHub v2 answers her notes and is not yet seen.
+- The book pilot is a demo of the mechanism: Maria notes the IMACX site chapter is not done.
 - Page copy is placeholder where it is not a verified fact: "The system the factory runs on." (App page) and the folio numbers.
 - MUSEU in the lockup is the least certain part of the vector (two-pixel strokes in the source); Maria's eye decides.
 - The look is not approved. `brand/tokens.css` and the style frames describe the rejected first look; they are not updated to the book yet.
@@ -74,7 +75,7 @@ port side, forward of the door: black stencil letters, gold stroke on the 7, no 
 
 ## Next Safe Action
 
-Maria judges the two pilots (`video/out/book-pilot-v1.mp4`, `video/out/github-year-v1.mp4`). On
+Maria judges the two pilots (`video/out/book-pilot-v1.mp4`, `video/out/github-year-v2.mp4`). On
 her yes, or with her changes: more creative separator pages, then the app chapters in the book
 (App V2 and IMACX Desk, on demo data), then Girly Things and Aresta Online (Maria: can be shown).
 The jet runs in its own thread.

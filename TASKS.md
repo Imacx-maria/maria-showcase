@@ -15,8 +15,8 @@ Opened 2026-12-04. Delete when the run closes.
 ## Clips (standalone, one per project)
 - [ ] IMACX App V2 (demo data)
 - [ ] IMACX Desk (demo data)
-- [ ] IMACX site + cardboard F1 line art: in the book pilot (`video/out/book-pilot-v1.mp4`), waits on Maria's eye
-- [ ] GitHub year, Swiss data piece: v1 rendered (`video/out/github-year-v1.mp4`), waits on Maria's eye
+- [ ] IMACX site + cardboard F1 line art: in the book pilot (`video/out/book-pilot-v1.mp4`), a demo of the book; the chapter itself is not done
+- [ ] GitHub year, Swiss data piece: v2 rendered (`video/out/github-year-v2.mp4`; number on top, second page of cards, GitHub colours), waits on Maria's eye
 - [ ] Girly Things (girly-things.com)
 - [ ] Aresta Online (Maria: can be shown)
 - [ ] SnapShift
