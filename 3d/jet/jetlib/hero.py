@@ -149,9 +149,6 @@ def build_environment(scene):
         # a broad, low-radiance panel above the port side: the soft band that shows the paint
         _strip("key", (11, -15, 17.0), (64, 10.0), mid, 3000),
         _strip("strip_low", (9, -15, 0.9), (52, 0.3), (9, 0, 1.9), 420),
-        # overhead bars: the crown and the wing tops
-        _strip("bar_a", (13, -5.5, 15), (60, 0.5), (13, -5.5, 0), 1500),
-        _strip("bar_b", (13, 5.5, 15), (60, 0.5), (13, 5.5, 0), 1500),
         # rim from behind and above on the far side: crown, fin and tailplane edges
         _strip("rim", (16, 19, 9.5), (64, 1.0), (14, 0, 4.2), 7000),
         # nose kicker so the radome rings read at the start of the move

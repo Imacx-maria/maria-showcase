@@ -7,7 +7,8 @@ Run: blender --background 3d/jet/jet.blend --python 3d/jet/render_hero.py -- [op
   --samples 256       Cycles samples per pixel
   --out DIR           output folder (default 3d/jet/frames)
   --save-blend        also save the lit, animated scene as 3d/jet/work/hero.blend
-Existing frames are skipped, so an interrupted run can be resumed.
+Existing frames are skipped, so an interrupted run can be resumed. They are not checked against
+the current model or settings: after changing either, render into an empty folder.
 """
 import sys
 import time
@@ -52,7 +53,7 @@ def main():
         bpy.ops.wm.save_as_mainfile(filepath=str(HERE / "work" / "hero.blend"), compress=True)
     for frame in frames:
         path = out / f"jet_{frame:04d}.png"
-        if path.exists():
+        if path.exists() and path.stat().st_size > 0:
             continue
         t0 = time.time()
         scene.frame_set(frame)

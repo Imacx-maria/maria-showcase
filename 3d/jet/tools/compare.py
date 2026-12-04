@@ -9,8 +9,11 @@ import sys
 import numpy as np
 from PIL import Image, ImageFilter
 
+from localonly import local_only
+
 
 def main():
+    out = local_only(sys.argv[3])
     photo = Image.open(sys.argv[1]).convert("RGB")
     render = Image.open(sys.argv[2]).convert("RGBA").resize(photo.size, Image.LANCZOS)
     alpha = np.asarray(render.split()[3], dtype=np.float32) / 255
@@ -28,8 +31,8 @@ def main():
     sheet = Image.fromarray(np.vstack([top, bottom]))
     if sheet.width > 2400:
         sheet = sheet.resize((2400, int(sheet.height * 2400 / sheet.width)), Image.LANCZOS)
-    sheet.save(sys.argv[3], quality=90)
-    print(sys.argv[3], sheet.size)
+    sheet.save(out, quality=90)
+    print(out, sheet.size)
 
 
 if __name__ == "__main__":

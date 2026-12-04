@@ -1,7 +1,7 @@
 """Fit a perspective camera to a reference photo from 3D-to-pixel correspondences.
 
 Usage: python tools/fitcam.py <key>
-Reads camera_points.json[key] = {"image": [w, h], "guess": [x, y, z], "points": [[P, [u, v]], ...]}
+Reads camera_points.json[key] = {"image": [w, h], "points": [[name, P, [u, v]], ...]}
 where P is [X, Y, Z] or {"skin": [x, z]} for a point on the port fuselage skin. Writes the fitted
 camera into cameras.json[key] and prints each point's residual in pixels.
 """

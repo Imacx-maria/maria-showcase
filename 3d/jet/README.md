@@ -9,15 +9,18 @@ the curved skin at true size.
 
 ## Run
 
-```
-BLENDER="C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
-"%BLENDER%" --background --python 3d/jet/build.py                      # writes 3d/jet/jet.blend
-"%BLENDER%" --background 3d/jet/jet.blend --python 3d/jet/render_hero.py -- --samples 256
+PowerShell, from the repository root:
+
+```powershell
+$blender = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
+& $blender --background --python 3d/jet/build.py                      # writes 3d/jet/jet.blend
+& $blender --background 3d/jet/jet.blend --python 3d/jet/render_hero.py -- --samples 256
 ffmpeg -framerate 30 -i 3d/jet/frames/jet_%04d.png -c:v libx264 -crf 14 -pix_fmt yuv420p 3d/jet/shot/jet-hero-preview.mp4
 ```
 
-`render_hero.py` skips frames that exist, so an interrupted render resumes. Frames are 16-bit
-PNG, 1920x1080, 270 of them at 30 fps, in `3d/jet/frames/` (git-ignored).
+`render_hero.py` skips frames that exist, so an interrupted render resumes. It does not check
+them against the current model or settings: after changing either, render into an empty folder.
+Frames are 16-bit PNG, 1920x1080, 270 of them at 30 fps, in `3d/jet/frames/` (git-ignored).
 
 ## Layout
 
@@ -35,9 +38,10 @@ PNG, 1920x1080, 270 of them at 30 fps, in `3d/jet/frames/` (git-ignored).
 ## Checking against the photos
 
 The reference photos are third-party and stay out of the repository (`refs/jet/` in the main
-checkout). `tools/check.sh <camera> <photo> <tag> [crop]` rebuilds the model, renders it from
-the matched camera and writes an overlay into `3d/jet/compare/`, which is git-ignored because
-those sheets contain the photos.
+checkout). `tools/check.sh <camera> <photo> <tag> [crop]` rebuilds the model with the figure,
+renders it from the matched camera and writes an overlay into `3d/jet/compare/`, which is
+git-ignored because those sheets contain the photos. The photo tools refuse any other output
+folder.
 
 ## Measured, assumed
 
@@ -55,4 +59,6 @@ those sheets contain the photos.
   lower. They run faintly to the tailcone.
 - Starboard side: 14 windows, mirrored glazing, no hatch. Not checked against a photo.
 - Registration typeface: Bahnschrift, as a stand-in for a face that could not be identified.
-- The figure aft of the door is a plain dark figure with no number and no likeness.
+- The figure aft of the door is in the livery and not in the film: `VISION.md` rules out a
+  likeness. `build.py -- --figure` paints it, as a plain dark figure with no number, into a
+  separate file (`work/jet-figure.blend`) that only the photo checks use.

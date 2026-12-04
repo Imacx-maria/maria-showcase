@@ -260,6 +260,7 @@ def _figure_outline():
 
 
 def build_figure(height=0.554, x_centre=5.400, z_feet=2.827):
+    """The figure painted aft of the door. Left out of the film: it reads as a likeness."""
     loop = _figure_outline() * height
     loop[:, 0] += x_centre
     if not _ccw(loop, range(len(loop))):
@@ -442,7 +443,7 @@ def build_registration(text="LX-GOL", height=0.275, x_start=19.45, font_path=r"C
     return objs
 
 
-def build_all():
+def build_all(figure=False):
     objs = build_cabin_windows() + build_cockpit_glazing() + build_door()
-    objs += build_mark() + build_figure() + build_registration()
+    objs += build_mark() + (build_figure() if figure else []) + build_registration()
     return objs

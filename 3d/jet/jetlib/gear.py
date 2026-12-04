@@ -59,8 +59,8 @@ def build_main_gear(side):
     t("brace", (x - 0.04, y - side * 0.12, 0.98), (x - 0.05, y - side * 0.95, 1.22), 0.035)
     t("link_a", (x - 0.02, y - side * 0.08, 0.84), (x + 0.30, y - side * 0.07, 0.70), 0.026)
     t("link_b", (x + 0.30, y - side * 0.07, 0.70), (x + 0.02, y - side * 0.02, 0.52), 0.026)
-    door = bl.box(f"mg_{tag}_door", (x - 0.06, y + side * 0.50, 1.08), (0.62, 0.016, 0.44),
-                  materials=("belly",))
+    door = bl.box(f"mg_{tag}_door", (0, 0, 0), (0.62, 0.016, 0.44), materials=("belly",))
+    door.location = (x - 0.06, y + side * 0.50, 1.08)      # the tilt turns about the door's centre
     door.rotation_euler[0] = side * np.radians(-9)
     objs.append(door)
     return objs

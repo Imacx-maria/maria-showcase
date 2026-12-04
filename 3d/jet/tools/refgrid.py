@@ -1,15 +1,18 @@
 """Crop a reference image and draw a labelled pixel grid on it, for reading coordinates.
 
 Usage: python refgrid.py <image> <out.png> x0 y0 x1 y1 [step] [scale]
-Grid labels are in the source image's own pixel coordinates.
+Grid labels are in the source image's own pixel coordinates. The output contains the image:
+keep it local.
 """
 import sys
 
 from PIL import Image, ImageDraw
 
+from localonly import local_only
+
 
 def main() -> None:
-    src, out = sys.argv[1], sys.argv[2]
+    src, out = sys.argv[1], local_only(sys.argv[2])
     x0, y0, x1, y1 = (int(v) for v in sys.argv[3:7])
     step = int(sys.argv[7]) if len(sys.argv) > 7 else 50
     scale = float(sys.argv[8]) if len(sys.argv) > 8 else 2.0

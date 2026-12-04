@@ -7,8 +7,11 @@ import sys
 
 from PIL import Image, ImageDraw
 
+from localonly import local_only
+
 
 def main():
+    out = local_only(sys.argv[3])
     photo = Image.open(sys.argv[1]).convert("RGB")
     model = Image.open(sys.argv[2]).convert("RGBA").resize(photo.size, Image.LANCZOS)
     bg = Image.new("RGBA", model.size, (120, 120, 120, 255))
@@ -30,8 +33,8 @@ def main():
     sheet = Image.new("RGB", (tiles[0].width, tiles[0].height * 2 + 6))
     sheet.paste(tiles[0], (0, 0))
     sheet.paste(tiles[1], (0, tiles[0].height + 6))
-    sheet.save(sys.argv[3], quality=92)
-    print(sys.argv[3], sheet.size)
+    sheet.save(out, quality=92)
+    print(out, sheet.size)
 
 
 if __name__ == "__main__":
