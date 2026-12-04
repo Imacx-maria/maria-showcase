@@ -28,6 +28,10 @@ out/
 /3d/**/cache/
 # Third-party reference photos: used for modelling only, never published
 /refs/jet/
+# Site and app footage (regenerable, see video/scripts/) and render scratch
+/video/public/captures/
+/video/public/book/
+/video/work/
 __pycache__/
 *.pyc
 # Jet comparison sheets contain third-party reference photos: local only
