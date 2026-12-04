@@ -28,3 +28,5 @@ out/
 /3d/**/cache/
 # Third-party reference photos: used for modelling only, never published
 /refs/jet/
+__pycache__/
+*.pyc
