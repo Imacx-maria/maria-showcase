@@ -17,3 +17,4 @@
 | 2026-12-04 | Concept two (Maria): GitHub profile and data as a Swiss animation in the IMACX site's own language (dial, giant numeral, technical sheet, one orange) | `video/src/clips/GithubYear.tsx` | active | Maria's eye |
 | 2026-12-04 | Book serif is Newsreader (OFL); page paper and ink are sampled from the IMACX site so footage sits on the page without a seam | `video/` | active | Maria's eye |
 | 2026-12-04 | GitHub piece (Maria): the numbers go on top; a second page of animated cards (Top 0.5%, growth chart, rank and so on); GitHub's own colours are allowed | `video/src/clips/GithubYear.tsx` | active | Maria's eye on v2 |
+| 2026-12-04 | Maria prefers the second direction (Swiss) to the book: lean on a Swiss style, iterate on it. Negative space must be placed deliberately; v2's was not right in places | `video/` | active | Maria's eye on v3 |

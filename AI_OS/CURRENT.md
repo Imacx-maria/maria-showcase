@@ -25,17 +25,17 @@ concepts: the film as a book, and a Swiss data piece for the GitHub numbers.
 - Video package `video/` (Remotion 4.0.539, React 19, three.js, pnpm): `pnpm typecheck` clean; renders 1920x1080, 30 fps, H.264. WebGL needs ANGLE (`video/remotion.config.ts`).
 - Book pilot v1: `video/out/book-pilot-v1.mp4` (14.7 s, local, git-ignored), composition `BookPilot`. Beats: the book rises under "Maria Martins"; cover spread "Dev / & Creative"; page turn to the race film and the IMACX title page; page turn to the site as a double-page plate; camera down into the plate, full frame, the F1 assembles and the statement lands; back out; page turn to the "App / V2" opener.
 - The book is real 3D (`video/src/book/`): sheets bend as they turn (`sheet.ts`), pages are textures drawn per frame from baked page designs and footage frames (`BookScene.tsx`), with cast shadows. Printed pages are designed in HTML (`Pages.tsx`) and baked with `bash video/scripts/bake-pages.sh`.
-- GitHub year v2: `video/out/github-year-v2.mp4` (14.7 s), composition `GithubYear`, in GitHub's own dark and green. Page one: the total on top counting up to 7,039, the year as a dial, a four-row sheet. A frame-sized contribution graph fills in as the break. Page two: animated cards (Top 0.5%, contributions per month with x133 from January to November, streak 47, active days 184, languages, most active weekday). Data: `video/src/data/github-2026.json`, read from the GitHub API on 2026-12-04; rank and language shares are git-wrapped.com's and credited on screen. v1 (paper and orange, one page) is superseded.
+- GitHub year v3: `video/out/github-year-v3.mp4` (17.2 s), composition `GithubYear`: four Swiss pages on one 12-column grid, in GitHub's dark and green, no boxed cards. 01 the total on top (7,039) with the year dial running off the lower right and a four-row sheet on the dial's axis; 02 the rank (Top 0.5%, a field of 200 cells collapsing to one); 03 growth per month, one bar per grid column (x133, January to November); 04 "One year/ of building" over four figures (streak 47, active days 184, TypeScript, Wednesday). A frame-sized contribution graph is the break after page one; later pages leave by a column wipe. Data: `video/src/data/github-2026.json`, read from the GitHub API on 2026-12-04; rank and language shares are git-wrapped.com's and credited on screen. v1 and v2 are superseded.
 - Site footage is filmed frame by frame on a virtual clock (`video/scripts/capture-scroll.mjs`; takes for the IMACX site: `video/scripts/capture-imacx-site.sh`). Stills sheet for any composition: `bash video/scripts/stills.sh <Id> <cols> <frames...>`.
 - First look `ImacxSite` (slant wipe, lower-third) is kept in the code but superseded: Maria rejected it.
 
 ## Known Broken Or Unproven Behavior
 
-- Two pilots only (book, GitHub year); no jet model yet; no music or sound. Maria has seen book v1 and GitHub v1; GitHub v2 answers her notes and is not yet seen.
+- Two pilots only (book, GitHub year); no jet model yet; no music or sound. Maria has seen book v1 and GitHub v1 and v2. She prefers the Swiss direction to the book and asked to iterate on it; v3 is that iteration and is not yet seen.
 - The book pilot is a demo of the mechanism: Maria notes the IMACX site chapter is not done.
 - Page copy is placeholder where it is not a verified fact: "The system the factory runs on." (App page) and the folio numbers.
 - MUSEU in the lockup is the least certain part of the vector (two-pixel strokes in the source); Maria's eye decides.
-- The look is not approved. `brand/tokens.css` and the style frames describe the rejected first look; they are not updated to the book yet.
+- Direction: Swiss (Maria, 2026-12-04). The look of v3 itself is not yet judged. `brand/tokens.css` and the style frames describe the rejected first look; they are not updated yet.
 
 ## Verified Facts For On-Screen Use (2026-12-04)
 
@@ -75,7 +75,8 @@ port side, forward of the door: black stencil letters, gold stroke on the 7, no 
 
 ## Next Safe Action
 
-Maria judges the two pilots (`video/out/book-pilot-v1.mp4`, `video/out/github-year-v2.mp4`). On
-her yes, or with her changes: more creative separator pages, then the app chapters in the book
-(App V2 and IMACX Desk, on demo data), then Girly Things and Aresta Online (Maria: can be shown).
-The jet runs in its own thread.
+Maria judges GitHub year v3 (`video/out/github-year-v3.mp4`). Then carry the Swiss system (the
+12-column grid, the running head, big figures, rules, one accent) to the project chapters: App V2
+and IMACX Desk on demo data, the IMACX site, Girly Things, Aresta Online (Maria: can be shown).
+Whether the book survives as separators inside a Swiss film is Maria's call. The jet runs in its
+own thread.
