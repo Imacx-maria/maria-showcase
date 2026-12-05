@@ -13,7 +13,7 @@ the public, make the repo public, publish the profile README, send the applicati
 ## Active Branch / Deployment / Workspace
 
 - Repo: GitHub `Imacx-maria/maria-showcase`, private until launch
-- The film: `video/out/film-v3.mp4` (local, git-ignored). Render: `npx remotion render src/index.ts Film out/film.mp4` in `video/`
+- The film: `video/out/film-v4.mp4` (local, git-ignored): the second pass with the jet's corrected frames (main gear fixed, painted figure kept). The page is deployed from it. Render: `npx remotion render src/index.ts Film out/film.mp4` in `video/`
 - The page: https://maria-showcase-opal.vercel.app, Vercel project `maria-showcase`, team `maria-martins-projects`. Every deployment asks for a Vercel login (`ssoProtection: all`) until Maria opens it: Project Settings, Deployment Protection, Vercel Authentication off
 - Deploying the page: from a box where the Vercel CLI is logged in to that team. `bash video/scripts/site-media.sh out/film.mp4` builds `site/media/film.mp4` (git-ignored) and the poster; then `npx vercel deploy --prod --yes --scope maria-martins-projects` in `site/`
 - Jet: model and closing shot under `3d/jet/` (`3d/jet/README.md`), built in its own thread on `claude/jet-model`; frames land in `3d/jet/frames/` (git-ignored), and `bash video/scripts/jet-frames.sh` turns them into the film's footage
@@ -66,6 +66,7 @@ the public, make the repo public, publish the profile README, send the applicati
 - IMACX: the portfolio shot shows client names and one client's logo for about half a second, as the public site does. Lighthouse desktop performance is 89 from one run.
 - Hermes footage shows the app's sample data, which names a machine and a model label. Desk's quote builder shows the fixture's line items and prices.
 - The page's copy of the film is not in the repository, so a Git-connected Vercel deploy would publish the page without it.
+- Review follow-up, not done: `video/scripts/capture-snapshift-film.mjs` empties whatever directory `--out` names; it should refuse a path outside the capture directory.
 - "Twelve a year" is Awwwards Site of the Month, which the Flow Party entry does not show; the film says Site of the Day (one a day) and Developer Award.
 
 ## Verified Facts For On-Screen Use (2026-12-05)
@@ -102,7 +103,7 @@ object `figure`. It is on screen, small, until the camera passes it at about 6 s
 
 ## Next Safe Action
 
-Maria watches `video/out/film-v3.mp4` and opens the page (logged in to Vercel), then says what to
+Maria watches `video/out/film-v4.mp4` and opens the page (logged in to Vercel), then says what to
 change. Launch, in order, when she is happy, each step only after the one before it is done: the
 history decision above, carried out and checked as written there (deciding is not enough);
 Vercel Authentication off; repo public
