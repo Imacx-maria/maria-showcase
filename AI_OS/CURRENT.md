@@ -40,6 +40,7 @@ she asked for on 2026-12-05 and her notes on it of the same day.
   factory's line are drawn.
 - "the animations here are too slow": a round of the scheme takes 15 s (was 37).
 - "this should be removed, it doesn't lead anywhere": the hero's "Read the source" button is gone.
+- "there's no source" (2026-12-05): the page links to the private repo nowhere; the film row lost its "Source" link and the colophon's "Source, public" column is now "Elsewhere" (GitHub profile, X). `main` and production still show all three until this branch lands.
 - Fig. 04, her idea: the plate opens on the Museu CR7 lockup, the word "Museu" leaves, a cut along
   the slant of the 7 uncovers the same mark painted on the jet, and the camera pulls back to the
   whole aircraft; it loops while in view and has Pause. The clip is `site/media/cr7-jet.mp4`
@@ -109,7 +110,7 @@ What changed from her recipes, and why, is in the branch's commit messages.
 - The score was written and levelled by measurement only (loudness, band balance); no ear has judged it.
 - The page and the film are in two different systems until the film follows: the film's opening frame (its name page, in Archivo) sits right under the page's name in Inter Tight.
 - The system's `mute` (#7c7870) is 3.8:1 on paper, under the 4.5:1 that WCAG AA asks of small text; the page uses it only for mono metadata, as the system says. A Lighthouse accessibility audit will count it.
-- The page is not public and the repo is private, so the "Source" links on the page and in the end card do not open for a stranger yet.
+- The repo is private: the page no longer links to it (on `claude/page-motion`), but the film's end card still reads "Source github.com/Imacx-maria/maria-showcase" (`video/src/clips/Closing.tsx`) until the recut.
 - Before the repo goes public: GitHub still serves, by its hash, an unreferenced commit of the task branch that held a private-network address and an ssh user name in a capture script (the branch was squashed and force-pushed; no branch or tag points at it). The history of `main` also holds a workstation name and one path on another machine in two docs. Neither is a credential. Maria decides between two routes, and the repo stays private until the route she chose is finished and checked:
   - Recreate the repository from the final tree (one commit) under the same name. This clears both. Check: `git log --oneline --all` shows one commit, and `gh api repos/Imacx-maria/maria-showcase/commits/cb71602` answers "No commit found".
   - Ask GitHub Support to purge the unreferenced commit. A request sent is not a purge done: the same `gh api` call must answer "No commit found" first. This route leaves the workstation name and the path in the history of `main`; Maria then either accepts those two as public, in writing here, or takes the first route after all.
