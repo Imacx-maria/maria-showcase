@@ -19,6 +19,15 @@ applying), then 01 the factory as one line (Email Ops, Quote engine, Desk, App V
 built, 03 field notes, 04 also made (the film's player is here), 05 why and what comes next with
 Grok. The film, the score and `cut.json` are untouched until she is satisfied with the page.
 
+On branch `claude/email-ops-scheme` (pushed, on a preview deployment, no pull request until Maria
+has seen it): an animated scheme of Email Ops, Fig. 05, in section 05 after "Today". Maria,
+2026-12-05: "Instead of showing a interface tha doesnt exist, we showcase with animation and
+diagrams what exists applied to grok bot (what i want to build)". The drawing and its wording are
+the content thread's; it is drawn wide for a desk and narrow below 1180 px, plays one round in
+seven steps while it is in view, and marks Grok Bot as a plan. The Email Ops row now says
+"Supabase", not "Supabase, read-only": Email Ops has one approved write, a purchase-order number
+on a job.
+
 ## Active Branch / Deployment / Workspace
 
 - Repo: GitHub `Imacx-maria/maria-showcase`, private until launch
@@ -54,7 +63,7 @@ Grok. The film, the score and `cut.json` are untouched until she is satisfied wi
 - Closing: the cut from the painted logo to the vector lands on beat 15. The vector is laid over the last frame of the shot by a homography (`video/scripts/fit-mark.py`; matrix in `Closing.tsx`). The end card says "I designed this logo" (logo and brand image: Maria Martins; made for Museu CR7, Cristiano Ronaldo's museum), credits the aircraft as a model and the livery to Happy Design. On beat 22 an original pictogram of Cristiano Ronaldo's celebration lands beside the logo, named "Siu".
 - Score: `python video/scripts/score.py` writes `video/public/audio/score.wav` (git-ignored): synthesised, no samples, -14.0 LUFS.
 - The page `site/` (plain HTML and CSS) is set in Maria's design system "Anatomy of Less" (a design system she keeps in Claude Design, under that name): paper ground, one vermillion accent, Inter Tight and JetBrains Mono, twelve columns. Topbar with a grid toggle; the name, one claim and four figures of use; three crafts, each linked to its proof; 01 the factory's line drawn on the grid, then its four systems as rows that open one at a time into a black slab with a fact sheet; 02 three rules, four figures and the GitHub year with one bar a week; 03 four field notes, one still open; 04 the film's player, one line a project, and the logo; 05 why, and what comes next with Grok; the closing mark and colophon. The film plays only while it is on screen.
-- The system's tokens are vendored, unchanged, in `brand/anatomy-of-less/tokens.json`. `node video/scripts/site-system.mjs` writes `site/tokens.css` from them and the week chart in `site/index.html` from `video/src/data/github-2026.json`, and fails if the figures typed in the page disagree with the data. `site/styles.css` ports the system's components (Topbar, SectionHeader, StatBlock, Button, PrincipleRow, ImagePlate, GeometricMark, GiantMark, Colophon, GridOverlay) to plain CSS.
+- The system's tokens are vendored, unchanged, in `brand/anatomy-of-less/tokens.json`. `node video/scripts/site-system.mjs` writes `site/tokens.css` from them, the week chart in `site/index.html` from `video/src/data/github-2026.json` and, on `claude/email-ops-scheme`, the two drawings of the scheme from `video/scripts/site-scheme.mjs`; it fails if the figures typed in the page disagree with their sources. `site/styles.css` ports the system's components (Topbar, SectionHeader, StatBlock, Button, PrincipleRow, ImagePlate, GeometricMark, GiantMark, Colophon, GridOverlay) to plain CSS.
 - One departure from the system on the page, measured: at its display tracking (-0.055em, -0.04em) letters touch in Inter Tight ("rt", "ti", "fi", "ft") and at its display leading (0.9) descenders meet ascenders, which is the fault Maria named on the film's first cut. The name, titles and project names use `--track-lead`; titles that wrap use a leading of 1. The film's logo and the film itself keep their own colours on the page (no black-and-white plate filter).
 - Checking the page: `node scripts/shoot-site.mjs` in `video/` photographs it at three widths into `video/work/site/` and prints the horizontal overflow.
 - Footage: every chapter has a capture script (`video/scripts/capture-*.sh`) that films the real site or app frame by frame on a virtual clock into `video/public/captures/` (git-ignored). App V2 and Desk are filmed on invented names (`video/scripts/demo/`); the real-name lists stay in the ignored `video/scripts/demo/local/`.
@@ -117,7 +126,8 @@ object `figure`. It is on screen, small, until the camera passes it at about 6 s
 
 ## Next Safe Action
 
-Maria reads the page (logged in to Vercel) and says what to change. The film still tells the V1
+Maria reads the page (logged in to Vercel) and says what to change, and looks at the scheme on
+its preview: a pull request for `claude/email-ops-scheme` follows her yes. The film still tells the V1
 story (nine projects, ending on the logo) and sits in section 04: it is recut and moved to
 "Anatomy of Less" only after the page is settled, and then goes back to the top. Open for her:
 the hero says 39 people at the factory (counted) where she said 50 from memory; the three crafts
