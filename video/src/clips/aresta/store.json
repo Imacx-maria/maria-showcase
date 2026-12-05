@@ -1,0 +1,95 @@
+{
+  "read": "2026-12-05",
+  "site": "https://aresta-online.vercel.app",
+  "pages": [
+    "catalogo",
+    "catalogo/canecas-frascos-e-termos",
+    "produto/abe-mo2105"
+  ],
+  "size": [
+    1920,
+    780
+  ],
+  "listed": {
+    "products": 12356,
+    "techniques": 5,
+    "categories": 31
+  },
+  "takes": {
+    "catalogue": {
+      "frames": 24,
+      "marks": {
+        "scroll": 0
+      }
+    },
+    "shelf": {
+      "frames": 36,
+      "marks": {
+        "scroll": 0
+      }
+    },
+    "product": {
+      "frames": 44,
+      "marks": {
+        "toPrint": 0,
+        "print1": 11,
+        "print2": 12,
+        "toQuantity": 13,
+        "quantity1": 23,
+        "quantity2": 24,
+        "quantity3": 25,
+        "toTable": 26
+      }
+    }
+  },
+  "states": {
+    "opened": {
+      "technique": "Gravação a laser",
+      "quantity": 60,
+      "product": "1,67 €",
+      "print": "0,89 €",
+      "unit": "2,56 €",
+      "total": "153,30 €"
+    },
+    "print1": {
+      "technique": "Tampografia",
+      "quantity": 60,
+      "product": "1,67 €",
+      "print": "1,00 €",
+      "unit": "2,67 €",
+      "total": "160,20 €"
+    },
+    "print2": {
+      "technique": "Serigrafia circular",
+      "quantity": 60,
+      "product": "1,67 €",
+      "print": "1,75 €",
+      "unit": "3,42 €",
+      "total": "205,20 €"
+    },
+    "quantity1": {
+      "technique": "Serigrafia circular",
+      "quantity": 100,
+      "product": "1,67 €",
+      "print": "1,28 €",
+      "unit": "2,95 €",
+      "total": "294,50 €"
+    },
+    "quantity2": {
+      "technique": "Serigrafia circular",
+      "quantity": 250,
+      "product": "1,67 €",
+      "print": "0,96 €",
+      "unit": "2,63 €",
+      "total": "657,50 €"
+    },
+    "quantity3": {
+      "technique": "Serigrafia circular",
+      "quantity": 500,
+      "product": "1,67 €",
+      "print": "0,63 €",
+      "unit": "2,30 €",
+      "total": "1 150,00 €"
+    }
+  }
+}

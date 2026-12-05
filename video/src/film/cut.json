@@ -1,0 +1,94 @@
+[
+  {
+    "id": "Opening",
+    "bars": 2,
+    "leave": "wipe",
+    "energy": 0
+  },
+  {
+    "id": "AppsIntro",
+    "bars": 2,
+    "leave": "cut",
+    "energy": 1
+  },
+  {
+    "id": "AppV2Film",
+    "bars": 4,
+    "leave": "cut",
+    "energy": 2
+  },
+  {
+    "id": "DeskFilm",
+    "bars": 2,
+    "leave": "cut",
+    "energy": 2
+  },
+  {
+    "id": "Hermes",
+    "bars": 2,
+    "leave": "cut",
+    "energy": 2
+  },
+  {
+    "id": "SitesIntro",
+    "bars": 1,
+    "leave": "cut",
+    "energy": 1
+  },
+  {
+    "id": "ImacxSite",
+    "bars": 4,
+    "leave": "cut",
+    "energy": 3
+  },
+  {
+    "id": "Jocril",
+    "bars": 3,
+    "leave": "cut",
+    "energy": 2
+  },
+  {
+    "id": "GirlyThings",
+    "bars": 3,
+    "leave": "cut",
+    "energy": 3
+  },
+  {
+    "id": "GirlyThingsTech",
+    "bars": 2,
+    "leave": "cut",
+    "energy": 2
+  },
+  {
+    "id": "Aresta",
+    "bars": 3,
+    "leave": "cut",
+    "energy": 3
+  },
+  {
+    "id": "SnapShift",
+    "bars": 2,
+    "leave": "cut",
+    "energy": 3
+  },
+  {
+    "id": "FlowParty",
+    "bars": 3,
+    "leave": "cut",
+    "energy": 2
+  },
+  {
+    "id": "GithubYearFilm",
+    "bars": 5,
+    "leave": "cut",
+    "energy": 3
+  },
+  {
+    "id": "Closing",
+    "bars": 7,
+    "leave": "cut",
+    "energy": 1,
+    "hit": 15,
+    "land": 22
+  }
+]

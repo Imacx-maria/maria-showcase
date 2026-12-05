@@ -1,0 +1,39 @@
+{
+  "head": "a990ec5",
+  "read": "2026-12-05",
+  "importers": 5,
+  "tests": {
+    "files": 103,
+    "cases": 783,
+    "typescript": {
+      "files": 89,
+      "cases": 621
+    },
+    "python": {
+      "files": 14,
+      "cases": 162
+    }
+  },
+  "migrations": {
+    "payload": 16,
+    "sql": 12,
+    "total": 28
+  },
+  "pricing": {
+    "costBand": true,
+    "quantityTier": true,
+    "printTable": true
+  },
+  "payments": {
+    "provider": "Eupago",
+    "methods": [
+      "multibanco",
+      "mbway"
+    ]
+  },
+  "stack": {
+    "next": "16.4.6",
+    "payload": "4.0.0-beta.9",
+    "postgres": "4.0.0-beta.9"
+  }
+}
