@@ -36,7 +36,7 @@ const BAND = STRIP.y + STRIP.h; // 793: where the picture ends and the band begi
 const LABEL = BAND + 14; // the small line on top of the band
 const LAST_RULE = H - 40; // the sheet's last rule
 
-// ---- Archivo's own metrics, so type sits on lines and not near them
+// ---- the big figure's own metrics (swiss/system.tsx, fig), so type sits on lines and not near them
 const BASELINE = 0.744; // of the size, down from the top of a fig() box
 const SLOT = 334; // at this size the name's ink is exactly twelve columns wide
 const SLOT_TOP = H - 0.7 * SLOT; // 846: the top of the name and of the figure

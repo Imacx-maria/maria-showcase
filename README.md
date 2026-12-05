@@ -1,9 +1,9 @@
 # Maria Martins: selected work, 2026
 
-A film of 1 min 48 s and the page it lives on: three apps, five sites, a game, one year on GitHub
-and one logo, made for my application to Grok for Builders.
+A film of 1 min 48 s and the page it lives on: an agent system, three apps, five sites, a game,
+one year on GitHub and one logo, made for my application to Grok for Builders.
 
-[![The first page of the film: Maria Martins, selected work, 2026](site/media/poster.jpg)](https://maria-showcase-opal.vercel.app)
+[![The first page of the film: one line, from an email to an invoice](site/media/poster.jpg)](https://maria-showcase-opal.vercel.app)
 
 **[Watch the film](https://maria-showcase-opal.vercel.app)**
 
@@ -64,7 +64,7 @@ npx remotion render src/index.ts Film out/film.mp4
 ```
 
 The footage under `video/public/captures/` is not in the repository: it is filmed from the
-projects themselves, most of which are private. Without it the typographic pages (`Opening`,
+projects themselves, most of which are private. Without it the typographic pages (`EmailOps`,
 `GithubYear`) render as they are and the others need their capture script run against a checkout
 of the project.
 
@@ -92,8 +92,8 @@ of the project.
   is a model built for the film.
 - **"Top 0.5%"** and the language shares are [git-wrapped.com](https://git-wrapped.com)'s
   reading of my GitHub year; the other figures are read from the GitHub API.
-- **Type**: the film is set in Archivo, by Omnibus-Type; the page in Inter Tight, by The Inter
-  Project Authors, and JetBrains Mono, by JetBrains. All three are under the SIL Open Font
-  License. The page's two files are subsets: Latin, weights 400 to 700 and 400 to 500.
+- **Type**: the film and the page are set in Inter Tight, by The Inter Project Authors, and
+  JetBrains Mono, by JetBrains. Both are under the SIL Open Font License. The page's two files
+  are subsets: Latin, weights 400 to 700 and 400 to 500.
 
 Maria Martins, Lisbon. [GitHub](https://github.com/Imacx-maria) · [X](https://x.com/MariaMartinsPT)

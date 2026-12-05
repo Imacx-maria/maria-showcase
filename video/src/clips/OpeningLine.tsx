@@ -2,7 +2,7 @@ import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
 import { PAGES } from "../film/pages";
 import { GUT, Ground, RunningHead, ToneProvider, at, clamp, col, inOut, label, span, useT, type Tone } from "../swiss/system";
-import { ARCHIVO, F, INKED, PAPER } from "../theme";
+import { F, INKED, PAPER } from "../theme";
 
 // The film's first page. It plays right under the page's hero, which already says the name and
 // the claim, so it opens on the next thing the page says: the factory as one line, from an email
@@ -54,7 +54,7 @@ export const OpeningLine = () => {
     <ToneProvider value={TONE}>
       <Ground>
         <RunningHead where="IMACX, Portugal" what="A print factory" page={0} of={PAGES} />
-        <div style={{ ...at(col(0) - 5, 118), font: `${ARCHIVO ? 900 : 700} ${ARCHIVO ? 112 : 124}px/0.96 ${F.display}`, fontStretch: ARCHIVO ? "112%" : undefined, letterSpacing: ARCHIVO ? "-0.04em" : "-0.025em", whiteSpace: "nowrap" }}>
+        <div style={{ ...at(col(0) - 5, 118), font: `700 124px/0.96 ${F.display}`, letterSpacing: "-0.025em", whiteSpace: "nowrap" }}>
           One line, from an email
           <br />
           to an invoice<span style={{ color: TONE.accent }}>.</span>

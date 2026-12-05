@@ -69,7 +69,7 @@ const QW = span(3);
 const ROW = 56;
 const AXIS = 800;
 const BAND = AXIS - 5 * ROW; // where the sheet starts
-const FIGURE = { size: 188, base: 1004 }; // Archivo at line-height 0.82: the baseline is 0.745 em under the top of the box
+const FIGURE = { size: 188, base: 1004 }; // fig() at line-height 0.82: the baseline is 0.745 em under the top of the box
 const X0 = col(3); // the bars start on the second quarter
 const LIMIT = col(9) - GUT; // and "good" ends where the third quarter ends
 

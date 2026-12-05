@@ -136,7 +136,7 @@ const PageYear = () => {
           <circle cx={tip[0]} cy={tip[1]} r={12} fill={G.g4} />
           <circle cx={CX} cy={CY} r={5} fill={G.text} />
         </g>
-        <text x={CX + 22} y={CY - 18} fill={G.text} fontFamily="Archivo" fontWeight={700} fontSize={22} opacity={ring}>
+        <text x={CX + 22} y={CY - 18} fill={G.text} fontFamily="Inter Tight" fontWeight={700} fontSize={22} opacity={ring}>
           {dateOf(Math.round(hand))}
         </text>
       </svg>

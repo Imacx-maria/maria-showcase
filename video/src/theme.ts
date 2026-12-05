@@ -1,9 +1,7 @@
 // Shared constants. The Swiss system (grid, type, motion) is in swiss/system.tsx.
-/** Open until Maria answers (2026-12-05): REMOTION_FACE=archivo keeps the film's first face on the page's colours and lines; unset, the film is set in the page's faces. */
-declare const process: { env: Record<string, string | undefined> };
-export const ARCHIVO = process.env.REMOTION_FACE === "archivo";
+/** The film is set in the page's two faces (Maria, 2026-12-05: "Make sure fonts and style align with the site"). */
 export const F = {
-  display: ARCHIVO ? '"Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif' : '"Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif',
+  display: '"Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif',
   /** Labels and data, as on the page. */
   label: '"JetBrains Mono", ui-monospace, monospace',
   mono: '"Space Mono", ui-monospace, monospace',

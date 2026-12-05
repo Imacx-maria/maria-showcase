@@ -1,6 +1,6 @@
 import { createContext, useContext, type CSSProperties, type ReactNode } from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
-import { ARCHIVO, F, H, INKED, W } from "../theme";
+import { F, H, INKED, W } from "../theme";
 
 // The film's Swiss system (approved by Maria on the GitHub piece, 2026-12-04): one 12-column
 // grid, a running head with a page index, very large figures, and negative space that is placed
@@ -37,18 +37,17 @@ export const useT = () => {
 };
 
 // ---- type
-/** The big figure, tight, with tabular numerals: Inter Tight bold as the page sets its giant line
- *  (or Archivo at its heaviest and widest). Words whose letters would touch at the default
- *  tracking (r before t, i before n) take a looser one. */
-export const fig = (size: number, tracking = -0.045): CSSProperties =>
-  ARCHIVO
-    ? { font: `900 ${size}px/0.82 ${F.display}`, fontStretch: "112%", letterSpacing: `${tracking}em`, fontVariantNumeric: "tabular-nums" }
-    : { font: `700 ${size}px/0.82 ${F.display}`, letterSpacing: `${tracking * 0.5}em`, fontVariantNumeric: "tabular-nums" };
-/** Tracking of a statement (58 px and around) and of a display word: Inter Tight's letters touch where Archivo's did not. */
-export const TIGHT = ARCHIVO ? "-0.035em" : "-0.015em";
-export const TIGHTER = ARCHIVO ? "-0.04em" : "-0.02em";
-/** A label or a datum, as the page sets them: mono, uppercase, open. In Archivo it stays plain text. */
-export const label = (size: number): CSSProperties => (ARCHIVO ? { font: `400 ${size}px/1 ${F.display}` } : { font: `400 ${Math.round(size * 0.9)}px/1 ${F.label}`, letterSpacing: "0.04em", textTransform: "uppercase" });
+/** The big figure, tight, with tabular numerals: Inter Tight bold, as the page sets its giant line.
+ *  The pages of the film were laid out on a face whose baseline, in a box of this line height, is
+ *  0.744 em under the top; Inter Tight's is 0.774 (its hhea ascender and descender), so the box is
+ *  hung 0.03 em higher and every figure still stands on the line its page gave it. The tracking a
+ *  page asks for was also set for that face, which is wider: Inter Tight takes half of it. */
+export const fig = (size: number, tracking = -0.045): CSSProperties => ({ font: `700 ${size}px/0.82 ${F.display}`, letterSpacing: `${tracking * 0.5}em`, fontVariantNumeric: "tabular-nums", marginTop: "-0.03em" });
+/** Tracking of a statement (58 px and around) and of a display word. */
+export const TIGHT = "-0.015em";
+export const TIGHTER = "-0.02em";
+/** A label or a datum, as the page sets them: mono, uppercase, open. */
+export const label = (size: number): CSSProperties => ({ font: `400 ${Math.round(size * 0.9)}px/1 ${F.label}`, letterSpacing: "0.04em", textTransform: "uppercase" });
 export const at = (x: number, y: number, w?: number): CSSProperties => ({ position: "absolute", left: x, top: y, width: w });
 
 /** A line of type rising out of its own baseline. */
