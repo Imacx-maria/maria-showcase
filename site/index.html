@@ -452,8 +452,8 @@
   }, { rootMargin: "-48px 0px 0px 0px", threshold: 0.5 }).observe(film);
   calm.addEventListener("change", () => calm.matches && film.pause());
 
-  // The scheme plays one round of Email Ops, a step at a time, while half of its drawing shows under the
-  // topbar. A step can be picked by hand, which stops it. With less motion asked for it waits for Play, and
+  // The scheme plays one round of Email Ops, a step at a time, while the middle of its drawing shows under
+  // the topbar. A step can be picked by hand, which stops it. With less motion asked for it waits for Play, and
   // then changes step without moving anything.
   (() => {
     const fig = document.getElementById("scheme");
@@ -541,13 +541,12 @@
     steps.forEach((item, i) => item.firstElementChild.addEventListener("click", () => { setPlaying(false); show(i + 1, false); }));
     calm.addEventListener("change", () => setPlaying(!calm.matches && playing));
     document.addEventListener("visibilitychange", () => (document.hidden ? halt() : show(step, true)));
+    const middle = fig.querySelector(".scheme__plate").appendChild(document.createElement("i")); // a line across the drawing's middle
     new IntersectionObserver(([entry]) => {
-      const shows = entry.intersectionRect.height >= Math.min(entry.boundingClientRect.height, entry.rootBounds.height) / 2;
-      if (shows === visible) return;
-      visible = shows;
+      visible = entry.isIntersecting;
       if (visible) show(step, true);
       else halt();
-    }, { rootMargin: "-48px 0px 0px 0px", threshold: Array.from({ length: 21 }, (_, i) => i / 20) }).observe(fig.querySelector(".scheme__plate"));
+    }, { rootMargin: "-48px 0px 0px 0px" }).observe(middle);
     play.textContent = playing ? "Pause" : "Play";
     show(1, false);
   })();

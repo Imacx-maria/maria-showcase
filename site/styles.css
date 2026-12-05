@@ -256,7 +256,8 @@ a:hover { color: var(--accent); }
 .scheme__count { color: var(--text-primary); }
 .scheme__play { min-width: 5ch; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; text-decoration: underline; text-underline-offset: 4px; color: var(--text-primary); cursor: default; transition: var(--transition-color); }
 .scheme__play:hover { color: var(--accent); }
-.scheme__plate { padding: var(--space-8) var(--space-6); background: var(--surface-raised); }
+.scheme__plate { position: relative; padding: var(--space-8) var(--space-6); background: var(--surface-raised); }
+.scheme__plate > i { position: absolute; top: 50%; left: 0; right: 0; height: 0; }
 .scheme__svg { display: block; width: 100%; height: auto; font-family: var(--font-sans); --sc-ink: var(--ink); --sc-body: var(--ink-2); --sc-plan: var(--accent); --sc-plan-text: var(--accent-2); --sc-lbl: var(--mute); }
 .scheme__svg--narrow { display: none; max-width: 420px; margin: 0 auto; }
 .sc-frame { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
