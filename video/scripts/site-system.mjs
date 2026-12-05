@@ -3,6 +3,7 @@
 //   brand/anatomy-of-less/tokens.json  -> site/tokens.css  (the design system "Anatomy of Less" as CSS custom properties)
 //   video/src/data/github-2026.json    -> the block between the year-chart markers in site/index.html
 //   video/scripts/site-scheme.mjs      -> the block between the scheme markers (Email Ops, drawn wide and narrow)
+//   assets/logo/cr7-museu-lockup.svg   -> the block between the lockup markers (Fig. 04)
 // It checks first and writes nothing if the figures typed in the page disagree with their sources,
 // or if a pair of markers does not bound its block and only its block.
 import { readFileSync, writeFileSync } from "node:fs";
@@ -67,7 +68,7 @@ const chart = [
   `<div class="chart__plot" role="img" aria-label="${label}">${bars}</div>`,
   `<div class="chart__months" aria-hidden="true">${months}</div>`,
   `<figcaption class="chart__caption ds-meta ds-meta--sm">`,
-  `  <span><span class="accent">Fig. 02</span>&nbsp;&nbsp;Contributions per week, ${longDate(0)} to ${longDate(days - 1)}</span>`,
+  `  <span><span class="accent">Fig. 03</span>&nbsp;&nbsp;Contributions per week, ${longDate(0)} to ${longDate(days - 1)}</span>`,
   `  <span>Peak ${fmt(peak)}, week of ${longDate(peakWeek * 7)}</span>`,
   `</figcaption>`,
 ].join("\n      ");
@@ -75,10 +76,18 @@ const chart = [
 let page = read("site/index.html");
 const problems = [];
 
+// ---- Fig. 04 opens on the museum's lockup, drawn in the page so that its word can leave
+const lockup = read("assets/logo/cr7-museu-lockup.svg").trim()
+  .replace(/^<svg xmlns="[^"]+"( viewBox="[^"]+")>/, '<svg class="mark__svg"$1><g class="mark__art">')
+  .replace("<g transform", '<g class="mark__museu" transform')
+  .replace(/<\/svg>$/, "</g></svg>");
+if (lockup.split('class="mark__').length !== 4 || /\n|<script|href/.test(lockup)) problems.push("assets/logo/cr7-museu-lockup.svg is not the one-line drawing with one group for MUSEU that Fig. 04 expects");
+
 // ---- each generated block sits between its markers, the first and last thing inside its element
 const blocks = [
   { name: "year-chart", open: '<figure class="chart">', close: "</figure>", html: chart },
   { name: "scheme", open: '<div class="scheme__plate">', close: "</div>", html: scheme.split("\n").join("\n      ") },
+  { name: "lockup", open: '<div class="mark__lockup">', close: "</div>", html: lockup },
 ];
 const count = (text) => page.split(text).length - 1;
 for (const block of blocks) {
