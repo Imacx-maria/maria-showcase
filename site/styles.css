@@ -46,6 +46,7 @@ html.lenis, html.lenis body { height: auto; }
    a line's mask is deepened by what its descenders need, and gives the same back, so nothing is cut or moved */
 .reveal-pending [data-split="heading"] { visibility: hidden; }
 .split-line-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+@media print { .split-line { transform: none !important; } } /* on paper, also the sentences nobody scrolled to yet */
 html, body { margin: 0; padding: 0; background: var(--surface-page); color: var(--text-primary); font-family: var(--font-sans); font-feature-settings: "ss01", "cv11"; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 h1, h2, h3, p, dl, dd, figure { margin: 0; }
 a { color: var(--text-primary); text-decoration: none; transition: var(--transition-color); }
