@@ -34,7 +34,8 @@ const server = createServer((request, response) => {
   const path = resolve(join(root, decodeURIComponent(new URL(request.url, "http://localhost").pathname)));
   try {
     if (!path.startsWith(root + sep)) throw new Error("outside the prototype's folder");
-    response.writeHead(200, { "content-type": TYPES[extname(path)] ?? "application/octet-stream" }).end(readFileSync(path));
+    const body = readFileSync(path);
+    response.writeHead(200, { "content-type": TYPES[extname(path)] ?? "application/octet-stream" }).end(body);
   } catch {
     response.writeHead(404).end();
   }

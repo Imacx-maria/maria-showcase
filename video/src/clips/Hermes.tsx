@@ -189,7 +189,7 @@ export const Hermes = () => {
               <Rise from={from + 3}>{part.title[1]}</Rise>
             </div>
             <div style={{ ...at(CARD.pad, 204, LEFT.w - 2 * CARD.pad), font: `400 24px/1.4 ${F.display}`, color: TONE.mute, opacity: t(from + 6, from + 22) }}>{part.text}</div>
-            <div style={{ position: "absolute", left: CARD.pad, right: CARD.pad, bottom: 30, display: "flex", flexDirection: "column", gap: 14, ...label(20), whiteSpace: "nowrap", opacity: t(from + 8, from + 24) }}>
+            <div style={{ position: "absolute", left: CARD.pad, right: CARD.pad, bottom: 30, display: "flex", flexDirection: "column", gap: 14, ...label(20), whiteSpace: "nowrap" }}>
               {part.states.map((state) => (
                 <span key={state.say} style={{ color: state.on === on ? TONE.text : TONE.mute }}>
                   <span style={{ color: TONE.accent, opacity: state.on === on ? 1 : 0 }}>■ </span>
