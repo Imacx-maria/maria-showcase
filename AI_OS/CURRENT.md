@@ -1,82 +1,102 @@
 # Current State
 
-Last updated: 2026-12-04
+Last updated: 2026-12-05
 
 ## Active Goal
 
-Build the assets and one standalone clip per project, dramatic and AAA, so the film can be
-assembled and judged. Sequence: apps, sites, Awwwards, then the jet and the logo. Maria asked to
-try the art direction on one clip. She rejected the first pilot as PowerPoint and set two
-concepts: the film as a book, and a Swiss data piece for the GitHub numbers.
+The film's second pass is assembled (108 s): it answers Maria's notes on v1 of 2026-12-05, whose
+point was that the film must read "developer", not "designer". The page is deployed behind Vercel
+login. Maria watches both and fine-tunes; then the launch steps, which are hers: open the page to
+the public, make the repo public, publish the profile README, send the application
+(https://grok.com/builders?apply=true: GitHub profile and "Links to your work").
 
 ## Active Branch / Deployment / Workspace
 
-- Repo/workspace: `D:\Projects\maria-showcase` (gpu, `IMACX-GPU`)
-- Branch: `claude/visual-system-first-look` (style frames, video package, book and GitHub pilots; waiting on Maria's eye); `main` holds the setup and the logo
-- Jet: its own thread and worktree, branch `claude/jet-model`, writes only under `3d/jet/`
-- Deployment/proof URL: n/a (no Vercel page yet)
+- Repo: GitHub `Imacx-maria/maria-showcase`, private until launch
+- The film: `video/out/film-v3.mp4` (local, git-ignored). Render: `npx remotion render src/index.ts Film out/film.mp4` in `video/`
+- The page: https://maria-showcase-opal.vercel.app, Vercel project `maria-showcase`, team `maria-martins-projects`. Every deployment asks for a Vercel login (`ssoProtection: all`) until Maria opens it: Project Settings, Deployment Protection, Vercel Authentication off
+- Deploying the page: from a box where the Vercel CLI is logged in to that team. `bash video/scripts/site-media.sh out/film.mp4` builds `site/media/film.mp4` (git-ignored) and the poster; then `npx vercel deploy --prod --yes --scope maria-martins-projects` in `site/`
+- Jet: its own thread and worktree, branch `claude/jet-model`, writes only under `3d/jet/`; frames land in `3d/jet/frames/` (git-ignored), and `bash video/scripts/jet-frames.sh` turns them into the film's footage
 
 ## Known Working Behavior
 
-- Blender 5.3.0 on gpu renders on the GPU: Cycles lists `AMD Radeon RX 7600 XT [HIP]` (`3d/jet/scripts/probe_devices.py`); no OptiX or CUDA device.
-- Visual system, first look: `brand/tokens.css` (Archivo and Space Mono, Maria's own pair from the IMACX site; ink `#0a0a0a`, paper `#f4f2ee`, the mark's gold; the stroke of the 7 at 25.1 degrees as the recurring shape and the cut between clips). Two style frames in `brand/styleframes/`.
-- The mark exists as vector in `assets/logo/` (three SVGs), checked against the source PNG: every inked pixel within one pixel (`assets/logo/README.md`).
+- Visual system: Swiss, approved by Maria on GitHub year v3. In code: `video/src/swiss/system.tsx` (12-column grid, running head, sheet rows, big figures, column wipe). The brief every chapter was built to: `video/ART-DIRECTION.md`; its last section is the second pass.
+- Beat grid: 100 bpm, 18 frames a beat, 72 a bar (`video/src/film/beats.ts`). `video/src/film/cut.json` lists the chapters with their bars, how they leave, their energy, an optional `hit` (a beat where the picture cuts) and an optional `land` (a beat where something lands). `Film.tsx` assembles the picture from it and `scripts/score.py` writes the score from it.
+- The film, composition `Film` (`FilmSilent` without sound), 45 bars, 3,240 frames, 108 s:
 
-- Video package `video/` (Remotion 4.0.539, React 19, three.js, pnpm): `pnpm typecheck` clean; renders 1920x1080, 30 fps, H.264. WebGL needs ANGLE (`video/remotion.config.ts`).
-- Book pilot v1: `video/out/book-pilot-v1.mp4` (14.7 s, local, git-ignored), composition `BookPilot`. Beats: the book rises under "Maria Martins"; cover spread "Dev / & Creative"; page turn to the race film and the IMACX title page; page turn to the site as a double-page plate; camera down into the plate, full frame, the F1 assembles and the statement lands; back out; page turn to the "App / V2" opener.
-- The book is real 3D (`video/src/book/`): sheets bend as they turn (`sheet.ts`), pages are textures drawn per frame from baked page designs and footage frames (`BookScene.tsx`), with cast shadows. Printed pages are designed in HTML (`Pages.tsx`) and baked with `bash video/scripts/bake-pages.sh`.
-- GitHub year v3: `video/out/github-year-v3.mp4` (17.2 s), composition `GithubYear`: four Swiss pages on one 12-column grid, in GitHub's dark and green, no boxed cards. 01 the total on top (7,039) with the year dial running off the lower right and a four-row sheet on the dial's axis; 02 the rank (Top 0.5%, a field of 200 cells collapsing to one); 03 growth per month, one bar per grid column (x133, January to November); 04 "One year/ of building" over four figures (streak 47, active days 184, TypeScript, Wednesday). A frame-sized contribution graph is the break after page one; later pages leave by a column wipe. Data: `video/src/data/github-2026.json`, read from the GitHub API on 2026-12-04; rank and language shares are git-wrapped.com's and credited on screen. v1 and v2 are superseded.
-- Site footage is filmed frame by frame on a virtual clock (`video/scripts/capture-scroll.mjs`; takes for the IMACX site: `video/scripts/capture-imacx-site.sh`). Stills sheet for any composition: `bash video/scripts/stills.sh <Id> <cols> <frames...>`.
-- First look `ImacxSite` (slant wipe, lower-third) is kept in the code but superseded: Maria rejected it.
+| # | Page | Chapter | Bars | Composition | The idea |
+|---|---|---|---|---|---|
+| 0 | 00 | Opening | 2 | `Opening` | The grid draws, the name lands on it, the contents count in |
+| 1 | / | Apps | 2 | `AppsIntro` | Three bands in the colours of the three chapters: Web, Desktop, Android, each with its stack |
+| 2 | 01 | App V2 | 4 | `AppV2Film` | "Web app/ from quote to invoice": the product plays; tables, policies, tests counted |
+| 3 | 02 | Desk | 2 | `DeskFilm` | "Desktop app/ Windows and Linux": the command palette's letters typed giant |
+| 4 | 03 | Hermes | 2 | `Hermes` | "Android app/ a private messenger": ask, preview, approve, receipt |
+| 5 | / | Sites and shops | 1 | `SitesIntro` | Four columns, 04 to 07, in the colours of the chapters, each with its stack: a count-in |
+| 6 | 04 | IMACX site | 4 | `ImacxSite` | The car assembles from 102 parts, then the picture pulls back to the site and scrolls it |
+| 7 | 05 | Jocril | 3 | `Jocril` | Storefront, catalogue, one product, the price falling by quantity, checkout |
+| 8 | 06 | Girly Things | 3 | `GirlyThings` | Three pages of the shop scrolling side by side over the name |
+| 9 | 06 | Girly Things, measured | 2 | `GirlyThingsTech` | Lighthouse 95 / 100 / 100 / 100, lab metrics against their limits, the SEO sheet |
+| 10 | 07 | Aresta | 3 | `Aresta` | The store: catalogue, product, print technique, price table; then commits per day |
+| 11 | 08 | SnapShift | 2 | `SnapShift` | A scripted play of the game as a strip, then the courier's live speed |
+| 12 | 09 | Flow Party | 3 | `FlowParty` | Awwwards Site of the Day and the six who made it; then the Developer Award and what its jury scores |
+| 13 | / | GitHub, 2026 | 5 | `GithubYearFilm` | The approved pages on faster clocks (`GithubYear` is the approved long cut) |
+| 14 | / | Closing | 7 | `Closing` | The jet, the push-in to the painted logo, the cut to the drawn one, the end card, the celebration |
+
+- Closing: the cut from the painted logo to the vector lands on beat 15. The vector is laid over the last frame of the shot by a homography (`video/scripts/fit-mark.py`; matrix in `Closing.tsx`). The end card says "I designed this logo" (logo and brand image: Maria Martins; made for Museu CR7, Cristiano Ronaldo's museum), credits the aircraft as a model and the livery to Happy Design. On beat 22 an original pictogram of Cristiano Ronaldo's celebration lands beside the logo, named "Siu".
+- Score: `python video/scripts/score.py` writes `video/public/audio/score.wav` (git-ignored): synthesised, no samples, -14.0 LUFS.
+- The page `site/` (plain HTML and CSS, Archivo): name, film, nine project rows in the film's order, the GitHub figures, the logo.
+- Footage: every chapter has a capture script (`video/scripts/capture-*.sh`) that films the real site or app frame by frame on a virtual clock into `video/public/captures/` (git-ignored). App V2 and Desk are filmed on invented names (`video/scripts/demo/`); the real-name lists stay in the ignored `video/scripts/demo/local/`.
+- Every number on screen was counted with a command; the commands are beside the numbers in `video/src/data/apps-facts.json`, `video/src/data/girly-things-measured.json`, `video/src/clips/aresta/*.json`, `video/src/clips/imacx-site/*.json` and the header of each chapter file.
+- The logo exists as vector in `assets/logo/` (three SVGs), checked against the source PNG (`assets/logo/README.md`).
+- Stills sheet for any composition: `bash video/scripts/stills.sh <Id> <cols> <frames...>`; frames out of a render: `bash video/scripts/pull-frames.sh <video> <name> <cols> <frames...>`.
 
 ## Known Broken Or Unproven Behavior
 
-- Two pilots only (book, GitHub year); no jet model yet; no music or sound. Maria has seen book v1 and GitHub v1 and v2. She prefers the Swiss direction to the book and asked to iterate on it; v3 is that iteration and is not yet seen.
-- The book pilot is a demo of the mechanism: Maria notes the IMACX site chapter is not done.
-- Page copy is placeholder where it is not a verified fact: "The system the factory runs on." (App page) and the folio numbers.
-- MUSEU in the lockup is the least certain part of the vector (two-pixel strokes in the source); Maria's eye decides.
-- Direction: Swiss (Maria, 2026-12-04). The look of v3 itself is not yet judged. `brand/tokens.css` and the style frames describe the rejected first look; they are not updated yet.
+- Maria has not seen the second pass, and has not heard the score.
+- The score was written and levelled by measurement only (loudness, band balance); no ear has judged it.
+- The page is not public and the repo is private, so the "Source" links on the page and in the end card do not open for a stranger yet.
+- Before the repo goes public: GitHub still serves, by its hash, an unreferenced commit of the task branch that held a private-network address and an ssh user name in a capture script (the branch was squashed and force-pushed; no branch or tag points at it). The history of `main` also holds a workstation name and one path on another machine in two docs. Neither is a credential. Maria decides between two routes, and the repo stays private until the route she chose is finished and checked:
+  - Recreate the repository from the final tree (one commit) under the same name. This clears both. Check: `git log --oneline --all` shows one commit, and `gh api repos/Imacx-maria/maria-showcase/commits/cb71602` answers "No commit found".
+  - Ask GitHub Support to purge the unreferenced commit. A request sent is not a purge done: the same `gh api` call must answer "No commit found" first. This route leaves the workstation name and the path in the history of `main`; Maria then either accepts those two as public, in writing here, or takes the first route after all.
+- Flow Party's own domain now serves an unrelated gambling page: never link or film it. The footage is the Internet Archive copy of 26 February 2024, and the take stops before the speakers' photos.
+- Girly Things: the first page's footage shows the brand's own photo of a woman holding a planner (what the live site shows; Maria's call). On the measured page, mobile LCP (2.96 s) is past Lighthouse's 2.5 s limit and is left off the chart; the hero image is the element.
+- Jocril: the shop's own listing says "3 referências" while its sitemap has 346 product pages; the film says "346 product pages". Maria confirms the number.
+- IMACX: the portfolio shot shows client names and one client's logo for about half a second, as the public site does. Lighthouse desktop performance is 89 from one run.
+- Hermes footage shows the app's sample data, which names a machine and a model label. Desk's quote builder shows the fixture's line items and prices.
+- The page's copy of the film is not in the repository, so a Git-connected Vercel deploy would publish the page without it.
+- "Twelve a year" is Awwwards Site of the Month, which the Flow Party entry does not show; the film says Site of the Day (one a day) and Developer Award.
 
-## Verified Facts For On-Screen Use (2026-12-04)
+## Verified Facts For On-Screen Use (2026-12-05)
 
-| Project | Stack (from manifests) | Number (from git) | Where it lives |
+| Project | Stack (from manifests) | Numbers (counted) | Where it lives |
 |---|---|---|---|
-| IMACX App V2 | Next.js 16, React 19, TypeScript, Supabase (Postgres), Vitest, Playwright | 1,630 commits since 2026-06-11 | gpu `D:\Projects\Imacx\imacx-app-v2`; imacx-app-v2.vercel.app |
-| IMACX Desk | Tauri 2, Rust, SQLite, vanilla JS UI; Windows and Linux | 949 commits since 2026-08-04 | gpu `D:\Projects\Imacx\app-orc\app-desktop` |
-| IMACX site | Static HTML, GSAP, ScrollTrigger, Lenis | 220 commits since 2026-11-16 | gpu `D:\Projects\Imacx\imacx-homepage`; imacx-homepage.vercel.app |
-| Girly Things | Next.js 16, React 19, TypeScript 7, Payload 3, Drizzle, Tailwind 4 | 423 commits, 2026-09-19 to 2026-11-30 | xenu `/run/media/xenu/FAST_USB/projects/girly-things-new`; girly-things.com |
-| Aresta Online | Next.js 16, React 19, TypeScript 6, Payload 4, Supabase, Tailwind 4 | 1,128 commits, 2026-11-15 to 2026-11-30 | gpu `D:\Projects\aresta-online` |
-| SnapShift | Three.js, TypeScript, Vite, Blender assets | n/a | gpu `D:\Projects\snapshift`; snapshift-ecru.vercel.app |
-| Hermes messenger | Kotlin, Jetpack Compose (Android) | 193 commits, 2026-09-14 to 2026-10-05 | xenu `/run/media/xenu/FAST_USB/projects/hermes-android-app-v3` |
-| Flow Party | Webflow, team of six | Awwwards Site of the Day, 26 Feb 2024, score 7.72, plus Developer Award | awwwards.com/sites/flow-party |
+| IMACX App V2 | Next.js 16, React 19, TypeScript, Supabase Postgres | 1,709 commits since 2026-06-11; 87 tables, 316 migrations, 235 row-level-security policies, 3,663 unit tests, 149 end-to-end tests | imacx-app-v2.vercel.app |
+| IMACX Desk | Tauri 2, Rust, SQLite; Windows and Linux | 949 commits since 2026-08-04; 232 Rust commands, 67 tables; quotes offline and syncs | desktop app |
+| Hermes messenger | Kotlin, Jetpack Compose (no Material), WebRTC | 193 commits on 6 days; 281 unit tests; 13,944 lines of Kotlin | Android app |
+| IMACX site | Static HTML, GSAP ScrollTrigger, Lenis; raw WebGL2 and three.js for the car | 102 parts; 220 commits since 2026-11-16; Lighthouse desktop 89 / 100 / 100 / 100 | www.imacx.pt |
+| Jocril shop | Next.js 16, Payload CMS 3, Postgres | 346 product pages (sitemap); 1,065 tests declared; 262 commits since July 2026 | loja.jocril.pt |
+| Girly Things | Next.js 16, React 19, Payload 3, Postgres | Lighthouse mobile 95 / 100 / 100 / 100, desktop 100 four times; 52 sitemap URLs, all with unique titles and self canonicals; 423 commits | girly-things.com |
+| Aresta Online | Next.js 16, Payload 4, Supabase Postgres | 12,356 products; 1,128 commits in sixteen days; 783 tests declared; 28 migrations | aresta-online.vercel.app (pre-launch) |
+| SnapShift | Three.js, TypeScript, Vite; 27 models made in Blender | n/a | snapshift-ecru.vercel.app |
+| Flow Party | Webflow, team of six: Joseph Berry, Melissa Mendez, Diego Toda de Oliveira, Eric W Odom, Rahul Miah, Maria Martins | Awwwards Site of the Day, 26 Feb 2024, 7.72; Developer Award 7.2 (six criteria, 6.80 to 7.60) | awwwards.com/sites/flow-party |
 
-GitHub, read from the API on 2026-12-04: 7,026 contributions in 2026, 184 active days, longest
-streak 47 days (still running), almost all in private repos. Maria's git-wrapped.com cards
-(`refs/github-wrapped/`, made earlier) say 6,714, 182 and 44, languages TypeScript 49%, HTML 22%,
-Rust 21%, Shell 4%, QML 4%, and "Top 0.5%", which is that site's own ranking. Re-read the API on
-render day.
+GitHub, read from the API on 2026-12-04 (`video/src/data/github-2026.json`): 7,039 contributions
+in 2026, 184 active days of 338, longest streak 47 days (still running), almost all in private
+repos. "Top 0.5%" and the language shares are git-wrapped.com's and are credited on screen.
 
-Jet reference set: `refs/jet/web/MANIFEST.md` (14 photos, local only). Read off them, by eye:
-13 cabin windows port, 14 plus an overwing hatch starboard; pinstripes ring the nose and run
-below the window line to about the wing root; the mark is roughly 11% of door height tall and
-sits between the cockpit side window and the door; the silhouette is aft of the door; nacelles
-carry "LX-GOL" in faint grey; the starboard side shows no mark (one frame only). Missing:
-head-on, tail-on, top, underside, and any dimensioned three-view drawing.
+Awwwards, read 2026-12-05 (awwwards.com/about-evaluation, /faqs): a site goes to a minimum of 18
+jury members; one Site of the Day a day; every Site of the Day goes to a developer jury, and a
+score above 7 is a Developer Award.
 
-Filming on demo data, routes found but not yet tried: App V2 keeps prototype pages with their own
-data files at its repo root (`Dashboard.html`, `assets/*-data.js`); IMACX Desk has a standalone UI
-(`ui/IMACX Desk.html`) and `tests/fixtures`.
-
-Film format, taken from the earlier Remotion project (`imacx-tutoriais-video`): 1920x1080, 30 fps,
-H.264, one composition driven by JSON props.
-
-Jet: Bombardier Global Express XRS, LX-GOL. Livery "Carboneum" by Happy Design. The mark sits
-port side, forward of the door: black stencil letters, gold stroke on the 7, no "MUSEU".
+Jet: Bombardier Global Express XRS, LX-GOL. Livery "Carboneum" by Happy Design, painted figure
+included. The logo sits port side, forward of the door: black stencil letters, gold stroke on the
+7, no "MUSEU". The reference photos (`refs/jet/`, local only) are never published.
 
 ## Next Safe Action
 
-Maria judges GitHub year v3 (`video/out/github-year-v3.mp4`). Then carry the Swiss system (the
-12-column grid, the running head, big figures, rules, one accent) to the project chapters: App V2
-and IMACX Desk on demo data, the IMACX site, Girly Things, Aresta Online (Maria: can be shown).
-Whether the book survives as separators inside a Swiss film is Maria's call. The jet runs in its
-own thread.
+Maria watches `video/out/film-v3.mp4` and opens the page (logged in to Vercel), then says what to
+change. Launch, in order, when she is happy, each step only after the one before it is done: the
+history decision above, carried out and checked as written there (deciding is not enough);
+Vercel Authentication off; repo public
+(`gh repo edit Imacx-maria/maria-showcase --visibility public --accept-visibility-change-consequences`);
+profile README (`profile/README.md` goes into a public repo named `Imacx-maria`); send the form.

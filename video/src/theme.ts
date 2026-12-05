@@ -5,6 +5,9 @@ export const F = {
   serif: '"Newsreader", "Times New Roman", serif',
 } as const;
 
+/** The ground of the project chapters; each chapter adds its own accent. */
+export const INK = { bg: "#0a0a0a", line: "#2b2b2b", text: "#f4f2ee", mute: "#8f8b84" } as const;
+
 export const W = 1920;
 export const H = 1080;
 export const FPS = 30;

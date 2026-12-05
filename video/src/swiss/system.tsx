@@ -34,15 +34,16 @@ export const useT = () => {
 };
 
 // ---- type
-/** The big figure: Archivo at its heaviest and widest, tight, with tabular numerals. */
-export const fig = (size: number): CSSProperties => ({ font: `900 ${size}px/0.82 ${F.display}`, fontStretch: "112%", letterSpacing: "-0.045em", fontVariantNumeric: "tabular-nums" });
+/** The big figure: Archivo at its heaviest and widest, tight, with tabular numerals. Words whose
+ *  letters would touch at the default tracking (r before t, i before n) take a looser one. */
+export const fig = (size: number, tracking = -0.045): CSSProperties => ({ font: `900 ${size}px/0.82 ${F.display}`, fontStretch: "112%", letterSpacing: `${tracking}em`, fontVariantNumeric: "tabular-nums" });
 export const at = (x: number, y: number, w?: number): CSSProperties => ({ position: "absolute", left: x, top: y, width: w });
 
 /** A line of type rising out of its own baseline. */
 export const Rise = ({ from, children, style }: { from: number; children: ReactNode; style?: CSSProperties }) => {
   const t = useT();
   return (
-    <div style={{ overflow: "hidden", paddingBottom: "0.1em", marginBottom: "-0.1em", ...style }}>
+    <div style={{ overflow: "hidden", padding: "0 48px 0.1em", margin: "0 -48px -0.1em", ...style }}>
       <div style={{ transform: `translateY(${(1 - t(from, from + 26)) * 106}%)` }}>{children}</div>
     </div>
   );

@@ -1,0 +1,104 @@
+/* The page the film lives on, in the film's own system: one 12-column grid, a running head,
+   hairlines, very large type, one accent, space left empty on purpose (brand/tokens.css). */
+@font-face { font-family: "Archivo"; src: url("fonts/Archivo.ttf") format("truetype"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+
+:root {
+  --bg: #f4f2ee;
+  --text: #0a0a0a;
+  --mute: #6f6a62;
+  --line: #cbc7be;
+  --accent: #867747; /* the gold of the CR7 mark */
+  --m: clamp(20px, 3.4vw, 64px);
+  --gut: clamp(12px, 1.25vw, 24px);
+  --display: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0a0a0a; --text: #f4f2ee; --mute: #8f8b84; --line: #2b2b2b; --accent: #a8975c; }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); font: 400 clamp(16px, 1.2vw, 21px)/1.4 var(--display); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+a:hover, a:focus-visible { color: var(--accent); }
+a:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+.page { padding: 0 var(--m); max-width: 2200px; margin: 0 auto; }
+main { container-type: inline-size; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); }
+.mute { color: var(--mute); }
+.accent { color: var(--accent); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* the running head */
+.head { align-items: center; height: clamp(56px, 4vw, 76px); border-bottom: 1px solid var(--line); font-size: clamp(14px, 1vw, 19px); line-height: 1; }
+.head b { grid-column: span 3; }
+.head span { grid-column: span 3; color: var(--mute); }
+.head nav { grid-column: span 3; display: flex; gap: 1.4em; justify-content: flex-end; font-weight: 700; }
+
+/* the name */
+/* sized so that "Martins" spans the twelve columns, as in the film's first page */
+.name { font-weight: 900; font-stretch: 112%; font-size: 23.05cqw; line-height: 0.82; letter-spacing: -0.012em; margin: 0.07em 0 0.1em -0.072em; white-space: nowrap; }
+.axis { border-top: 1px solid var(--text); padding-top: clamp(18px, 1.5vw, 28px); row-gap: 20px; }
+.statement { grid-column: span 6; font-weight: 700; font-size: clamp(30px, 3vw, 58px); line-height: 1; letter-spacing: -0.035em; }
+.intro { grid-column: 7 / span 6; font-size: clamp(17px, 1.25vw, 23px); line-height: 1.45; color: var(--mute); max-width: 44em; }
+.intro b { color: var(--text); }
+
+/* the film */
+.film { margin-top: clamp(40px, 5vw, 96px); }
+.film video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0a0a0a; }
+.caption { padding: 14px 0 0; row-gap: 6px; font-size: clamp(14px, 1vw, 19px); }
+.caption b { grid-column: span 3; }
+.caption span { grid-column: span 9; color: var(--mute); }
+
+/* sections */
+section { margin-top: clamp(72px, 9vw, 176px); }
+.label { border-top: 1px solid var(--text); padding-top: 14px; font-size: clamp(14px, 1vw, 19px); line-height: 1; }
+.label b { grid-column: span 6; }
+.label span { grid-column: span 6; text-align: right; color: var(--mute); }
+h2 { font-weight: 900; font-stretch: 112%; font-size: clamp(56px, 11vw, 230px); line-height: 0.84; letter-spacing: -0.045em; margin: 0.16em 0 0.3em -0.05em; }
+
+/* the index: one project per row, on hairlines */
+.row { align-items: baseline; padding: clamp(14px, 1.3vw, 24px) 0; border-bottom: 1px solid var(--line); row-gap: 6px; }
+.row:first-of-type { border-top: 1px solid var(--line); }
+.row .no { grid-column: span 1; color: var(--mute); font-variant-numeric: tabular-nums; }
+.row h3 { grid-column: span 3; font-weight: 700; font-size: clamp(24px, 2.3vw, 44px); line-height: 1; letter-spacing: -0.03em; }
+.row .what { grid-column: span 4; }
+.row .stack { grid-column: span 2; color: var(--mute); font-size: 0.86em; }
+.row .fact { grid-column: span 2; text-align: right; font-size: 0.86em; }
+.row .fact a { font-weight: 700; }
+
+/* figures */
+.figures { row-gap: 40px; }
+.figures div { grid-column: span 3; border-top: 1px solid var(--line); padding-top: 16px; }
+.figures b { display: block; font-weight: 900; font-stretch: 112%; font-size: clamp(48px, 6.6vw, 132px); line-height: 0.9; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; margin: 0.25em 0 0.12em -0.04em; }
+.figures span { color: var(--mute); }
+.note { margin-top: 28px; font-size: 0.82em; color: var(--mute); }
+
+/* the mark */
+.mark { align-items: end; row-gap: 32px; }
+.mark .plate { grid-column: span 7; background: #f4f2ee; padding: 9% 12%; border: 1px solid var(--line); }
+.mark .plate img { display: block; width: 100%; height: auto; }
+.mark .text { grid-column: 9 / span 4; }
+.mark .text p + p { margin-top: 1em; color: var(--mute); }
+
+footer { margin-top: clamp(72px, 9vw, 176px); padding: 20px 0 clamp(40px, 5vw, 96px); border-top: 1px solid var(--text); row-gap: 14px; font-size: clamp(14px, 1vw, 19px); }
+footer p { grid-column: span 6; color: var(--mute); max-width: 40em; }
+footer nav { grid-column: span 6; display: flex; gap: 1.4em; justify-content: flex-end; font-weight: 700; }
+
+@media (max-width: 860px) {
+  .head b { grid-column: span 6; }
+  .head span { display: none; }
+  .head nav { grid-column: span 6; }
+  .statement, .intro, .caption b, .caption span, .label b, .mark .plate, .mark .text, footer p, footer nav { grid-column: 1 / -1; }
+  .label span { display: none; }
+  .row .no { grid-column: span 2; }
+  .row h3 { grid-column: span 10; }
+  .row .what, .row .stack, .row .fact { grid-column: 3 / -1; text-align: left; }
+  .figures div { grid-column: span 6; }
+  footer nav { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row h3 { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+  .row:hover h3 { transform: translateX(0.25em); }
+}

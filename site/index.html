@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maria Martins: selected work, 2026</title>
+<meta name="description" content="Three apps, five sites, a game and one logo, in a film of under two minutes. Designed and built in Lisbon with a fleet of coding agents.">
+<meta property="og:title" content="Maria Martins: selected work, 2026">
+<meta property="og:description" content="Three apps, five sites, a game and one logo, in a film of under two minutes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://maria-showcase-opal.vercel.app/">
+<meta property="og:image" content="https://maria-showcase-opal.vercel.app/media/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="fonts/Archivo.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+
+<header class="head grid">
+  <b>Maria Martins</b>
+  <span>Lisbon</span>
+  <span>Selected work, 2026</span>
+  <nav>
+    <a href="https://github.com/Imacx-maria">GitHub</a>
+    <a href="https://x.com/MariaMartinsPT">X</a>
+  </nav>
+</header>
+
+<main>
+<h1 class="name">Maria<br>Martins</h1>
+<div class="axis grid">
+  <p class="statement">Selected work<span class="accent">/</span> 2026</p>
+  <p class="intro">Three apps, five sites, a game and one logo. I design the product, decide how it is built, and direct a fleet of coding agents that builds it with me: <b>Claude, Codex, Grok</b>.</p>
+</div>
+
+<div class="film">
+  <video controls muted loop playsinline preload="metadata" poster="media/poster.jpg">
+    <source src="media/film.mp4" type="video/mp4">
+  </video>
+  <div class="caption grid">
+    <b>The film, <span class="num">1 min 48 s</span></b>
+    <span>It starts muted; the score is in the player. Every frame is rendered from code in this repository: the pages are React components, the jet is a Blender model, the score is synthesised.</span>
+  </div>
+</div>
+
+<section id="work">
+  <div class="label grid"><b>Index</b><span>Three apps, four sites and shops, a game, two awards</span></div>
+  <h2>Work</h2>
+
+  <article class="row grid">
+    <span class="no">01</span>
+    <h3>App V2</h3>
+    <p class="what"><b>Web app.</b> The system a print and display factory runs on, from quote to invoice: quotes, production, logistics, billing, finance. <span class="num">87</span> tables behind <span class="num">235</span> row-level-security policies, <span class="num">3,663</span> unit tests and <span class="num">149</span> end-to-end tests.</p>
+    <p class="stack">Next.js 16, React 19, TypeScript, Supabase Postgres</p>
+    <p class="fact"><span class="num">1,709</span> commits since June</p>
+  </article>
+  <article class="row grid">
+    <span class="no">02</span>
+    <h3>Desk</h3>
+    <p class="what"><b>Desktop app,</b> Windows and Linux. The same factory's sales desk: an email request becomes a quote. It works offline on a local database and syncs when it is back; <span class="num">232</span> Rust commands sit behind the interface.</p>
+    <p class="stack">Tauri 2, Rust, SQLite</p>
+    <p class="fact"><span class="num">949</span> commits since August</p>
+  </article>
+  <article class="row grid">
+    <span class="no">03</span>
+    <h3>Hermes</h3>
+    <p class="what"><b>Android app.</b> A private messenger for my own bots, one at a time or in a room together, with live voice over WebRTC. The interface is drawn on Compose foundation with the app's own components.</p>
+    <p class="stack">Kotlin, Jetpack Compose, WebRTC</p>
+    <p class="fact"><span class="num">281</span> unit tests</p>
+  </article>
+  <article class="row grid">
+    <span class="no">04</span>
+    <h3>IMACX</h3>
+    <p class="what"><b>Website.</b> The factory's site. Scrolling builds a cardboard racing car from <span class="num">102</span> parts, then the site goes on under it.</p>
+    <p class="stack">HTML, CSS, GSAP ScrollTrigger, Lenis</p>
+    <p class="fact"><a href="https://www.imacx.pt/en/">www.imacx.pt</a></p>
+  </article>
+  <article class="row grid">
+    <span class="no">05</span>
+    <h3>Jocril</h3>
+    <p class="what"><b>Online shop</b> for acrylic displays: <span class="num">346</span> product pages, prices by quantity, a cart and a checkout, on a CMS the owner edits.</p>
+    <p class="stack">Next.js 16, Payload CMS 3, Postgres</p>
+    <p class="fact"><a href="https://loja.jocril.pt">loja.jocril.pt</a></p>
+  </article>
+  <article class="row grid">
+    <span class="no">06</span>
+    <h3>Girly Things</h3>
+    <p class="what"><b>Online shop</b> for personalised planners: choose the cover and the inside, and your name goes on it. Lighthouse, mobile: performance <span class="num">95</span>, accessibility <span class="num">100</span>, best practices <span class="num">100</span>, SEO <span class="num">100</span>; on desktop, four times <span class="num">100</span>.</p>
+    <p class="stack">Next.js 16, Payload CMS 3, Postgres</p>
+    <p class="fact"><a href="https://girly-things.com">girly-things.com</a></p>
+  </article>
+  <article class="row grid">
+    <span class="no">07</span>
+    <h3>Aresta</h3>
+    <p class="what"><b>Online store</b> of Aresta Periférica, for printed promotional products: pick a product, a print technique and a quantity, see the price, pay. Not launched yet.</p>
+    <p class="stack">Next.js 16, Payload CMS 4, Supabase Postgres</p>
+    <p class="fact"><span class="num">1,128</span> commits in sixteen days</p>
+  </article>
+  <article class="row grid">
+    <span class="no">08</span>
+    <h3>SnapShift</h3>
+    <p class="what"><b>Browser game</b> that teaches Git by playing it: change, diff, stage, commit, history.</p>
+    <p class="stack">Three.js, TypeScript, <span class="num">27</span> models made in Blender</p>
+    <p class="fact"><a href="https://snapshift-ecru.vercel.app">snapshift-ecru.vercel.app</a></p>
+  </article>
+  <article class="row grid">
+    <span class="no">09</span>
+    <h3>Flow Party</h3>
+    <p class="what"><b>Two Awwwards awards.</b> A Webflow site made by a team of six, and I was one of them. Site of the Day, 26 February 2024: one site a day, scored by a jury of at least 18. Then the Developer Award, <span class="num">7.2</span>: a second jury, of developers, scores each Site of the Day on semantics, accessibility, performance and markup, and above 7 wins it.</p>
+    <p class="stack">Webflow</p>
+    <p class="fact"><a href="https://www.awwwards.com/sites/flow-party">Awwwards, <span class="num">7.72</span></a></p>
+  </article>
+</section>
+
+<section id="github">
+  <div class="label grid"><b>GitHub, 2026</b><span>Read from the GitHub API on 4 December 2026</span></div>
+  <h2>One year</h2>
+  <div class="figures grid">
+    <div>Contributions<b>7,039</b><span>in 2026, almost all in private repositories</span></div>
+    <div>Active days<b>184</b><span>of 338 so far this year</span></div>
+    <div>Longest streak<b>47</b><span>days in a row, <span class="accent">still running</span></span></div>
+    <div>Rank<b>0.5%</b><span>top of developers on GitHub, by git-wrapped.com</span></div>
+  </div>
+</section>
+
+<section id="mark">
+  <div class="label grid"><b>The CR7 logo</b><span>Identity</span></div>
+  <h2>One logo</h2>
+  <div class="mark grid">
+    <div class="plate"><img src="media/cr7-mark.svg" alt="The CR7 logo: stencil letters C, R and 7, with a gold stroke on the 7" width="1700" height="1000"></div>
+    <div class="text">
+      <p>I designed this logo and the brand image of Museu CR7, the museum of Cristiano Ronaldo. It now flies on his jet, forward of the door.</p>
+      <p>The film ends on it. The aircraft in that shot is a model built for the film; its livery, "Carboneum", is the work of Happy Design. The brand is the museum's; the logo and its brand image are my design.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="grid">
+  <p>Made for the Grok for Builders application, December 2026. Film: Remotion, React and Blender; type: Archivo. The source of the film and of this page is public.</p>
+  <nav>
+    <a href="https://github.com/Imacx-maria/maria-showcase">Source</a>
+    <a href="https://github.com/Imacx-maria">GitHub</a>
+    <a href="https://x.com/MariaMartinsPT">X</a>
+  </nav>
+</footer>
+
+</div>
+<script>
+  // The film starts by itself, muted, unless the viewer has asked for less motion.
+  const film = document.querySelector(".film video");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) film.play().catch(() => {});
+</script>
+</body>
+</html>

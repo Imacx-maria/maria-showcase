@@ -8,9 +8,11 @@
 //
 // Usage:
 //   node scripts/capture-scroll.mjs --url <url> --out <dir> --from <y> --to <y> --seconds <s>
-//        [--fps 60] [--ease inout|linear|out] [--settle <s>] [--hold <s>]
+//        [--fps 60] [--ease inout|linear|out] [--settle <s>] [--hold <s>] [--transform <module>]
+//        [--format png|jpeg]
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { routeThrough } from "./demo/route.mjs";
 
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -25,11 +27,14 @@ const fps = Number(arg("fps", "60"));
 const settle = Number(arg("settle", "1.5")); // virtual seconds run at `from` before filming
 const hold = Number(arg("hold", "0.5")); // virtual seconds filmed at `to` after the move
 const ease = { linear: (t) => t, inout: (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2), out: (t) => 1 - (1 - t) ** 3 }[arg("ease", "inout")];
+const format = arg("format", "png");
 if (!url || !out) throw new Error("--url and --out are required");
 mkdirSync(out, { recursive: true });
 
 const browser = await chromium.launch({ args: ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] });
-const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+const context = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1, locale: arg("locale", "en-US") });
+await routeThrough(context, arg("transform"));
+const page = await context.newPage();
 await page.addInitScript(() => {
   const real = { raf: window.requestAnimationFrame.bind(window), now: performance.now.bind(performance), date: Date.now };
   let on = false;
@@ -95,7 +100,7 @@ for (let f = 0; f < total; f++) {
   const t = Math.min(1, f / Math.max(1, moving - 1));
   await scrollTo(from + (to - from) * ease(t));
   await step();
-  await page.screenshot({ path: `${out}/f${String(f).padStart(5, "0")}.png` });
+  await page.screenshot(format === "jpeg" ? { path: `${out}/f${String(f).padStart(5, "0")}.jpg`, type: "jpeg", quality: 93 } : { path: `${out}/f${String(f).padStart(5, "0")}.png` });
 }
 console.log(`frames ${total} at ${fps} fps, ${((Date.now() - started) / total).toFixed(0)} ms per frame`);
 await browser.close();
