@@ -711,7 +711,7 @@
         const on = live && inView && playing && clip.readyState >= 2;
         if (phase === "lockup") intro.paused(!on);
         else if (phase === "landed") outro.paused(!on);
-        else if (on) clip.play();
+        else if (on) clip.play().catch((no) => { if (no.name === "NotAllowedError") still(); }); // a browser that will not start it gets the still
         else clip.pause();
       };
       const intro = gsap.timeline({ paused: true, onComplete: () => { phase = "flight"; run(); } })
