@@ -1,9 +1,9 @@
 # Maria Martins: selected work, 2026
 
-A film of 1 min 48 s and the page it lives on: three apps, five sites, a game, one year on GitHub
-and one logo, made for my application to Grok for Builders.
+A film of 1 min 48 s and the page it lives on: an agent system, three apps, five sites, a game,
+one year on GitHub and one logo, made for my application to Grok for Builders.
 
-[![The first page of the film: Maria Martins, selected work, 2026](site/media/poster.jpg)](https://maria-showcase-opal.vercel.app)
+[![The first page of the film: one line, from an email to an invoice](site/media/poster.jpg)](https://maria-showcase-opal.vercel.app)
 
 **[Watch the film](https://maria-showcase-opal.vercel.app)**
 
@@ -15,15 +15,16 @@ same grid the picture is cut on.
 
 | | Project | What it is | Built with |
 |---|---|---|---|
-| 01 | **App V2** | Web app. The system a print and display factory runs on, from quote to invoice: 87 tables behind 235 row-level-security policies, 3,663 unit tests, 149 end-to-end tests | Next.js 16, React 19, TypeScript, Supabase Postgres |
+| 01 | **Email Ops** | Agent system. A sales desk run by agents, with a person deciding: it reads the mail, proposes by number and acts on a yes. 118 messages a day, 326 actions executed on approval, 33 rules learned from corrections, 983 unit tests | Python, Gmail, Supabase |
 | 02 | **Desk** | Desktop app, Windows and Linux. The same factory's sales desk: an email request becomes a quote; works offline and syncs; 232 Rust commands behind the interface | Tauri 2, Rust, SQLite |
-| 03 | **Hermes** | Android app. A private messenger for my own bots, with live voice; 281 unit tests | Kotlin, Jetpack Compose, WebRTC |
+| 03 | **App V2** | Web app. The system a print and display factory runs on, from quote to invoice: 87 tables behind 235 row-level-security policies, 3,663 unit tests, 149 end-to-end tests | Next.js 16, React 19, TypeScript, Supabase Postgres |
 | 04 | **IMACX** | Website. Scrolling builds a cardboard racing car from 102 parts, then the site goes on | HTML, CSS, GSAP ScrollTrigger, Lenis |
 | 05 | **Jocril** | Online shop for acrylic displays, 346 product pages | Next.js 16, Payload CMS 3, Postgres |
 | 06 | **Girly Things** | Online shop for personalised planners. Lighthouse on mobile: performance 95, accessibility 100, best practices 100, SEO 100 | Next.js 16, Payload CMS 3, Postgres |
 | 07 | **Aresta** | The online store of Aresta Periférica, for printed promotional products; 1,128 commits in its first sixteen days | Next.js 16, Payload CMS 4, Supabase Postgres |
-| 08 | **SnapShift** | A browser game that teaches Git by playing it | Three.js, TypeScript, Blender |
-| 09 | **Flow Party** | A Webflow site by a team of six. Awwwards Site of the Day, 26 February 2024, and the Developer Award a second, developer jury gives to a Site of the Day it scores above 7 | Webflow |
+| 08 | **Hermes** | Android app. A private messenger for my own bots, with live voice; 281 unit tests | Kotlin, Jetpack Compose, WebRTC |
+| 09 | **SnapShift** | A browser game that teaches Git by playing it | Three.js, TypeScript, Blender |
+| 10 | **Flow Party** | A Webflow site by a team of six. Awwwards Site of the Day, 26 February 2024, and the Developer Award a second, developer jury gives to a Site of the Day it scores above 7 | Webflow |
 | / | **GitHub, 2026** | 7,039 contributions, 184 active days, a streak of 47 days | |
 | / | **The CR7 logo** | The logo and brand image I designed for Museu CR7, the museum of Cristiano Ronaldo | |
 
@@ -39,9 +40,8 @@ invented data. Every number in the film was counted with a command on the day it
   energy. `video/src/film/Film.tsx` assembles the picture from it and `video/scripts/score.py`
   writes the score from it, so a cut and a downbeat are the same frame by construction.
 - **One visual system.** `video/src/swiss/system.tsx`: a 12-column grid, a running head,
-  hairlines, very large figures, one accent per chapter taken from the project itself. Each
-  chapter is its own composition in `video/src/clips/`; the brief every chapter was built to is
-  `video/ART-DIRECTION.md`.
+  hairlines, very large figures, and the page's own paper, ink and one vermillion. Each
+  chapter is its own composition in `video/src/clips/`.
 - **Real products, filmed by script.** The footage is the real site or app, driven by Playwright
   on a virtual clock and saved frame by frame (`video/scripts/capture-*.sh`), so a scroll is as
   smooth at render time as the page can draw it.
@@ -64,7 +64,7 @@ npx remotion render src/index.ts Film out/film.mp4
 ```
 
 The footage under `video/public/captures/` is not in the repository: it is filmed from the
-projects themselves, most of which are private. Without it the typographic pages (`Opening`,
+projects themselves, most of which are private. Without it the typographic pages (`EmailOps`,
 `GithubYear`) render as they are and the others need their capture script run against a checkout
 of the project.
 
@@ -92,8 +92,8 @@ of the project.
   is a model built for the film.
 - **"Top 0.5%"** and the language shares are [git-wrapped.com](https://git-wrapped.com)'s
   reading of my GitHub year; the other figures are read from the GitHub API.
-- **Type**: the film is set in Archivo, by Omnibus-Type; the page in Inter Tight, by The Inter
-  Project Authors, and JetBrains Mono, by JetBrains. All three are under the SIL Open Font
-  License. The page's two files are subsets: Latin, weights 400 to 700 and 400 to 500.
+- **Type**: the film and the page are set in Inter Tight, by The Inter Project Authors, and
+  JetBrains Mono, by JetBrains. Both are under the SIL Open Font License. The page's two files
+  are subsets: Latin, weights 400 to 700 and 400 to 500.
 
 Maria Martins, Lisbon. [GitHub](https://github.com/Imacx-maria) · [X](https://x.com/MariaMartinsPT)

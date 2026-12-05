@@ -1,8 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
-import { COL, Ground, HEAD_RULE, Rise, RunningHead, ToneProvider, WIPE, at, clamp, col, columnWipe, fig, inOut, span, useT, useTone, type Tone } from "../swiss/system";
-import { F, H, W } from "../theme";
+import { PAGES, pageOf } from "../film/pages";
+import { COL, Ground, HEAD_RULE, Rise, RunningHead, ToneProvider, WIPE, at, clamp, col, columnWipe, fig, inOut, span, useT, useTone, type Tone, TIGHT } from "../swiss/system";
+import { F, H, INKED, W } from "../theme";
 
 // Flow Party: the film's one award, so the film's one certificate, in two pages.
 //   page 1  the site fills the page under the head (the ground is the site's own hero colour),
@@ -27,7 +28,7 @@ import { F, H, W } from "../theme";
 // named. Colours: the site's stylesheet (--slate-blue, white, --green-yellow).
 export const FLOW_PARTY_FRAMES = 3 * BAR;
 
-const TONE: Tone = { bg: "#5546ff", line: "#8d84ff", text: "#ffffff", mute: "#cfcbff", accent: "#bfff0a" };
+const TONE: Tone = INKED;
 const SCORE = 7.72;
 const DEV_SCORE = 7.2;
 /** The credit, in the order and spelling the award page gives; each name on two lines. */
@@ -61,7 +62,7 @@ const BASELINE = 1000; // the figure and the award stand on it
 const FIG = 540;
 const RULE = BASELINE + 16;
 const mix = (a: number, b: number, p: number) => a + (b - a) * p;
-const head: CSSProperties = { font: `700 58px/1 ${F.display}`, letterSpacing: "-0.035em", whiteSpace: "nowrap" };
+const head: CSSProperties = { font: `700 58px/1 ${F.display}`, letterSpacing: TIGHT, whiteSpace: "nowrap" };
 const note: CSSProperties = { font: `400 18px/1 ${F.display}` };
 
 // ---- timing, on the beat grid
@@ -93,7 +94,7 @@ const Band = ({ from, land, value, digits, x, award, when, left, right }: { from
           <span style={{ color: tone.mute }}>{when}</span>
         </Rise>
       </div>
-      <div style={{ ...at(col(0), RULE, span(12)), height: 1, background: tone.line, transformOrigin: "left", transform: `scaleX(${t(from - 2, land)})` }} />
+      <div style={{ ...at(col(0), RULE, span(12)), height: 1, background: tone.text, transformOrigin: "left", transform: `scaleX(${t(from - 2, land)})` }} />
       <div style={{ ...at(col(0), RULE + 15), ...note, color: tone.mute, opacity: t(land - 6, land + 12) }}>{left}</div>
       <div style={{ ...at(x, RULE + 15), ...note, color: tone.mute, opacity: t(land, land + 18) }}>{right}</div>
     </>
@@ -119,7 +120,7 @@ const SitePage = () => {
         const hot = i === MARIA;
         return (
           <div key={last} style={at(col(i), 212, COL)}>
-            <div style={{ height: hot ? 3 : 1, background: hot ? TONE.accent : TONE.line, transformOrigin: "left", transform: `scaleX(${t(from, from + 18)})` }} />
+            <div style={{ height: 3, background: hot ? TONE.accent : "transparent", transformOrigin: "left", transform: `scaleX(${t(from, from + 18)})` }} />
             <div style={{ opacity: text, transform: `translateY(${(1 - text) * 10}px)` }}>
               <div style={{ marginTop: hot ? 14 : 16, font: `400 19px/1 ${F.display}`, color: hot ? TONE.accent : TONE.mute, fontVariantNumeric: "tabular-nums" }}>0{i + 1}</div>
               <div style={{ marginTop: 14, font: `700 21px/1.22 ${F.display}`, color: hot ? TONE.accent : TONE.text }}>
@@ -174,7 +175,7 @@ const DeveloperPage = () => {
         const grown = t(from + 6, from + 34);
         return (
           <div key={first} style={at(col(i * 2), 212, span(2))}>
-            <div style={{ height: 1, background: TONE.line, transformOrigin: "left", transform: `scaleX(${t(from, from + 18)})` }} />
+            <div style={{ height: 1 }} />
             <div style={{ opacity: text, transform: `translateY(${(1 - text) * 10}px)` }}>
               <div style={{ marginTop: 16, font: `400 19px/1 ${F.display}`, color: TONE.mute, fontVariantNumeric: "tabular-nums" }}>0{i + 1}</div>
               <div style={{ marginTop: 14, height: 52, font: `700 21px/1.22 ${F.display}` }}>
@@ -182,7 +183,7 @@ const DeveloperPage = () => {
                 <br />
                 <span style={{ color: TONE.mute }}>{second}</span>
               </div>
-              <div style={{ marginTop: 22, font: `700 58px/1 ${F.display}`, letterSpacing: "-0.035em", fontVariantNumeric: "tabular-nums" }}>{(value * grown).toFixed(2)}</div>
+              <div style={{ marginTop: 22, font: `700 58px/1 ${F.display}`, letterSpacing: TIGHT, fontVariantNumeric: "tabular-nums" }}>{(value * grown).toFixed(2)}</div>
             </div>
             {/* the score on a scale of ten */}
             <div style={{ position: "relative", marginTop: 18, height: 5 }}>
@@ -223,7 +224,7 @@ export const FlowParty = () => {
           </AbsoluteFill>
         ) : null}
         <div style={{ position: "absolute", left: 0, top: 0, width: W, height: HEAD_RULE, background: TONE.bg }} />
-        <RunningHead where="awwwards.com/sites/flow-party" what={frame < TURN + 6 ? "Webflow site, 2024" : "Judged on its code"} page={9} of={9} enter />
+        <RunningHead where="awwwards.com/sites/flow-party" what={frame < TURN + 6 ? "Webflow site, 2024" : "Judged on its code"} page={pageOf("FlowParty")} of={PAGES} enter />
       </Ground>
     </ToneProvider>
   );

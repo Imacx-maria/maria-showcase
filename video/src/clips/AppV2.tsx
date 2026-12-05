@@ -1,14 +1,15 @@
 import { ProjectChapter, chapterFrames, type Chapter } from "../swiss/Chapter";
 import { BAR, BEAT } from "../film/beats";
-import { INK } from "../theme";
+import { PAGES, pageOf } from "../film/pages";
+import { INKED } from "../theme";
 
 // IMACX App V2. Footage: the prototype pages in the app's repo, on mock data with invented
 // client names (scripts/capture-appv2.sh). Stack and commit count: AI_OS/CURRENT.md, read from
 // the repo's manifests and git on 2026-12-04.
 const APP_V2: Chapter = {
-  tone: { ...INK, accent: "#f46105" }, // the app's own orange
-  index: 1,
-  of: 9,
+  tone: INKED,
+  index: pageOf("AppV2Film"),
+  of: PAGES,
   name: "App V2",
   nameSize: 372,
   statement: ["From quote to invoice", "one app"],

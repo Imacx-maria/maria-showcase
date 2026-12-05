@@ -1,14 +1,17 @@
 import { createContext, useContext, type CSSProperties, type ReactNode } from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
-import { F, H, W } from "../theme";
+import { F, H, INKED, W } from "../theme";
 
 // The film's Swiss system (approved by Maria on the GitHub piece, 2026-12-04): one 12-column
-// grid, a running head with a page index, hairline rules, very large figures, one accent per
-// chapter, and negative space that is placed on purpose. Pages leave by a column wipe.
+// grid, a running head with a page index, very large figures, and negative space that is placed
+// on purpose. Pages leave by a column wipe. Since the recut of 2026-12-05 it wears the page's
+// design system (theme.ts: paper, ink, one vermillion) and the page's three rules for lines:
+// ink is the frame (the rule under the running head, an axis a page stands on) and drawings;
+// a hairline falls between the rows of a list and nowhere else; nothing else is ruled.
 
 /** A chapter's colours: ground, hairline, text, secondary text, and the one accent. */
 export type Tone = { bg: string; line: string; text: string; mute: string; accent: string };
-const ToneContext = createContext<Tone>({ bg: "#0a0a0a", line: "#2b2b2b", text: "#f4f2ee", mute: "#8f8b84", accent: "#f4f2ee" });
+const ToneContext = createContext<Tone>(INKED);
 export const ToneProvider = ToneContext.Provider;
 export const useTone = () => useContext(ToneContext);
 
@@ -34,16 +37,24 @@ export const useT = () => {
 };
 
 // ---- type
-/** The big figure: Archivo at its heaviest and widest, tight, with tabular numerals. Words whose
- *  letters would touch at the default tracking (r before t, i before n) take a looser one. */
-export const fig = (size: number, tracking = -0.045): CSSProperties => ({ font: `900 ${size}px/0.82 ${F.display}`, fontStretch: "112%", letterSpacing: `${tracking}em`, fontVariantNumeric: "tabular-nums" });
+/** The big figure, tight, with tabular numerals: Inter Tight bold, as the page sets its giant line.
+ *  The pages of the film were laid out on a face whose baseline, in a box of this line height, is
+ *  0.744 em under the top; Inter Tight's is 0.774 (its hhea ascender and descender), so the box is
+ *  hung 0.03 em higher and every figure still stands on the line its page gave it. The tracking a
+ *  page asks for was also set for that face, which is wider: Inter Tight takes half of it. */
+export const fig = (size: number, tracking = -0.045): CSSProperties => ({ font: `700 ${size}px/0.82 ${F.display}`, letterSpacing: `${tracking * 0.5}em`, fontVariantNumeric: "tabular-nums", marginTop: "-0.03em" });
+/** Tracking of a statement (58 px and around) and of a display word. */
+export const TIGHT = "-0.015em";
+export const TIGHTER = "-0.02em";
+/** A label or a datum, as the page sets them: mono, uppercase, open. */
+export const label = (size: number): CSSProperties => ({ font: `400 ${Math.round(size * 0.9)}px/1 ${F.label}`, letterSpacing: "0.04em", textTransform: "uppercase" });
 export const at = (x: number, y: number, w?: number): CSSProperties => ({ position: "absolute", left: x, top: y, width: w });
 
 /** A line of type rising out of its own baseline. */
 export const Rise = ({ from, children, style }: { from: number; children: ReactNode; style?: CSSProperties }) => {
   const t = useT();
   return (
-    <div style={{ overflow: "hidden", padding: "0 48px 0.1em", margin: "0 -48px -0.1em", ...style }}>
+    <div style={{ overflow: "hidden", padding: "0 48px 0.24em", margin: "0 -48px -0.24em", ...style }}>
       <div style={{ transform: `translateY(${(1 - t(from, from + 26)) * 106}%)` }}>{children}</div>
     </div>
   );
@@ -56,10 +67,10 @@ export const RunningHead = ({ where, what, page, of, enter }: { where: string; w
   const two = (n: number) => String(n).padStart(2, "0");
   return (
     <>
-      <div style={{ ...at(col(0), 38, span(12)), display: "grid", gridTemplateColumns: "repeat(4, 1fr)", columnGap: GUT, font: `400 19px/1 ${F.display}`, opacity: enter ? t(2, 20) : 1 }}>
+      <div style={{ ...at(col(0), 38, span(12)), display: "grid", gridTemplateColumns: "repeat(4, 1fr)", columnGap: GUT, font: `400 22px/1 ${F.display}`, opacity: enter ? t(2, 20) : 1 }}>
         <b>Maria Martins</b>
-        <span style={{ color: tone.mute }}>{where}</span>
-        <span style={{ color: tone.mute }}>{what}</span>
+        <span style={{ ...label(22), color: tone.mute, alignSelf: "center" }}>{where}</span>
+        <span style={{ ...label(22), color: tone.mute, alignSelf: "center" }}>{what}</span>
         <span style={{ textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
           <b>
             {page < 10 ? "0" : ""}
@@ -68,19 +79,19 @@ export const RunningHead = ({ where, what, page, of, enter }: { where: string; w
           <span style={{ color: tone.mute }}>/ {two(of)}</span>
         </span>
       </div>
-      <div style={{ ...at(col(0), HEAD_RULE, span(12)), height: 1, background: tone.line, transformOrigin: "left", transform: `scaleX(${enter ? t(0, 30) : 1})` }} />
+      <div style={{ ...at(col(0), HEAD_RULE, span(12)), height: 1, background: tone.text, transformOrigin: "left", transform: `scaleX(${enter ? t(0, 30) : 1})` }} />
     </>
   );
 };
 
-/** One row of a fact sheet: a rule that draws, a label, a value. */
-export const SheetRow = ({ from, item, value, hot, labelWidth = span(2) + GUT }: { from: number; item: string; value: ReactNode; hot?: boolean; labelWidth?: number }) => {
+/** One row of a fact sheet: a label, a value, and the hairline that parts it from the row above (`first` has none). */
+export const SheetRow = ({ from, item, value, hot, first, labelWidth = span(2) + GUT }: { from: number; item: string; value: ReactNode; hot?: boolean; first?: boolean; labelWidth?: number }) => {
   const t = useT();
   const tone = useTone();
   const text = t(from + 4, from + 22);
   return (
     <div style={{ position: "relative", display: "grid", gridTemplateColumns: `${labelWidth}px 1fr`, alignItems: "center", height: 56, font: `400 23px/1 ${F.display}` }}>
-      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 1, background: tone.line, transformOrigin: "left", transform: `scaleX(${t(from, from + 20)})` }} />
+      {!first && <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 1, background: tone.line, transformOrigin: "left", transform: `scaleX(${t(from, from + 20)})` }} />}
       <b style={{ opacity: text, transform: `translateX(${(1 - text) * 14}px)` }}>{item}</b>
       <span style={{ opacity: text, color: hot ? tone.accent : tone.mute, transform: `translateX(${(1 - text) * 14}px)` }}>{value}</span>
     </div>

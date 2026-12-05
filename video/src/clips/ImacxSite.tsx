@@ -1,8 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
-import { COL, Ground, HEAD_RULE, RunningHead, ToneProvider, at, clamp, col, fig, inOut, span, useT, type Tone } from "../swiss/system";
-import { F, H, W } from "../theme";
+import { PAGES, pageOf as pageNumber } from "../film/pages";
+import { COL, Ground, HEAD_RULE, RunningHead, ToneProvider, at, clamp, col, fig, inOut, span, useT, type Tone, TIGHT } from "../swiss/system";
+import { F, H, PAPER, W } from "../theme";
 import car from "./imacx-site/car.json";
 import page from "./imacx-site/page.json";
 
@@ -19,16 +20,18 @@ import page from "./imacx-site/page.json";
 // car's section to the whole page: the 46 ticks close up into their place on it, the eight sections
 // take their places, and the solid stretch becomes the window, a scrollbar drawn as a scale. Then
 // the page is used: the car is dragged round, the scroll runs through the site's exit and its own
-// sentence, past the process and the portfolio, and comes to rest on the production matrix.
+// sentence, past the process, and comes to rest on the production matrix. Between the two the site
+// has its portfolio, a list of the factory's clients by name. The film names no client, so those
+// frames of the take are left out and the scroll cuts from the process to the matrix (takeAt).
 //
 // Footage and facts: scripts/capture-imacx-site.sh. `car` holds one frame per scroll position,
 // filmed with the page at rest, so the count on screen is the count in the picture; `page` is one
 // take on a virtual clock (scripts/capture-imacx-site-page.mjs), one frame per frame of the film.
 // Colours are the site's own tokens (index.html, :root). Sheet: the page's hero cell and script
 // tags, assets/f1/f1-live.js and assets/f1/src/f1-real.src.js, git, and a Lighthouse run.
-const TONE: Tone = { bg: "#f3f2ed", line: "#d6d3cd", text: "#141414", mute: "#706d67", accent: "#ff5a00" };
+const TONE: Tone = PAPER;
 const STAGE = "#161a25";
-const AHEAD = "#b9b5ae"; // ticks the scroll has not reached: the site's strong rule
+const AHEAD = "rgba(26, 25, 22, 0.32)"; // ticks the scroll has not reached
 
 export const IMACX_SITE_FRAMES = 4 * BAR;
 
@@ -73,6 +76,14 @@ const pageOf = (t: number) => page.car.start + ((t - car.choreoStart) / car.chor
 // this corner of the plate, the two coincide (measured on the frames; scripts/capture-imacx-site.sh).
 const MATCH = page.match as { w: number; x: number; y: number };
 const SHOT_H = (w: number) => (w * page.viewport.height) / page.viewport.width;
+// Which frame of the page take a frame of the film shows. The take is one frame per frame of the
+// film until the scroll leaves the process section; frames OUT[0] to OUT[1] of it, exclusive, have
+// the portfolio's client names in the window and are never shown. The page is at rest on frame REST,
+// so that picture is held HOLD frames longer and the matrix is still reached on a beat (beat 13).
+const REST = 84;
+const HOLD = 4;
+const OUT = [96, 137];
+const takeAt = (n: number) => (n <= REST ? n : n <= REST + HOLD ? REST : n - HOLD <= OUT[0] ? n - HOLD : Math.min(page.frames - 1, n - HOLD + OUT[1] - OUT[0] - 1));
 
 // the scale's graduations: the part that seats at a tick, by its name in the choreography, and how
 // many parts are in place once it has
@@ -139,7 +150,7 @@ export const ImacxSite = () => {
   // the stage opening to the site, and everything that pulls back with it
   const g = t(SITE, OPENED, inOut);
   const mix = (a: number, b: number) => a + (b - a) * g;
-  const k = Math.min(page.frames - 1, Math.max(0, frame - SITE));
+  const k = takeAt(Math.max(0, frame - SITE));
   const pageScroll = (page.scroll as number[])[k];
   const plateW = mix(PLATE.w, WIDE);
   const scaleX = plateW; // the plate's right edge is the scale
@@ -223,7 +234,7 @@ export const ImacxSite = () => {
         })}
 
         {/* what this is, said once; then the site's own sentence, in two halves: drawn, then produced */}
-        <div style={{ ...at(col(0) - 2, LINE), font: `700 58px/1 ${F.display}`, letterSpacing: "-0.035em", whiteSpace: "nowrap" }}>
+        <div style={{ ...at(col(0) - 2, LINE), font: `700 58px/1 ${F.display}`, letterSpacing: TIGHT, whiteSpace: "nowrap" }}>
           <Line from={2} out={3 * BEAT - 12} up style={{ position: "absolute", left: 0, top: 0 }}>
             The website of IMACX, a point-of-sale display factory.
           </Line>
@@ -233,8 +244,7 @@ export const ImacxSite = () => {
           </div>
         </div>
 
-        {/* the sheet, as one row of cells on a hairline that follows the stage's edge and then runs the full measure */}
-        <div style={{ ...at(col(0), SHEET, mix(PLATE.w, RIGHT) - col(0)), height: 1, background: TONE.line, transformOrigin: "left", transform: `scaleX(${t(8, 38)})` }} />
+        {/* the sheet, as one row of cells */}
         {CELLS.map((cell) => {
           const p = t(cell.from, cell.from + 20);
           return (
@@ -245,7 +255,7 @@ export const ImacxSite = () => {
           );
         })}
 
-        <RunningHead where="www.imacx.pt" what="Website, 2026" page={4} of={9} enter />
+        <RunningHead where="www.imacx.pt" what="Website, 2026" page={pageNumber("ImacxSite")} of={PAGES} enter />
       </Ground>
     </ToneProvider>
   );

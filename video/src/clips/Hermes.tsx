@@ -1,8 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
-import { GUT, Ground, HEAD_RULE, Rise, RunningHead, SheetRow, ToneProvider, at, clamp, col, inOut, outExpo, span, useT, type Tone } from "../swiss/system";
-import { F, H } from "../theme";
+import { PAGES, pageOf } from "../film/pages";
+import { GUT, Ground, HEAD_RULE, Rise, RunningHead, SheetRow, ToneProvider, at, clamp, col, inOut, outExpo, span, useT, type Tone, TIGHT } from "../swiss/system";
+import { F, H, INKED } from "../theme";
 
 // Hermes messenger: Maria's Android app for talking to the bots on her own agent host.
 // One composition, built on the beat. The phone screen is a tall column, so it stands as one:
@@ -20,9 +21,9 @@ import { F, H } from "../theme";
 // Second pass: it is the third of three apps and the only one for a phone, so the page says
 // "Android app" at the film's statement size from its first frames, above the conversation.
 export const HERMES_FRAMES = 2 * BAR;
-const TONE: Tone = { bg: "#101315", line: "#343d41", text: "#cacccc", mute: "#707070", accent: "#de6145" };
+const TONE: Tone = INKED;
 /** The app's middle grey (Solitude.kt `mid`), for the sheet's values: its own three steps of text. */
-const MID = "#9fa5a9";
+const MID = "rgba(242, 239, 233, 0.7)";
 const COMMITS = 193; // git rev-list --count HEAD
 const DAYS = 6; // distinct commit dates, 14 Sep to 5 Oct 2026
 const TESTS = 281; // @Test in app/src/test at HEAD
@@ -96,7 +97,7 @@ export const Hermes = () => {
   return (
     <ToneProvider value={TONE}>
       <Ground>
-        <RunningHead where="Hermes" what="Android messenger, 2026" page={3} of={9} enter />
+        <RunningHead where="Hermes" what="Android messenger, 2026" page={pageOf("Hermes")} of={PAGES} enter />
 
         {/* the plate: roster first, then one conversation, stepped through on the beat */}
         <div style={{ position: "absolute", left: PLATE.x, top: PLATE.y, width: PLATE.w, height: VIEW, overflow: "hidden", clipPath: `inset(0 0 ${(1 - open) * 100}% 0)` }}>
@@ -107,7 +108,7 @@ export const Hermes = () => {
 
         {/* what it is, before anything else */}
         <Rise from={2} style={at(col(6), STATEMENT)}>
-          <div style={{ font: `700 58px/1 ${F.display}`, letterSpacing: "-0.035em", whiteSpace: "nowrap" }}>
+          <div style={{ font: `700 58px/1 ${F.display}`, letterSpacing: TIGHT, whiteSpace: "nowrap" }}>
             Android app<span style={{ color: TONE.accent }}>/</span> a private messenger
           </div>
         </Rise>
@@ -131,9 +132,8 @@ export const Hermes = () => {
         })}
 
         {/* the facts, on the axis */}
-        <div style={{ ...at(col(6), AXIS, span(6)), height: 1, background: TONE.line, transformOrigin: "left", transform: `scaleX(${t(FACTS - 4, FACTS + 26)})` }} />
         <div style={at(col(6), AXIS, span(6))}>
-          <SheetRow from={FACTS + 4} item="Talks to" value={<span style={{ color: MID }}>Her own bots, one at a time or in group rooms</span>} labelWidth={span(1) + GUT} />
+          <SheetRow first from={FACTS + 4} item="Talks to" value={<span style={{ color: MID }}>My own agents, one at a time or in group rooms</span>} labelWidth={span(1) + GUT} />
           <SheetRow from={FACTS + 10} item="Stack" value={<span style={{ color: MID }}>Kotlin, Jetpack Compose without Material, WebRTC for live voice</span>} labelWidth={span(1) + GUT} />
           <SheetRow from={BUILT} item="Built" value={`${Math.round(COMMITS * t(BUILT, BUILT + 26, outExpo))} commits across ${DAYS} days, ${TESTS} unit tests, ${KOTLIN.toLocaleString("en-US")} lines of Kotlin`} labelWidth={span(1) + GUT} hot />
         </div>

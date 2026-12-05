@@ -1,12 +1,17 @@
 // Shared constants. The Swiss system (grid, type, motion) is in swiss/system.tsx.
+/** The film is set in the page's two faces (Maria, 2026-12-05: "Make sure fonts and style align with the site"). */
 export const F = {
-  display: '"Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif',
+  display: '"Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif',
+  /** Labels and data, as on the page. */
+  label: '"JetBrains Mono", ui-monospace, monospace',
   mono: '"Space Mono", ui-monospace, monospace',
   serif: '"Newsreader", "Times New Roman", serif',
 } as const;
 
-/** The ground of the project chapters; each chapter adds its own accent. */
-export const INK = { bg: "#0a0a0a", line: "#2b2b2b", text: "#f4f2ee", mute: "#8f8b84" } as const;
+/** The page's tokens (brand/anatomy-of-less/tokens.json), the film's only colours outside footage and the CR7 mark:
+ *  two grounds, paper and ink, each with its hairline and its muted text, and one accent, vermillion. */
+export const PAPER = { bg: "#f2efe9", line: "rgba(26, 25, 22, 0.18)", text: "#0e0e0c", mute: "#7c7870", accent: "#e63312" } as const;
+export const INKED = { bg: "#0e0e0c", line: "rgba(242, 239, 233, 0.2)", text: "#f2efe9", mute: "#8f8b84", accent: "#e63312" } as const;
 
 export const W = 1920;
 export const H = 1080;

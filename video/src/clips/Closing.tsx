@@ -1,25 +1,31 @@
 import type { ReactNode } from "react";
-import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
 import cut from "../film/cut.json";
-import { GUT, HEAD_RULE, Rise, SheetRow, ToneProvider, at, clamp, col, fig, inOut, span, useT, type Tone } from "../swiss/system";
-import { F } from "../theme";
+import { GUT, HEAD_RULE, Rise, SheetRow, TIGHT, ToneProvider, at, clamp, col, fig, inOut, label, outExpo, span, useT, type Tone } from "../swiss/system";
+import { F, H, INKED, PAPER, W } from "../theme";
 
-// The film's last page. A night apron, the aircraft, a push-in along the fuselage until the
-// painted CR7 logo fills the frame; on the beat the paint becomes the drawing: the vector
-// sits exactly over the painted one and the ground turns to paper. The logo then takes its
-// place on the grid and the page says who designed it and whose work the rest is. Last, a
-// figure jumps in beside it and lands in Cristiano Ronaldo's celebration: "Siu".
+// The film's last page, in the order of the page's Fig. 04 (Maria's idea, 2026-12-05). It opens
+// on the Museu CR7 lockup, drawn on ink exactly where the mark is painted on the aircraft; the
+// word "Museu" is unwritten; a cut along the slant of the 7 uncovers the same mark in paint, on
+// the fuselage, and the camera pulls back to the whole aircraft on its night apron. On the beat
+// paper comes in along the same slant: the logo takes its place on the grid and the page says
+// who designed it and whose work the rest is. Last, a figure jumps in beside it and lands in
+// Cristiano Ronaldo's celebration: "Siu".
 // The claim is the logo and the brand image, never the brand: that is Museu CR7's (Maria,
 // 2026-12-05). The figure is a pictogram drawn for this film in the logo's own stencil
 // language (same stroke, same gaps, one leg on the slant of the 7); it traces nothing.
 // Footage: scripts/jet-frames.sh (from 3d/jet/frames). Fit: scripts/fit-mark.py.
-/** The beat the picture cuts on; the score lands its hit on the same entry of cut.json. The shot is 270 frames, so it is beat 15. */
+/** The beat the picture cuts to paper on; the score lands its hit on the same entry of cut.json. */
 const JET = (cut.find((part) => part.id === "Closing")?.hit ?? 15) * BEAT;
+/** The lockup, in frames: it stands whole, as the page's Fig. 04 opens; the word is unwritten from its last letter; then the cut along the slant. */
+const WORD = { unwrite: 44 };
+const SLICE: [number, number] = [68, 100];
+/** The shot is the push-in of scripts/jet-frames.sh played backwards: it rests on the painted mark until the cut has passed it. */
+const SHOT = { frames: 270, from: 94 };
 export const CLOSING_FRAMES = 7 * BAR;
 
-const NIGHT: Tone = { bg: "#000000", line: "rgba(244, 242, 238, 0.24)", text: "#f4f2ee", mute: "#8f8b84", accent: "#b3a160" };
-const PAPER: Tone = { bg: "#f4f2ee", line: "#cbc7be", text: "#0a0a0a", mute: "#7a756d", accent: "#867747" };
+const NIGHT: Tone = { ...INKED, bg: "#000000" }; // the apron at night is the footage's own black
 
 // ---- the mark (assets/logo/cr7-mark-black-gold.svg)
 const VB = { x: 23.29, y: 122.77, w: 323.72, h: 190.51 };
@@ -55,15 +61,30 @@ const matrix3d = (m: M3) => {
   return `matrix3d(${n[0][0]}, ${n[1][0]}, 0, ${n[2][0]}, ${n[0][1]}, ${n[1][1]}, 0, ${n[2][1]}, 0, 0, 1, 0, ${n[0][2]}, ${n[1][2]}, 0, 1)`;
 };
 
-const Mark = ({ p }: { p: number }) => {
-  const m = PAINTED.map((row, i) => row.map((v, j) => v + (PLACED[i][j] - v) * p));
+/** "MUSEU", one stroke a letter, written up the slant of the 7 (assets/logo/cr7-museu-lockup.svg). */
+const MUSEU = [
+  "M271.56 211.67 V189.77 L281.1 201.68 L290.27 189.77 V211.67",
+  "M300.85 189.77 V202.65 A8.98 9.45 0 0 0 318.8 202.65 V189.77",
+  "M342.96 191.07 C339.59 190.48 335.16 188.32 332.84 189.3 C330.52 190.28 327.33 194.67 329.02 196.95 C330.71 199.24 340.68 200.91 342.99 203.01 C345.29 205.11 344.07 208.05 342.86 209.57 C341.66 211.09 338.3 212.19 335.77 212.15 C333.24 212.11 330.37 210.26 327.67 209.32",
+  "M364.45 189.77 H352.23 V211.67 H364.29 M352.23 200.9 H363.04",
+  "M372.9 189.77 V202.65 A8.98 9.45 0 0 0 390.85 202.65 V189.77",
+];
+
+/** The mark: painted (as it sits on the fuselage in the shot's closest frame) or placed (on the page's grid).
+ *  `word` gives each letter of "Museu" its written share; without it the mark stands alone, as on the jet. */
+const Mark = ({ at: where, ink, word }: { at: M3; ink: string; word?: number[] }) => {
   return (
-    <svg viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} width={VB.w * K} height={VB.h * K} style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: matrix3d(m) }}>
+    <svg viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} width={VB.w * K} height={VB.h * K} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", transformOrigin: "0 0", transform: matrix3d(where) }}>
       <path
-        fill="#0a0a0a"
+        fill={ink}
         d="M89.71 135.05 A60.07 64.16 0 0 0 89.71 262.81 L89.71 243.49 A40.9 44.99 0 0 1 89.71 154.37 Z M97.26 134.8 A60.07 64.16 0 0 1 143.91 161.14 L127.8 171.53 A40.9 44.99 0 0 0 97.26 153.99 Z M97.26 263.06 A60.07 64.16 0 0 0 143.91 236.72 L127.8 226.33 A40.9 44.99 0 0 1 97.26 243.87 Z M151.47 137 H169.67 V261 H151.47 Z M179.53 137 H201.84 A37.08 37.96 0 0 1 210.98 211.76 L243.74 261 H220.17 L188.19 212.93 H179.53 V194.73 H201.84 A16.93 19.76 0 0 0 201.84 155.2 H179.53 Z M244.94 137 H305.47 L296.95 155.2 H244.94 Z"
       />
       <path fill="#867747" d="M316.47 137 H335.01 L258.04 301.27 H239.49 Z" />
+      {word && (
+        <g transform="rotate(-64.89 330.5 200.5)" fill="none" stroke={ink} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+          {MUSEU.map((d, i) => word[i] > 0.002 && <path key={i} d={d} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - word[i]} />)}
+        </g>
+      )}
     </svg>
   );
 };
@@ -100,13 +121,13 @@ const Figure = ({ p, land }: { p: number; land: number }) => {
 /** The running head of a page that is not a project: the slash stands where the page number does. */
 const Head = ({ tone, opacity }: { tone: Tone; opacity: number }) => (
   <div style={{ opacity }}>
-    <div style={{ ...at(col(0), 38, span(12)), display: "grid", gridTemplateColumns: "repeat(4, 1fr)", columnGap: GUT, font: `400 19px/1 ${F.display}`, color: tone.text }}>
+    <div style={{ ...at(col(0), 38, span(12)), display: "grid", gridTemplateColumns: "repeat(4, 1fr)", columnGap: GUT, font: `400 22px/1 ${F.display}`, color: tone.text }}>
       <b>Maria Martins</b>
-      <span style={{ color: tone.mute }}>Lisbon</span>
-      <span style={{ color: tone.mute }}>The CR7 logo</span>
+      <span style={{ ...label(22), color: tone.mute, alignSelf: "center" }}>Lisbon</span>
+      <span style={{ ...label(22), color: tone.mute, alignSelf: "center" }}>The CR7 logo</span>
       <b style={{ textAlign: "right", color: tone.accent }}>/</b>
     </div>
-    <div style={{ ...at(col(0), HEAD_RULE, span(12)), height: 1, background: tone.line }} />
+    <div style={{ ...at(col(0), HEAD_RULE, span(12)), height: 1, background: tone.text }} />
   </div>
 );
 
@@ -117,7 +138,6 @@ const ROW = 46;
 const FIND: [string, ReactNode][] = [
   ["GitHub", "github.com/Imacx-maria"],
   ["X", "@MariaMartinsPT"],
-  ["Source", "github.com/Imacx-maria/maria-showcase"],
   ["Made for", "Grok for Builders, December 2026"],
 ];
 
@@ -126,43 +146,64 @@ const SHEET_LABEL = 214;
 const SIU = (cut.find((part) => part.id === "Closing")?.land ?? 22) * BEAT;
 const JUMP = SIU - 26;
 
+/** The slant of the 7 across the frame, as a share of its width: the edge both cuts travel on. */
+const LEAN = (Math.tan((SLANT * Math.PI) / 180) * H) / W;
+const Caption = ({ y, opacity, lead, rest, children }: { y: number; opacity: number; lead: string; rest: string; children: ReactNode }) => (
+  <div style={{ ...at(col(0), y), color: NIGHT.text, opacity }}>
+    <div style={{ font: `700 58px/1 ${F.display}`, letterSpacing: TIGHT }}>
+      {lead}
+      <span style={{ color: NIGHT.accent }}>/</span> {rest}
+    </div>
+    <div style={{ marginTop: 16, font: `400 26px/1.3 ${F.display}`, color: NIGHT.mute }}>{children}</div>
+  </div>
+);
+
 export const Closing = () => {
   const frame = useCurrentFrame();
   const t = useT();
-  const shot = Math.min(frame, JET - 1);
   const paper = frame >= JET;
   const c = JET; // everything on paper is timed from the cut
-  const caption = t(16, 36) * (1 - t(82, 96, inOut));
+  const word = MUSEU.map((_, i) => {
+    const gone = t(WORD.unwrite + (MUSEU.length - 1 - i) * 2, WORD.unwrite + (MUSEU.length - 1 - i) * 2 + 13, Easing.in(Easing.exp));
+    return 1 - gone;
+  });
+  const slice = t(SLICE[0], SLICE[1], inOut) * (1 + LEAN);
+  const shot = Math.round(interpolate(frame, [SHOT.from, JET], [SHOT.frames - 1, 0], { ...clamp, easing: Easing.bezier(0.45, 0, 0.3, 1) }));
+  const sheet = t(c, c + 18, outExpo) * (1 + LEAN);
   return (
-    <AbsoluteFill style={{ background: paper ? PAPER.bg : NIGHT.bg, fontFamily: F.display, color: PAPER.text }}>
+    <AbsoluteFill style={{ background: NIGHT.bg, fontFamily: F.display, color: PAPER.text }}>
+      {frame >= SLICE[0] && frame < c + 18 && <Img src={staticFile(`captures/jet/f${String(shot).padStart(5, "0")}.jpg`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />}
+      {/* on the jet: said once the aircraft is whole */}
       {!paper && (
-        <>
-          <Img src={staticFile(`captures/jet/f${String(shot).padStart(5, "0")}.jpg`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: interpolate(frame, [0, 12], [0, 1], clamp) }} />
-          {/* the line the first page left open: "Three apps, five sites, a game and one logo." */}
-          <div style={{ ...at(col(0), 108), color: NIGHT.text, opacity: caption, transform: `translateY(${(1 - t(16, 40)) * 16}px)` }}>
-            <div style={{ font: `700 58px/1 ${F.display}`, letterSpacing: "-0.035em" }}>
-              And one logo<span style={{ color: NIGHT.accent }}>/</span>
-            </div>
-            <div style={{ marginTop: 18, font: `400 23px/1.45 ${F.display}`, color: NIGHT.mute }}>
-              Designed for Museu CR7, the museum of Cristiano Ronaldo.
-              <br />
-              It flies on his jet, forward of the door.
-            </div>
-          </div>
-        </>
+        <Caption y={108} opacity={t(JET - 4 * BEAT, JET - 3 * BEAT)} lead="On his jet" rest="the same mark">
+          Forward of the door, without “Museu”.
+        </Caption>
+      )}
+
+      {/* the lockup, on ink, leaving along the slant of the 7 */}
+      {frame < SLICE[1] && (
+        <AbsoluteFill style={{ background: INKED.bg, clipPath: `polygon(${slice * 100}% 0, 100% 0, 100% 100%, ${(slice - LEAN) * 100}% 100%)` }}>
+          <Mark at={PAINTED} ink={INKED.text} word={word} />
+          <Caption y={916} opacity={t(8, 26)} lead="Made for Museu CR7" rest="the logo">
+            The museum of Cristiano Ronaldo. Logo and brand image.
+          </Caption>
+        </AbsoluteFill>
       )}
 
       {paper && (
         <ToneProvider value={PAPER}>
-          <Mark p={interpolate(frame, [c + 9, c + 41], [0, 1], { ...clamp, easing: inOut })} />
+          <AbsoluteFill style={{ background: PAPER.bg, clipPath: `polygon(0 0, ${sheet * 100}% 0, ${(sheet - LEAN) * 100}% 100%, 0 100%)` }} />
+          <div style={{ position: "absolute", inset: 0, clipPath: `polygon(0 0, ${sheet * 100}% 0, ${(sheet - LEAN) * 100}% 100%, 0 100%)` }}>
+            <Mark at={PLACED} ink="#0a0a0a" />
+          </div>
           <div style={{ ...at(col(0), AXIS, span(12)), height: 1, background: PAPER.text, transformOrigin: "left", transform: `scaleX(${t(c + 26, c + 54)})` }} />
 
           {/* whose work is whose */}
           <div style={{ ...at(col(7), MARK_TOP - 6, span(5)) }}>
-            <div style={{ font: `700 58px/1 ${F.display}`, letterSpacing: "-0.035em", opacity: t(c + 28, c + 46), paddingBottom: 26, borderBottom: `1px solid ${PAPER.line}` }}>
+            <div style={{ font: `700 58px/1 ${F.display}`, letterSpacing: TIGHT, opacity: t(c + 28, c + 46), paddingBottom: 26 }}>
               I designed this logo<span style={{ color: PAPER.accent }}>/</span>
             </div>
-            <SheetRow from={c + 34} item="Logo, brand image" value="Maria Martins" hot labelWidth={SHEET_LABEL} />
+            <SheetRow first from={c + 34} item="Logo, brand image" value="Maria Martins" hot labelWidth={SHEET_LABEL} />
             <SheetRow from={c + 38} item="Made for" value="Museu CR7, Cristiano Ronaldo's museum" labelWidth={SHEET_LABEL} />
             <SheetRow from={c + 42} item="Aircraft" value="A model built for this film" labelWidth={SHEET_LABEL} />
             <SheetRow from={c + 46} item="Livery" value="“Carboneum”, by Happy Design" labelWidth={SHEET_LABEL} />
@@ -173,7 +214,7 @@ export const Closing = () => {
           <Figure p={interpolate(frame, [JUMP, SIU], [0, 1], clamp)} land={interpolate(frame, [SIU, SIU + 9], [0, 1], clamp)} />
           <div style={at(FIGURE.x, MARK_TOP + FIGURE.h * UNIT + 30)}>
             <Rise from={SIU - 4}>
-              <div style={{ font: `700 58px/1 ${F.display}`, letterSpacing: "-0.035em" }}>
+              <div style={{ font: `700 58px/1 ${F.display}`, letterSpacing: TIGHT }}>
                 Siu<span style={{ color: PAPER.accent }}>/</span>
               </div>
             </Rise>
@@ -185,19 +226,17 @@ export const Closing = () => {
           </Rise>
 
           {/* the strip under the axis, as on the first page: what this was, and where to find her */}
-          <div style={{ ...at(col(0), AXIS + 28), font: `700 58px/1 ${F.display}`, letterSpacing: "-0.035em", opacity: t(c + 40, c + 58) }}>
+          <div style={{ ...at(col(0), AXIS + 28), font: `700 58px/1 ${F.display}`, letterSpacing: TIGHT, opacity: t(c + 40, c + 58) }}>
             Selected work<span style={{ color: PAPER.accent }}>/</span> 2026
           </div>
           <div style={{ ...at(col(0), AXIS + 106, span(5)), font: `400 23px/1.45 ${F.display}`, color: PAPER.mute, opacity: t(c + 46, c + 66) }}>
             Every frame of this film is rendered from code.
-            <br />
-            The source is public.
           </div>
           {FIND.map(([label, value], i) => {
             const from = c + 48 + i * 5;
             const p = t(from, from + 16);
             return (
-              <div key={label} style={{ ...at(col(6), AXIS + 1 + i * ROW, span(6)), height: ROW, display: "grid", gridTemplateColumns: `30px ${span(2) - 30 - 14}px 1fr`, columnGap: 14, alignItems: "center", font: `400 21px/1 ${F.display}`, borderBottom: `1px solid ${PAPER.line}`, boxSizing: "border-box", clipPath: `inset(0 ${(1 - p) * 100}% 0 0)` }}>
+              <div key={label} style={{ ...at(col(6), AXIS + 1 + i * ROW, span(6)), height: ROW, display: "grid", gridTemplateColumns: `30px ${span(2) - 30 - 14}px 1fr`, columnGap: 14, alignItems: "center", font: `400 21px/1 ${F.display}`, borderTop: `1px solid ${i ? PAPER.line : "transparent"}`, boxSizing: "border-box", clipPath: `inset(0 ${(1 - p) * 100}% 0 0)` }}>
                 <b style={{ color: PAPER.accent }}>/</b>
                 <span style={{ color: PAPER.mute }}>{label}</span>
                 <b>{value}</b>
@@ -206,7 +245,7 @@ export const Closing = () => {
           })}
         </ToneProvider>
       )}
-      <Head tone={paper ? PAPER : NIGHT} opacity={interpolate(frame, [8, 26], [0, 1], clamp)} />
+      <Head tone={frame >= c + 5 ? PAPER : NIGHT} opacity={interpolate(frame, [8, 26], [0, 1], clamp)} />
     </AbsoluteFill>
   );
 };

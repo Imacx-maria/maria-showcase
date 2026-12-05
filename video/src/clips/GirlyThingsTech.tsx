@@ -1,8 +1,9 @@
 import type { CSSProperties } from "react";
 import measured from "../data/girly-things-measured.json";
 import { BAR, BEAT } from "../film/beats";
-import { GUT, Ground, Rise, RunningHead, SheetRow, ToneProvider, at, col, fig, inOut, span, useT, type Tone } from "../swiss/system";
-import { F } from "../theme";
+import { PAGES, pageOf } from "../film/pages";
+import { GUT, Ground, Rise, RunningHead, SheetRow, ToneProvider, at, col, fig, inOut, span, useT, type Tone, TIGHT } from "../swiss/system";
+import { F, PAPER } from "../theme";
 
 // Girly Things, measured: the second page of the shop's chapter, for the developers who watch.
 //
@@ -20,7 +21,7 @@ import { F } from "../theme";
 // A metric is drawn only when it is inside Lighthouse's good range: on the phone run that leaves
 // LCP out, and the page does not show it.
 // Colours: the site's own tokens, as on the page before.
-const TONE: Tone = { bg: "#f6f0e4", line: "#d9d3c9", text: "#231f20", mute: "#5a5758", accent: "#ffa79d" };
+const TONE: Tone = PAPER;
 
 export const GIRLY_THINGS_TECH_FRAMES = 2 * BAR;
 
@@ -68,7 +69,7 @@ const QW = span(3);
 const ROW = 56;
 const AXIS = 800;
 const BAND = AXIS - 5 * ROW; // where the sheet starts
-const FIGURE = { size: 188, base: 1004 }; // Archivo at line-height 0.82: the baseline is 0.745 em under the top of the box
+const FIGURE = { size: 188, base: 1004 }; // fig() at line-height 0.82: the baseline is 0.745 em under the top of the box
 const X0 = col(3); // the bars start on the second quarter
 const LIMIT = col(9) - GUT; // and "good" ends where the third quarter ends
 
@@ -97,7 +98,7 @@ const Chart = () => {
         const length = (LIMIT - X0) * (m.value / m.good) * run;
         return (
           <div key={m.key} style={row}>
-            <div style={rule(from)} />
+            {i < METRICS.length - 1 && <div style={rule(from)} />}
             <b style={cell(col(0), text)}>{m.name}</b>
             <span style={{ ...cell(col(2), text), fontVariantNumeric: "tabular-nums" }}>{m.show(m.value * run)}</span>
             <span style={{ ...limit(text), color: TONE.mute, fontSize: 19 }}>{m.show(m.good)}</span>
@@ -115,7 +116,7 @@ const Chart = () => {
 
 export const GirlyThingsTech = () => {
   const t = useT();
-  const statement: CSSProperties = { font: `700 56px/1.02 ${F.display}`, letterSpacing: "-0.035em" };
+  const statement: CSSProperties = { font: `700 56px/1.02 ${F.display}`, letterSpacing: TIGHT };
   const small: CSSProperties = { font: `400 19px/24px ${F.display}`, whiteSpace: "nowrap" };
   const label = span(1) + GUT;
   return (
@@ -131,7 +132,7 @@ export const GirlyThingsTech = () => {
         </div>
 
         {/* the axis the scores stand under and the rows end on */}
-        <div style={{ ...at(col(0), AXIS - 1, span(12)), height: 1, background: TONE.line, transformOrigin: "left", transform: `scaleX(${t(0, 30)})` }} />
+        <div style={{ ...at(col(0), AXIS - 1, span(12)), height: 1, background: TONE.text, transformOrigin: "left", transform: `scaleX(${t(0, 30)})` }} />
 
         {SCORES.map((s, k) => {
           const from = SCORE + k * SCORE_STEP;
@@ -158,7 +159,7 @@ export const GirlyThingsTech = () => {
 
         {/* on-page SEO, over the score it explains */}
         <div style={at(quarter(3), BAND, QW)}>
-          <SheetRow from={SHEET} item="Sitemap" value={`${seo.sitemap.urls} URLs, ${seo.status200 === seo.sitemap.urls ? "all" : seo.status200} answer 200`} labelWidth={label} />
+          <SheetRow first from={SHEET} item="Sitemap" value={`${seo.sitemap.urls} URLs, ${seo.status200 === seo.sitemap.urls ? "all" : seo.status200} answer 200`} labelWidth={label} />
           <SheetRow from={SHEET + 4} item="Titles" value={`${seo.uniqueTitles} of ${seo.pages} unique`} labelWidth={label} />
           <SheetRow from={SHEET + 8} item="Canonical" value={`${seo.canonicalToSelf} of ${seo.pages}, to self`} labelWidth={label} />
           <SheetRow from={SHEET + 12} item="JSON-LD" value={["Product", "Offer", "FAQPage"].filter((type) => type in types).join(", ")} labelWidth={label} />
@@ -173,7 +174,7 @@ export const GirlyThingsTech = () => {
           <span>SEO: the {seo.pages} pages of sitemap.xml, as the server sends them</span>
         </div>
 
-        <RunningHead where="girly-things.com" what="Measured" page={6} of={9} />
+        <RunningHead where="girly-things.com" what="Measured" page={pageOf("GirlyThingsTech")} of={PAGES} />
       </Ground>
     </ToneProvider>
   );

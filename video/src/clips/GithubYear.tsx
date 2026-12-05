@@ -2,8 +2,8 @@ import type { CSSProperties, ReactNode } from "react";
 import { AbsoluteFill, Easing, Freeze, interpolate, useCurrentFrame } from "remotion";
 import year from "../data/github-2026.json";
 import { BAR } from "../film/beats";
-import { COL, GUT, M, Rise, RunningHead, SheetRow, ToneProvider, WIPE, at, clamp, col, columnWipe, fig, outExpo, span, useT, type Tone } from "../swiss/system";
-import { F, H, W } from "../theme";
+import { COL, GUT, M, Rise, RunningHead, SheetRow, ToneProvider, WIPE, at, clamp, col, columnWipe, fig, outExpo, span, useT, type Tone, TIGHT, TIGHTER } from "../swiss/system";
+import { F, H, INKED, W } from "../theme";
 
 // GitHub, 2026, as four Swiss pages in GitHub's own colours, on the film's grid (swiss/system.tsx);
 // each page has one dominant element and the rest is left empty on purpose.
@@ -11,15 +11,16 @@ import { F, H, W } from "../theme";
 //   02 the rank                               04 the year in four figures
 // Contributions, streak and days come from the GitHub API (src/data/github-2026.json).
 // Rank and language shares are git-wrapped.com's, credited on screen.
-const TONE: Tone = { bg: "#0d1117", line: "#30363d", text: "#f0f6fc", mute: "#8b949e", accent: "#39d353" };
-const G = { bg: "#0d1117", line: "#30363d", text: "#f0f6fc", mute: "#8b949e", empty: "#21262d", g1: "#0e4429", g2: "#006d32", g3: "#26a641", g4: "#39d353" };
+const TONE: Tone = INKED;
+// The year as the page draws it (Fig. 03): four weights of paper on ink, and vermillion for the top level.
+const G = { ...INKED, empty: "rgba(242, 239, 233, 0.08)", g1: "rgba(242, 239, 233, 0.22)", g2: "rgba(242, 239, 233, 0.45)", g3: "rgba(242, 239, 233, 0.75)", g4: INKED.accent };
 const RANK = 0.5; // "Top 0.5%", git-wrapped.com
 const LANGUAGES = [
-  { name: "TypeScript", share: 49, color: "#3178c6" },
-  { name: "HTML", share: 22, color: "#e34c26" },
-  { name: "Rust", share: 21, color: "#dea584" },
-  { name: "Shell", share: 4, color: "#89e051" },
-  { name: "QML", share: 4, color: "#44a51c" },
+  { name: "TypeScript", share: 49, color: "#f2efe9" },
+  { name: "HTML", share: 22, color: "rgba(242, 239, 233, 0.6)" },
+  { name: "Rust", share: 21, color: "rgba(242, 239, 233, 0.4)" },
+  { name: "Shell", share: 4, color: "rgba(242, 239, 233, 0.25)" },
+  { name: "QML", share: 4, color: "rgba(242, 239, 233, 0.15)" },
 ];
 
 // ---- timing: where each page starts, in frames, and how fast its own clock runs
@@ -27,11 +28,11 @@ type Cut = { starts: [number, number, number, number]; rates: [number, number, n
 const FULL: Cut = { starts: [0, 212, 296, 392], rates: [1, 1, 1, 1], frames: 516 };
 export const GITHUB_YEAR_FRAMES = FULL.frames;
 // The film's cut, five bars: two for the year, one for each of the other pages. The pages are
-// the same; their clocks run faster, so every move lands before its page leaves.
-const FILM: Cut = { starts: [0, 2 * BAR, 3 * BAR, 4 * BAR], rates: [1.3, 1, 1.25, 1.25], frames: 5 * BAR };
+// the same; their clocks run faster, so every move lands before its page leaves. The rank has
+// one bar and runs twice as fast: "0.5%" lands a second in and holds for the rest of the bar.
+const FILM: Cut = { starts: [0, 2 * BAR, 3 * BAR, 4 * BAR], rates: [1.3, 2, 1.25, 1.25], frames: 5 * BAR };
 export const GITHUB_YEAR_FILM_FRAMES = FILM.frames;
 
-const back = Easing.bezier(0.3, 1.5, 0.5, 1);
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 const level = (c: number) => (c === 0 ? G.empty : c <= 4 ? G.g1 : c <= 20 ? G.g2 : c <= 80 ? G.g3 : G.g4);
 
@@ -120,7 +121,7 @@ const PageYear = () => {
           return <line key={w} x1={x1} y1={y1} x2={x2} y2={y2} stroke={level(sum / 7)} strokeWidth={6.5} />;
         })}
         {counts.map((c, day) => {
-          const grow = interpolate(reach - day, [0, 5], [0, 1], { ...clamp, easing: back });
+          const grow = interpolate(reach - day, [0, 5], [0, 1], { ...clamp, easing: outExpo });
           if (grow <= 0) return null;
           if (c === 0) {
             const [x, y] = polar(R_BASE + 4, angleOf(day));
@@ -136,7 +137,7 @@ const PageYear = () => {
           <circle cx={tip[0]} cy={tip[1]} r={12} fill={G.g4} />
           <circle cx={CX} cy={CY} r={5} fill={G.text} />
         </g>
-        <text x={CX + 22} y={CY - 18} fill={G.text} fontFamily="Archivo" fontWeight={700} fontSize={22} opacity={ring}>
+        <text x={CX + 22} y={CY - 18} fill={G.text} fontFamily="Inter Tight" fontWeight={700} fontSize={22} opacity={ring}>
           {dateOf(Math.round(hand))}
         </text>
       </svg>
@@ -145,12 +146,12 @@ const PageYear = () => {
       <Rise from={2} style={at(col(0) - 10, 118)}>
         <div style={fig(372)}>{fmt(total)}</div>
       </Rise>
-      <div style={{ ...at(col(0), 452), font: `700 58px/1 ${F.display}`, letterSpacing: "-0.035em", opacity: t(14, 34) }}>
+      <div style={{ ...at(col(0), 452), font: `700 58px/1 ${F.display}`, letterSpacing: TIGHT, opacity: t(14, 34) }}>
         contributions<span style={{ color: G.g4 }}>/</span> 2026
       </div>
 
       <div style={at(col(0), CY, span(5))}>
-        <SheetRow from={SWEEP[1] - 12} item="Active days" value={`${active} of ${DAYS}`} />
+        <SheetRow first from={SWEEP[1] - 12} item="Active days" value={`${active} of ${DAYS}`} />
         <SheetRow from={SWEEP[1] - 4} item="Longest streak" value={`${streak} days, still running`} hot />
         <SheetRow from={SWEEP[1] + 4} item="Busiest day" value={`${peak} on ${dateOf(peakDay)}`} />
         <SheetRow from={SWEEP[1] + 12} item="Best month" value={`${MONTHS[bestMonth]}, ${fmt(monthly[bestMonth])}`} />
@@ -170,7 +171,7 @@ const PageRank = () => {
     <Page page={2}>
       <div style={{ ...at(col(0), 132), ...head, opacity: t(4, 20) }}>Universal rank</div>
       <Rise from={4} style={at(col(0), 196)}>
-        <div style={{ font: `700 104px/1 ${F.display}`, letterSpacing: "-0.04em" }}>Top</div>
+        <div style={{ font: `700 104px/1 ${F.display}`, letterSpacing: TIGHTER }}>Top</div>
       </Rise>
       <Rise from={8} style={at(col(0) - 12, 304)}>
         <div style={{ ...fig(440), color: G.g4 }}>{percent >= 10 ? Math.round(percent) : percent.toFixed(1)}%</div>
@@ -183,7 +184,7 @@ const PageRank = () => {
       {/* two hundred developers; one stays lit */}
       <div style={{ position: "absolute", right: M, top: 132, display: "grid", gridTemplateColumns: `repeat(10, ${CELLW}px)`, gap: 6, opacity: t(2, 18) }}>
         {Array.from({ length: 200 }, (_, i) => (
-          <i key={i} style={{ width: CELLW, height: CELLW, borderRadius: 3, background: i < lit ? (lit === 1 ? G.text : G.g3) : G.empty }} />
+          <i key={i} style={{ width: CELLW, height: CELLW, background: i < lit ? (lit === 1 ? G.text : G.g3) : G.empty }} />
         ))}
       </div>
       <div style={{ ...at(col(0), 1004), ...small, fontSize: 18, opacity: t(40, 62) }}>Rank: git-wrapped.com</div>
@@ -210,7 +211,7 @@ const PageGrowth = () => {
         </span>
       </div>
       {/* one bar per grid column */}
-      <div style={{ ...at(col(0), BASELINE, span(12)), height: 1, background: G.line, transformOrigin: "left", transform: `scaleX(${t(2, 34)})` }} />
+      <div style={{ ...at(col(0), BASELINE, span(12)), height: 1, background: G.text, transformOrigin: "left", transform: `scaleX(${t(2, 34)})` }} />
       {monthly.map((v, m) => {
         if (m > lastMonth) return null;
         const grow = t(16 + m * 3, 52 + m * 3);
@@ -239,7 +240,7 @@ const Figure = ({ i, title, children, note, graphic }: { i: number; title: strin
   const from = 10 + i * 6;
   return (
     <div style={{ ...at(col(i * 3), 470, span(3)), height: 530 }}>
-      <div style={{ height: 1, background: G.line, transformOrigin: "left", transform: `scaleX(${t(from, from + 26)})` }} />
+      <div style={{ height: 1 }} />
       <div style={{ ...head, marginTop: 20, opacity: t(from + 4, from + 22) }}>{title}</div>
       <Rise from={from + 4} style={{ position: "absolute", left: -4, right: 0, top: 72, height: 150, display: "flex", alignItems: "flex-end" }}>
         {children}
@@ -254,7 +255,7 @@ const PageFour = () => {
   const t = useT();
   const streakNow = Math.round(streak * t(18, 62));
   const activeNow = Math.round(active * t(24, 68));
-  const word: CSSProperties = { font: `800 62px/1 ${F.display}`, fontStretch: "106%", letterSpacing: "-0.04em", paddingBottom: 14 };
+  const word: CSSProperties = { font: `800 62px/1 ${F.display}`, fontStretch: "106%", letterSpacing: TIGHTER, paddingBottom: 14 };
   return (
     <Page page={4}>
       <div style={{ ...at(col(0) - 4, 128), font: `700 124px/0.94 ${F.display}`, letterSpacing: "-0.045em" }}>
@@ -275,7 +276,7 @@ const PageFour = () => {
         graphic={
           <div style={{ display: "grid", gridTemplateColumns: "repeat(16, 17px)", gap: 5 }}>
             {Array.from({ length: streak }, (_, k) => (
-              <i key={k} style={{ width: 17, height: 17, borderRadius: 3, background: k < streakNow ? level(counts[DAYS - streak + k]) : G.empty }} />
+              <i key={k} style={{ width: 17, height: 17, background: k < streakNow ? level(counts[DAYS - streak + k]) : G.empty }} />
             ))}
           </div>
         }
@@ -288,8 +289,8 @@ const PageFour = () => {
         title="Active days"
         note={`of ${DAYS} so far this year`}
         graphic={
-          <div style={{ height: 17, background: G.empty, borderRadius: 3 }}>
-            <div style={{ width: `${(activeNow / DAYS) * 100}%`, height: "100%", background: G.g3, borderRadius: 3 }} />
+          <div style={{ height: 17, background: G.empty }}>
+            <div style={{ width: `${(activeNow / DAYS) * 100}%`, height: "100%", background: G.g3 }} />
           </div>
         }
       >
@@ -304,12 +305,12 @@ const PageFour = () => {
           <>
             <div style={{ display: "flex", gap: 4, height: 17, marginBottom: 18 }}>
               {LANGUAGES.map((l, k) => (
-                <div key={l.name} style={{ width: `${l.share * t(30 + k * 4, 64 + k * 4)}%`, background: l.color, borderRadius: 3 }} />
+                <div key={l.name} style={{ width: `${l.share * t(30 + k * 4, 64 + k * 4)}%`, background: l.color }} />
               ))}
             </div>
-            {LANGUAGES.slice(1).map((l) => (
-              <div key={l.name} style={{ display: "grid", gridTemplateColumns: "24px 1fr auto", alignItems: "center", height: 38, borderTop: `1px solid ${G.line}`, font: `400 21px/1 ${F.display}` }}>
-                <i style={{ width: 10, height: 10, borderRadius: 10, background: l.color }} />
+            {LANGUAGES.slice(1).map((l, k) => (
+              <div key={l.name} style={{ display: "grid", gridTemplateColumns: "24px 1fr auto", alignItems: "center", height: 38, borderTop: `1px solid ${k ? G.line : "transparent"}`, font: `400 21px/1 ${F.display}` }}>
+                <i style={{ width: 10, height: 10, background: l.color }} />
                 <span>{l.name}</span>
                 <span style={{ color: G.mute, fontVariantNumeric: "tabular-nums" }}>{l.share}%</span>
               </div>

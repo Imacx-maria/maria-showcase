@@ -4,20 +4,22 @@ Last updated: 2026-12-05
 
 ## Active Goal
 
-The film's second pass is assembled (108 s): it answers Maria's notes on v1 of 2026-12-05, whose
-point was that the film must read "developer", not "designer". The page is deployed behind Vercel
-login. On 2026-12-05 Maria asked for her Claude Design system "Anatomy of Less" to be used,
-"start with the webpage": the page is rebuilt in it; the film is still in its own Swiss system
-(Archivo, gold accent) and is next. Maria watches both and fine-tunes; then the launch steps, which are hers: open the page to
-the public, make the repo public, publish the profile README, send the application
-(https://grok.com/builders?apply=true: GitHub profile and "Links to your work").
+The film is recut to the page: `film-v5`, 108 s (Maria, 2026-12-05: "good now lets do the new fine
+tuned video so that we can bring this public!"; on the stills of the recut, the same day: "I dont
+see any value of a frame like this; Jocril and aresta should be presented somtthing along the lines
+of girly things and not be so proeminent on the overall video. Make sure fonts and style align with
+the site", then "all agreed proceed"). It is set in the page's faces, colours and rules for lines,
+runs in the page's order, opens on the line from an email to an invoice and ends in Fig. 04's
+order. The page is deployed with it behind Vercel login. What is left is the launch, and every step
+of it is hers: open the page to the public, make the repo public, publish the profile README, send
+the application (https://grok.com/builders?apply=true: GitHub profile and "Links to your work").
 
 Page V2 is the page (Maria, 2026-12-05: "V2, keep the developer line, name Grok Bot"). It keeps
 the design system and changes structure and copy: one claim in the hero ("A print factory runs
 on software I built."), three crafts under it (designer, web designer, developer: her reason for
 applying), then 01 the factory as one line (Email Ops, Quote engine, Desk, App V2), 02 how it is
-built, 03 field notes, 04 also made (the film's player was here; on `claude/page-motion` it sits
-right under the hero), 05 why and what comes next with Grok. The film, the score and `cut.json` are untouched until she is satisfied with the page.
+built, 03 field notes, 04 also made, 05 why and what comes next with Grok. The film's player sits
+right under the hero, as Fig. 01. The film is `film-v5`, recut to the page on 2026-12-05.
 
 On the page and live since 2026-12-05 (Maria: "aproved"; pull request 8): an animated scheme of
 Email Ops, Fig. 05, in section 05 after "Today". Maria,
@@ -28,9 +30,10 @@ seven steps while it is in view, and marks Grok Bot as a plan. The Email Ops row
 "Supabase", not "Supabase, read-only": Email Ops has one approved write, a purchase-order number
 on a job.
 
-On branch `claude/page-motion` (pushed; no pull request until Maria says yes; she judges it on the
-content thread's localhost on omarchy, which serves the newest pushed commit's `site/`): the motion
-she asked for on 2026-12-05 and her notes on it of the same day.
+On the page and live since 2026-12-05 (pull request 9; Maria, after the line pass: "good now lets
+do the new fine tuned video so that we can bring this public!", which the content thread read as
+her yes on the page and told her so): the motion she asked for on 2026-12-05 and her notes on it
+of the same day.
 
 - From her two recipes: Lenis 1.2.3 eases the wheel's scroll, and the hero claim and the five
   section titles rise out of a line mask as they come into view (GSAP 3.15 SplitText and
@@ -40,7 +43,7 @@ she asked for on 2026-12-05 and her notes on it of the same day.
   factory's line are drawn.
 - "the animations here are too slow": a round of the scheme takes 15 s (was 37).
 - "this should be removed, it doesn't lead anywhere": the hero's "Read the source" button is gone.
-- "there's no source" (2026-12-05): the page links to the private repo nowhere; the film row lost its "Source" link and the colophon's "Source, public" column is now "Elsewhere" (GitHub profile, X). `main` and production still show all three until this branch lands.
+- "there's no source" (2026-12-05): the page links to the private repo nowhere; the film row lost its "Source" link and the colophon's "Source, public" column is now "Elsewhere" (GitHub profile, X).
 - Fig. 04, her idea: the plate opens on the Museu CR7 lockup, the word "Museu" leaves, a cut along
   the slant of the 7 uncovers the same mark painted on the jet, and the camera pulls back to the
   whole aircraft; it loops while in view and has Pause. The clip is `site/media/cr7-jet.mp4`
@@ -62,47 +65,52 @@ she asked for on 2026-12-05 and her notes on it of the same day.
   hairline falls between the rows of a list and nowhere else; columns, plates, captions and bars
   carry no line. 83 lines became 55, ink 41 became 12.
 
-What changed from her recipes, and why, is in the branch's commit messages.
+- From the reviews before the merge: Fig. 04 goes back to its still, signed with the lockup, when the
+  clip breaks off or the browser refuses to start it; on paper it is that still and goes on after the
+  print; nothing waits hidden on paper while the libraries load.
+
+What changed from her recipes, and why, is in the commit messages of pull request 9.
 
 ## Active Branch / Deployment / Workspace
 
 - Repo: GitHub `Imacx-maria/maria-showcase`, private until launch
-- The film: `video/out/film-v4.mp4` (local, git-ignored): the second pass with the jet's corrected frames (main gear fixed, painted figure kept). The page is deployed from it. Render: `npx remotion render src/index.ts Film out/film.mp4` in `video/`
+- The film: `video/out/film-v5.mp4` (local, git-ignored): the recut to the page. The page is deployed from it. `video/out/film-v4.mp4` is the cut before it, kept for comparison only. Render: `npx remotion render src/index.ts Film out/film-v5.mp4` in `video/`
 - The page: https://maria-showcase-opal.vercel.app, Vercel project `maria-showcase`, team `maria-martins-projects`. Every deployment asks for a Vercel login (`ssoProtection: all`) until Maria opens it: Project Settings, Deployment Protection, Vercel Authentication off
-- Deploying the page: from a box where the Vercel CLI is logged in to that team. `bash video/scripts/site-media.sh out/film.mp4` builds `site/media/film.mp4` (git-ignored) and the poster; then `npx vercel deploy --prod --yes --scope maria-martins-projects` in `site/`
+- Deploying the page: from a box where the Vercel CLI is logged in to that team. `bash video/scripts/site-media.sh out/film-v5.mp4` builds `site/media/film.mp4` (git-ignored) and the poster (the film's first frame, tracked); then `npx vercel deploy --prod --yes --scope maria-martins-projects` in `site/`
 - Jet: model and closing shot under `3d/jet/` (`3d/jet/README.md`), built in its own thread on `claude/jet-model`; frames land in `3d/jet/frames/` (git-ignored), and `bash video/scripts/jet-frames.sh` turns them into the film's footage
 
 ## Known Working Behavior
 
-- Visual system: Swiss, approved by Maria on GitHub year v3. In code: `video/src/swiss/system.tsx` (12-column grid, running head, sheet rows, big figures, column wipe). The brief every chapter was built to: `video/ART-DIRECTION.md`; its last section is the second pass.
+- Visual system: the page's. Paper, ink and one vermillion, Inter Tight and JetBrains Mono, the page's three rules for lines; every chapter reads the page's tokens. In code: `video/src/theme.ts` and `video/src/swiss/system.tsx` (12-column grid, running head, sheet rows, big figures, column wipe), with `video/src/swiss/Shop.tsx` for a shop laid out for a desk (two plates of its own pages, a three-line statement, a five-row sheet, the name). `video/ART-DIRECTION.md` is the brief the chapters were first built to, before the recut.
 - Beat grid: 100 bpm, 18 frames a beat, 72 a bar (`video/src/film/beats.ts`). `video/src/film/cut.json` lists the chapters with their bars, how they leave, their energy, an optional `hit` (a beat where the picture cuts) and an optional `land` (a beat where something lands). `Film.tsx` assembles the picture from it and `scripts/score.py` writes the score from it.
 - The film, composition `Film` (`FilmSilent` without sound), 45 bars, 3,240 frames, 108 s:
 
 | # | Page | Chapter | Bars | Composition | The idea |
 |---|---|---|---|---|---|
-| 0 | 00 | Opening | 2 | `Opening` | The grid draws, the name lands on it, the contents count in |
-| 1 | / | Apps | 2 | `AppsIntro` | Three bands in the colours of the three chapters: Web, Desktop, Android, each with its stack |
-| 2 | 01 | App V2 | 4 | `AppV2Film` | "Web app/ from quote to invoice": the product plays; tables, policies, tests counted |
-| 3 | 02 | Desk | 2 | `DeskFilm` | "Desktop app/ Windows and Linux": the command palette's letters typed giant |
-| 4 | 03 | Hermes | 2 | `Hermes` | "Android app/ a private messenger": ask, preview, approve, receipt |
-| 5 | / | Sites and shops | 1 | `SitesIntro` | Four columns, 04 to 07, in the colours of the chapters, each with its stack: a count-in |
-| 6 | 04 | IMACX site | 4 | `ImacxSite` | The car assembles from 102 parts, then the picture pulls back to the site and scrolls it |
-| 7 | 05 | Jocril | 3 | `Jocril` | Storefront, catalogue, one product, the price falling by quantity, checkout |
-| 8 | 06 | Girly Things | 3 | `GirlyThings` | Three pages of the shop scrolling side by side over the name |
-| 9 | 06 | Girly Things, measured | 2 | `GirlyThingsTech` | Lighthouse 95 / 100 / 100 / 100, lab metrics against their limits, the SEO sheet |
-| 10 | 07 | Aresta | 3 | `Aresta` | The store: catalogue, product, print technique, price table; then commits per day |
-| 11 | 08 | SnapShift | 2 | `SnapShift` | A scripted play of the game as a strip, then the courier's live speed |
-| 12 | 09 | Flow Party | 3 | `FlowParty` | Awwwards Site of the Day and the six who made it; then the Developer Award and what its jury scores |
+| 0 | 00 | Opening | 2 | `OpeningLine` | The page's Fig. 02 as the first page: the factory as one line, from an email to an invoice; a marker walks its four stations and a plate of each system at work hangs over it |
+| 1 | 01 | Email Ops | 4 | `EmailOps` | One round by number, as the page's Fig. 05: five messages become a numbered list, the answer is typed by number, every yes becomes a ticket; invented senders, the page's four figures |
+| 2 | 02 | Desk | 2 | `DeskFilm` | "Desktop app/ Windows and Linux": the command palette's letters typed giant; the quote engine's three figures |
+| 3 | 03 | App V2 | 4 | `AppV2Film` | "Web app/ from quote to invoice": the product plays; tables, policies, tests counted |
+| 4 | / | Sites and shops | 1 | `SitesIntro` | Four columns, 04 to 07, each with its stack: a count-in |
+| 5 | 04 | IMACX site | 4 | `ImacxSite` | The car assembles from 102 parts, then the picture pulls back to the site and scrolls it, from the process straight to the production matrix |
+| 6 | 05 | Jocril | 2 | `Jocril` | The shops' form: storefront and one product, then cart and checkout; the facts as five sheet rows |
+| 7 | 06 | Girly Things | 3 | `GirlyThings` | Three pages of the shop scrolling side by side over the name |
+| 8 | 06 | Girly Things, measured | 2 | `GirlyThingsTech` | Lighthouse 95 / 100 / 100 / 100, lab metrics against their limits, the SEO sheet |
+| 9 | 07 | Aresta | 2 | `Aresta` | The shops' form: catalogue and one category, one product used down to its price table; the facts as five sheet rows |
+| 10 | 08 | Hermes | 2 | `Hermes` | "My own agents", in the first person as the page says it: ask, preview, approve, receipt |
+| 11 | 09 | SnapShift | 2 | `SnapShift` | A scripted play of the game as a strip, then the courier's live speed |
+| 12 | 10 | Flow Party | 3 | `FlowParty` | Awwwards Site of the Day and the six who made it; then the Developer Award and what its jury scores |
 | 13 | / | GitHub, 2026 | 5 | `GithubYearFilm` | The approved pages on faster clocks (`GithubYear` is the approved long cut) |
-| 14 | / | Closing | 7 | `Closing` | The jet, the push-in to the painted logo, the cut to the drawn one, the end card, the celebration |
+| 14 | / | Closing | 7 | `Closing` | Fig. 04's order: the lockup, "Museu" unwritten, the cut along the slant of the 7 to the paint, the pull-back to the whole jet, the end card, the celebration |
 
-- Closing: the cut from the painted logo to the vector lands on beat 15. The vector is laid over the last frame of the shot by a homography (`video/scripts/fit-mark.py`; matrix in `Closing.tsx`). The end card says "I designed this logo" (logo and brand image: Maria Martins; made for Museu CR7, Cristiano Ronaldo's museum), credits the aircraft as a model and the livery to Happy Design. On beat 22 an original pictogram of Cristiano Ronaldo's celebration lands beside the logo, named "Siu".
+- Closing runs as the page's Fig. 04 does. The lockup is laid over the shot's last frame by a homography (`video/scripts/fit-mark.py`; matrix in `Closing.tsx`), so the cut along the slant uncovers the painted mark in the same place. The end card says "I designed this logo" (logo and brand image: Maria Martins; made for Museu CR7, Cristiano Ronaldo's museum), credits the aircraft as a model and the livery to Happy Design, and links her GitHub profile, not the repo. Last, an original pictogram of Cristiano Ronaldo's celebration lands beside the logo, named "Siu".
+- Page numbers in the running heads and the film's length on the page come from `cut.json`; the gate's `site` step fails if the page's "1 min 48 s" disagrees with the cut.
 - Score: `python video/scripts/score.py` writes `video/public/audio/score.wav` (git-ignored): synthesised, no samples, -14.0 LUFS.
-- The page `site/` (plain HTML and CSS) is set in Maria's design system "Anatomy of Less" (a design system she keeps in Claude Design, under that name): paper ground, one vermillion accent, Inter Tight and JetBrains Mono, twelve columns. Topbar with a grid toggle; the name, one claim and four figures of use; three crafts, each linked to its proof; 01 the factory's line drawn on the grid, then its four systems as rows that open one at a time into a black slab with a fact sheet; 02 three rules, four figures and the GitHub year with one bar a week; 03 four field notes, one still open; 04 the film's player, one line a project, and the logo; 05 why, and what comes next with Grok; the closing mark and colophon. The film plays only while it is on screen.
-- The system's tokens are vendored, unchanged, in `brand/anatomy-of-less/tokens.json`. `node video/scripts/site-system.mjs` writes `site/tokens.css` from them, the week chart in `site/index.html` from `video/src/data/github-2026.json` , the two drawings of the scheme from `video/scripts/site-scheme.mjs` and, on `claude/page-motion`, Fig. 04's lockup from `assets/logo/cr7-museu-lockup.svg`; it fails if the figures typed in the page disagree with their sources. `site/styles.css` ports the system's components (Topbar, SectionHeader, StatBlock, Button, PrincipleRow, ImagePlate, GeometricMark, GiantMark, Colophon, GridOverlay) to plain CSS.
+- The page `site/` (plain HTML and CSS) is set in Maria's design system "Anatomy of Less" (a design system she keeps in Claude Design, under that name): paper ground, one vermillion accent, Inter Tight and JetBrains Mono, twelve columns. Topbar with a grid toggle; the name, one claim and four figures of use; the film's player (Fig. 01); three crafts, each linked to its proof; 01 the factory's line drawn on the grid, then its four systems as rows that open one at a time into a black slab with a fact sheet; 02 three rules, four figures and the GitHub year with one bar a week; 03 four field notes, one still open; 04 one line a project and the logo's plate (Fig. 04); 05 why, and what comes next with Grok; the closing mark and colophon. The film plays only while it is on screen.
+- The system's tokens are vendored, unchanged, in `brand/anatomy-of-less/tokens.json`. `node video/scripts/site-system.mjs` writes `site/tokens.css` from them, the week chart in `site/index.html` from `video/src/data/github-2026.json` , the two drawings of the scheme from `video/scripts/site-scheme.mjs` and Fig. 04's lockup from `assets/logo/cr7-museu-lockup.svg`; it fails if the figures typed in the page disagree with their sources. `site/styles.css` ports the system's components (Topbar, SectionHeader, StatBlock, Button, PrincipleRow, ImagePlate, GeometricMark, GiantMark, Colophon, GridOverlay) to plain CSS.
 - One departure from the system on the page, measured: at its display tracking (-0.055em, -0.04em) letters touch in Inter Tight ("rt", "ti", "fi", "ft") and at its display leading (0.9) descenders meet ascenders, which is the fault Maria named on the film's first cut. The name, titles and project names use `--track-lead`; titles that wrap use a leading of 1. The film's logo and the film itself keep their own colours on the page (no black-and-white plate filter).
 - Checking the page: `node scripts/shoot-site.mjs` in `video/` photographs it at three widths into `video/work/site/` and prints the horizontal overflow.
-- Footage: every chapter has a capture script (`video/scripts/capture-*.sh`) that films the real site or app frame by frame on a virtual clock into `video/public/captures/` (git-ignored). App V2 and Desk are filmed on invented names (`video/scripts/demo/`); the real-name lists stay in the ignored `video/scripts/demo/local/`.
+- Footage: every chapter has a capture script (`video/scripts/capture-*.sh`) that films the real site or app frame by frame on a virtual clock into `video/public/captures/` (git-ignored). App V2 and Desk are filmed on invented names (`video/scripts/demo/`); the real-name lists stay in the ignored `video/scripts/demo/local/`. For App V2 that list is written by hand, 94 pairs: clients, their brands, carriers, suppliers; every email address outside the factory's own domain moves to a `.demo` domain. Towns, machines, materials and two- or three-letter job codes keep their names.
 - Every number on screen was counted with a command; the commands are beside the numbers in `video/src/data/apps-facts.json`, `video/src/data/girly-things-measured.json`, `video/src/clips/aresta/*.json`, `video/src/clips/imacx-site/*.json` and the header of each chapter file.
 - The logo exists as vector in `assets/logo/` (three SVGs), checked against the source PNG (`assets/logo/README.md`).
 - The jet is a scripted Blender 5.3 model with its closing shot: 270 frames, 1920x1080, 30 fps, 16-bit PNG, about 21 s a frame on the GPU (Cycles, HIP). Preview `3d/jet/shot/jet-hero-preview.mp4`, contact sheet `3d/jet/shot/jet-hero-contact-sheet.jpg`. Local and git-ignored: the frames and the photo comparison sheets `3d/jet/compare/`.
@@ -110,19 +118,18 @@ What changed from her recipes, and why, is in the branch's commit messages.
 
 ## Known Broken Or Unproven Behavior
 
-- Maria has not seen the second pass, and has not heard the score.
+- Maria approved the recut on stills ("all agreed proceed"); she has not watched `film-v5` playing, and has not heard the score. The agent that built it cannot play video or hear audio: the film was checked as frame strips.
 - The jet shot was checked as paused frames and frame-to-frame differences; nobody has watched it playing on its own.
 - The score was written and levelled by measurement only (loudness, band balance); no ear has judged it.
-- The page and the film are in two different systems until the film follows: the film's opening frame (its name page, in Archivo) sits right under the page's name in Inter Tight.
 - The system's `mute` (#7c7870) is 3.8:1 on paper, under the 4.5:1 that WCAG AA asks of small text; the page uses it only for mono metadata, as the system says. A Lighthouse accessibility audit will count it.
-- The repo is private: the page no longer links to it (on `claude/page-motion`), but the film's end card still reads "Source github.com/Imacx-maria/maria-showcase" (`video/src/clips/Closing.tsx`) until the recut.
 - Before the repo goes public: GitHub still serves, by its hash, an unreferenced commit of the task branch that held a private-network address and an ssh user name in a capture script (the branch was squashed and force-pushed; no branch or tag points at it). The history of `main` also holds a workstation name and one path on another machine in two docs. Neither is a credential. Maria decides between two routes, and the repo stays private until the route she chose is finished and checked:
   - Recreate the repository from the final tree (one commit) under the same name. This clears both. Check: `git log --oneline --all` shows one commit, and `gh api repos/Imacx-maria/maria-showcase/commits/cb71602` answers "No commit found".
   - Ask GitHub Support to purge the unreferenced commit. A request sent is not a purge done: the same `gh api` call must answer "No commit found" first. This route leaves the workstation name and the path in the history of `main`; Maria then either accepts those two as public, in writing here, or takes the first route after all.
 - Flow Party's own domain now serves an unrelated gambling page: never link or film it. The footage is the Internet Archive copy of 26 February 2024, and the take stops before the speakers' photos.
 - Girly Things: the first page's footage shows the brand's own photo of a woman holding a planner (what the live site shows; Maria's call). On the measured page, mobile LCP (2.96 s) is past Lighthouse's 2.5 s limit and is left off the chart; the hero image is the element.
-- Jocril: the shop's own listing says "3 referências" while its sitemap has 346 product pages; the film says "346 product pages". Maria confirms the number.
-- IMACX: the portfolio shot shows client names and one client's logo for about half a second, as the public site does. Lighthouse desktop performance is 89 from one run.
+- Jocril: the shop's own listing says "3 referências" while its sitemap has 346 product pages; the film says "346 product pages". Maria confirms the number. The words on the two shops' pages ("Acrylic displays, made to order", the storefront's own headline; "Your print on 12,356 products" for Aresta) and their sheet rows were chosen by the agent, for her to accept or replace.
+- IMACX: the film never shows the site's portfolio, which names ten clients and shows one client's logo: `ImacxSite` leaves frames 97 to 136 of the page take out (`takeAt`) and the scroll cuts from the process to the production matrix. Maria can say "keep the portfolio". Lighthouse desktop performance is 89 from one run.
+- `film-v4`, the cut before this one, must not be published or deployed again: it shows that portfolio, and its App V2 footage carries real brand names in job titles and one client's email address, which the name list of the time missed (found by reading the frames with OCR on 2026-12-05). The names check that goes with any new App V2 or Desk footage: read the frames (OCR), search them for every real name in the local lists, and read the distinct lines by eye, because the list only knows the names somebody wrote into it.
 - Hermes footage shows the app's sample data, which names a machine and a model label. Desk's quote builder shows the fixture's line items and prices.
 - The page's copy of the film is not in the repository, so a Git-connected Vercel deploy would publish the page without it.
 - Review follow-up, not done: `video/scripts/capture-snapshift-film.mjs` empties whatever directory `--out` names; it should refuse a path outside the capture directory.
@@ -162,16 +169,11 @@ object `figure`. It is on screen, small, until the camera passes it at about 6 s
 
 ## Next Safe Action
 
-Maria reads the page and judges `claude/page-motion` on the omarchy localhost: a pull request for
-it follows her yes (then the review, the merge and the production deployment, with the two CR7
-media files copied to the deploy folder). The film still tells the V1 story (nine projects, ending
-on the logo). Maria, 2026-12-05: "when we are done and happy, we'll have to rebuild the video.
-there are a lot of things I'm happy with, but we messed with the design style and we need to fine
-tune it": the recut waits for her go, after the page is settled. Open for her:
+The launch, which is Maria's. Nothing is public yet. Open for her before or with it: the film
+playing, which she has only seen as stills; the libraries self-hosted or from jsDelivr;
 the hero says 39 people at the factory (counted) where she said 50 from memory; the three crafts
 carry no years because the repo has no dated source for the logo. Every figure on the page and
-the command that counted it: `video/scripts/demo/local/page-v2-facts.md` (local, git-ignored). She also
-watches `video/out/film-v4.mp4`. Launch, in order, when she is happy, each step only after the one before it is done: the
+the command that counted it: `video/scripts/demo/local/page-v2-facts.md` (local, git-ignored). Launch, in order, when she is happy, each step only after the one before it is done: the
 history decision above, carried out and checked as written there (deciding is not enough);
 Vercel Authentication off; repo public
 (`gh repo edit Imacx-maria/maria-showcase --visibility public --accept-visibility-change-consequences`);

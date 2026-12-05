@@ -1,5 +1,10 @@
 # Art direction: the showcase film
 
+> History. This is the brief the chapters were first built to, up to the cut of 2026-12-05
+> (`film-v4`). The film has since been recut to the page: its faces, colours, rules for lines
+> and order are the page's, the apps' opener is gone, and the order is `src/film/cut.json`.
+> Read `AI_OS/CURRENT.md` for the film as it is.
+
 The film shows Maria Martins's work to the people who judge Grok for Builders. It is 1920x1080,
 30 fps, about 75 seconds, no voiceover. Maria's words for it: minimal, strong animation, AAA,
 negative space, Swiss, **not PowerPoint**, and **not the same formula every time**. She approved

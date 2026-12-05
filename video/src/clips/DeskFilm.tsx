@@ -1,8 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
-import { COL, GUT, Ground, HEAD_RULE, M, Rise, RunningHead, ToneProvider, at, clamp, col, fig, inOut, outExpo, span, useT, type Tone } from "../swiss/system";
-import { F } from "../theme";
+import { PAGES, pageOf } from "../film/pages";
+import { COL, GUT, Ground, HEAD_RULE, M, Rise, RunningHead, ToneProvider, at, clamp, col, fig, inOut, outExpo, span, useT, type Tone, TIGHT } from "../swiss/system";
+import { F, PAPER } from "../theme";
 
 // IMACX Desk as it runs in the film: two bars, the app in its light theme. (Desk.tsx is the
 // standalone chapter Maria approved on 2026-12-04; this is another form.)
@@ -20,10 +21,12 @@ import { F } from "../theme";
 export const DESK_FILM_FRAMES = 2 * BAR;
 
 // the app's light theme (ui/assets/imacx.css): --bg, --border, --fg, --fg-subtle, --accent
-const TONE: Tone = { bg: "#f6f5f2", line: "#d9d6cd", text: "#0a0a0a", mute: "#6f6b60", accent: "#f46105" };
+const TONE: Tone = PAPER;
 const COMMITS = 949; // git rev-list --count HEAD
 const COMMANDS_IN_RUST = 232; // entries of tauri::generate_handler! in src-tauri/src/lib.rs
 const TABLES = 67; // the 40 migrations applied to an empty SQLite database
+// the quote engine ships inside the Desk: the page's three figures for it (site/index.html, 1.2)
+const ENGINE = { quotes: 90, versions: 175, commits: 349 };
 
 // ---- the three commands: what is typed, what the app opens, and its name in the running head
 const COMMANDS = [
@@ -43,7 +46,7 @@ const LINES = [enterAt(2), enterAt(2) + 9, enterAt(2) + 18, enterAt(2) + 27];
 const TOP = HEAD_RULE + 1; // the screen starts under the head rule
 const AXIS = 639; // and is cut here; the keyboard's half of the page is below
 const BASE = 1016; // the baseline the letters and the sheet share
-const ROW = 46; // a line of the sheet
+const ROW = 44; // a line of the sheet
 const LETTER = 460;
 const TRACKING = -0.025; // at the default the leg of the k stands on the i
 /** How far a letter's ink starts from its box, in em: the first letter of a word is set on the margin. */
@@ -114,7 +117,7 @@ const Letters = () => {
   );
 };
 
-const statement: CSSProperties = { font: `700 58px/1 ${F.display}`, letterSpacing: "-0.035em", whiteSpace: "nowrap" };
+const statement: CSSProperties = { font: `700 58px/1 ${F.display}`, letterSpacing: TIGHT, whiteSpace: "nowrap" };
 const strong: CSSProperties = { color: TONE.text, fontWeight: 700 };
 
 export const DeskFilm = () => {
@@ -128,7 +131,7 @@ export const DeskFilm = () => {
         <Screen />
         {/* the cut between the screen and the keys */}
         <div style={{ ...at(col(0), AXIS, span(12)), height: 1, background: TONE.text, transformOrigin: "left", transform: `scaleX(${t(2, 30)})` }} />
-        <RunningHead where="IMACX Desk" what={frame < typeAt(0) ? "Desktop app, 2026" : now.what} page={2} of={9} enter />
+        <RunningHead where="IMACX Desk" what={frame < typeAt(0) ? "Desktop app, 2026" : now.what} page={pageOf("DeskFilm")} of={PAGES} enter />
 
         <Letters />
 
@@ -141,17 +144,21 @@ export const DeskFilm = () => {
         <Rise from={7} style={at(col(8), AXIS + 30 + 60)}>
           <div style={statement}>Windows and Linux</div>
         </Rise>
-        <div style={{ ...at(col(8), AXIS + 168, span(4)), font: `400 21px/1.38 ${F.display}`, color: TONE.mute, whiteSpace: "nowrap", opacity: t(12, 30) }}>
+        <div style={{ ...at(col(8), AXIS + 162, span(4)), font: `400 21px/1.32 ${F.display}`, color: TONE.mute, whiteSpace: "nowrap", opacity: t(12, 30) }}>
           Tauri 2, <b style={strong}>Rust</b>, <b style={strong}>SQLite on the machine</b>: it quotes offline.
           <br />
           {COMMANDS_IN_RUST} Rust commands, {TABLES} tables, {COMMITS} commits since August.
+          <br />
+          <span style={{ opacity: t(enterAt(2) + 4, enterAt(2) + 22) }}>
+            <b style={strong}>Quote engine</b>: {ENGINE.quotes} quotes, {ENGINE.versions} versions, {ENGINE.commits} commits.
+          </span>
         </div>
         <div style={at(col(8), BASE - 3 * ROW, span(4))}>
           {COMMANDS.map((c, i) => {
             const p = t(enterAt(i) + 4, enterAt(i) + 22);
             return (
               <div key={c.word} style={{ position: "relative", display: "grid", gridTemplateColumns: `${span(1) + GUT}px 1fr`, alignItems: "center", height: ROW, font: `400 21px/1 ${F.display}` }}>
-                <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 1, background: TONE.line, transformOrigin: "left", transform: `scaleX(${t(enterAt(i), enterAt(i) + 20)})` }} />
+                {i > 0 && <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 1, background: TONE.line, transformOrigin: "left", transform: `scaleX(${t(enterAt(i), enterAt(i) + 20)})` }} />}
                 <b style={{ opacity: p, transform: `translateX(${(1 - p) * 14}px)` }}>{c.word}</b>
                 <span style={{ opacity: p, color: i === done ? TONE.accent : TONE.mute, transform: `translateX(${(1 - p) * 14}px)` }}>{c.opens}</span>
               </div>
