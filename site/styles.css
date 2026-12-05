@@ -242,7 +242,6 @@ a:hover { color: var(--accent); }
 .note__state--open { padding: var(--space-1) var(--space-2); color: var(--paper); background: var(--accent); }
 
 /* ---- 04, also made: one line a project */
-.also { margin-top: var(--gap-block); border-top: var(--border-hair) solid var(--rule); }
 .also__row { align-items: baseline; padding: var(--space-5) 0; border-bottom: var(--border-hair) solid var(--rule-hairline); }
 .also__row h3 { grid-column: 1 / span 3; font-size: var(--type-lead); font-weight: var(--weight-semibold); letter-spacing: var(--track-lead); line-height: 1.15; }
 .also__kind { grid-column: 4 / span 2; font-family: var(--font-mono); font-size: var(--type-meta); letter-spacing: var(--track-meta); line-height: var(--leading-meta); text-transform: uppercase; color: var(--text-muted); }
@@ -449,7 +448,6 @@ a:hover { color: var(--accent); }
   .note p { grid-column: 4 / -1; }
   .note__state { grid-column: 4 / -1; justify-self: start; }
 
-  .also { margin-top: var(--space-9); }
   .also__row { row-gap: var(--space-1); padding: var(--space-4) 0; }
   .also__row h3, .also__kind, .also__row p, .also__link { grid-column: 1 / -1; }
   .also__row p { margin-top: var(--space-2); }
