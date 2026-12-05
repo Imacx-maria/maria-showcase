@@ -1,0 +1,81 @@
+{
+  "read": "2026-12-05",
+  "apk": "9a456d57f558",
+  "size": [
+    1080,
+    1920
+  ],
+  "density": 440,
+  "steps": [
+    {
+      "shot": "01-roster"
+    },
+    {
+      "shot": "02-chat",
+      "tap": {
+        "text": "rune",
+        "x": 262,
+        "y": 422
+      }
+    },
+    {
+      "shot": "03-running",
+      "tap": {
+        "text": "→ run",
+        "x": 174,
+        "y": 994
+      }
+    },
+    {
+      "shot": "04-done"
+    },
+    {
+      "shot": "05-roster",
+      "tap": {
+        "text": "←",
+        "x": 47,
+        "y": 169
+      }
+    },
+    {
+      "shot": "06-groups",
+      "tap": {
+        "text": "groups",
+        "x": 266,
+        "y": 1794
+      }
+    },
+    {
+      "shot": "07-room",
+      "tap": {
+        "text": "planning group",
+        "x": 329,
+        "y": 416
+      }
+    },
+    {
+      "shot": "08-groups",
+      "tap": {
+        "text": "←",
+        "x": 47,
+        "y": 169
+      }
+    },
+    {
+      "shot": "09-menu",
+      "tap": {
+        "text": "≡",
+        "x": 1032,
+        "y": 170
+      }
+    },
+    {
+      "shot": "10-cron",
+      "tap": {
+        "text": "cron jobs",
+        "x": 547,
+        "y": 434
+      }
+    }
+  ]
+}

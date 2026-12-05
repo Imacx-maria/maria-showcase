@@ -3,7 +3,7 @@
 Lisbon. I design products, decide how they are built, and direct a fleet of coding agents that
 builds them with me: Claude, Codex and Grok.
 
-**Selected work, 2026**: a film of 1 min 48 s, rendered from code.
+**Selected work, 2026**: a film of 1 min 55 s, rendered from code.
 [Watch it](https://maria-showcase-opal.vercel.app) · [Source](https://github.com/Imacx-maria/maria-showcase)
 
 | | | |

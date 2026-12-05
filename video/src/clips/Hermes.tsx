@@ -1,143 +1,123 @@
-import type { CSSProperties, ReactNode } from "react";
 import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
 import { PAGES, pageOf } from "../film/pages";
 import { GUT, Ground, HEAD_RULE, Rise, RunningHead, SheetRow, ToneProvider, at, clamp, col, inOut, outExpo, span, useT, type Tone, TIGHT } from "../swiss/system";
-import { F, H, INKED } from "../theme";
+import { F, INKED, W } from "../theme";
+import flow from "./hermes/flow.json";
 
-// Hermes messenger: Maria's Android app for talking to the bots on her own agent host.
-// One composition, built on the beat. The phone screen is a tall column, so it stands as one:
-// a plate five columns wide hanging from the head rule and running off the bottom of the frame.
-// It opens on the roster, moves into one conversation, and steps down it turn by turn; beside
-// it the four turns are set as a conversation in type, hers flush right and the bot's flush
-// left, the way the app sets them. The column between plate and type is left empty.
+// Hermes messenger: Maria's Android app for talking to the agents on her own Hermes host.
+// Four bars, and not in the sites' form: the phone is the subject. It hangs whole from the head
+// rule in the middle of the page, at half of its own pixels, and is used: the roster of ten
+// bots, one conversation and its approval (the preview, the run, the receipt), the groups, one
+// room, the menu, the cron jobs. Every change of screen follows a tap, drawn where it landed.
+// On the left, what the app is and its facts; on the right, the six things the flow shows, each
+// arriving with the screen it is said over.
 //
-// Footage: the app's own screenshots (1080x2400, built-in sample data), copied from
-// its repo by scripts/capture-hermes.sh. The page's ground, hairline, text and accent are the
-// app's Solitude tokens (ui/theme/Solitude.kt: bg, line, fg, dim, acc); its theme is dark only.
-// Facts: git and the manifests of the app's repository at HEAD, counted on 2026-12-05
-// (src/data/apps-facts.json has the command for each).
-//
-// Second pass: it is the third of three apps and the only one for a phone, so the page says
-// "Android app" at the film's statement size from its first frames, above the conversation.
-export const HERMES_FRAMES = 2 * BAR;
+// Footage: the built app on an emulator, on its built-in sample data, photographed step by step
+// by scripts/capture-hermes.sh; hermes/flow.json says where each tap landed. The app has no
+// transitions: a tap replaces the screen, and so does the film. The page's ground, hairline and
+// text are the film's ink tone; the bots' hues exist only inside the phone.
+// Facts: git and the manifests of the app's repository, its README, and what the app is designed
+// in (src/data/apps-facts.json has the source of each).
+export const HERMES_FRAMES = 4 * BAR;
 const TONE: Tone = INKED;
-/** The app's middle grey (Solitude.kt `mid`), for the sheet's values: its own three steps of text. */
-const MID = "rgba(242, 239, 233, 0.7)";
 const COMMITS = 193; // git rev-list --count HEAD
-const DAYS = 6; // distinct commit dates, 14 Sep to 5 Oct 2026
 const TESTS = 281; // @Test in app/src/test at HEAD
-const KOTLIN = 13944; // lines of .kt under app/src/main at HEAD
 
-// ---- the plate
-const SHOT = { w: 1080, h: 2400 };
-const PLATE = { x: col(0), y: HEAD_RULE + 1, w: span(5) };
-const SCALE = PLATE.w / SHOT.w;
-const VIEW = H - PLATE.y;
+// ---- the phone: the app's screen at half size, pixel for two pixels
+const SCALE = 0.5;
+const PHONE = { w: flow.size[0] * SCALE, h: flow.size[1] * SCALE, x: (W - flow.size[0] * SCALE) / 2, y: HEAD_RULE + 1 };
+const FOOT = PHONE.y + PHONE.h;
 
-// ---- the conversation: where each turn sits in the screenshot (its own pixels), where the
-// plate rests to show it (each rest puts the head rule in a gap between lines, never through
-// one; the last leaves 16 px of the app's own ground under its navigation bar), and the word
-// that stands for it
-type Turn = { word: string; who?: string; time: string; mine: boolean; top: number; bottom: number; rest: number; hot?: boolean };
-const TURNS: Turn[] = [
-  { word: "Ask", time: "13:29", mine: true, top: 298, bottom: 442, rest: 0 },
-  { word: "Preview", who: "rune", time: "13:30", mine: false, top: 606, bottom: 1596, rest: 520 },
-  { word: "Approve", time: "13:32", mine: true, top: 1634, bottom: 1778, rest: 830, hot: true },
-  { word: "Receipt", who: "rune", time: "13:33", mine: false, top: 1944, bottom: 2106, rest: 958 },
+// ---- the flow, in frames: the screen each step of the capture left arrives on a beat or a half
+// beat (the menu's is a third of a beat after its tap), in the order the app was used
+const ARRIVES = [0, 2 * BEAT, 5 * BEAT, 6 * BEAT, 8 * BEAT, 9 * BEAT, 10 * BEAT, 12 * BEAT + 9, 13 * BEAT, 14 * BEAT];
+const TAP = 8; // a tap is drawn for this many frames before its screen arrives
+const STEPS = flow.steps.map((step, i) => ({ ...step, at: ARRIVES[i] }));
+
+// ---- what the flow shows, said beside it. Each arrives with a screen, by its place in the flow:
+// the first four with the screen that shows them; Rooms with the list of rooms, a beat before one
+// is opened; Cron with the menu its entry is tapped in, a beat before the jobs, which are the
+// scene's last two beats and too short to read a new line over
+const SAID: { word: string; line: string; step: number }[] = [
+  { word: "Roster", line: "Ten bots, each with its own face", step: 0 },
+  { word: "Preview", line: "Every action previews first, then asks", step: 1 },
+  { word: "Run", line: "One tap, and only then it runs", step: 2 },
+  { word: "Receipt", line: "Done, exit 0, and what it left behind", step: 3 },
+  { word: "Rooms", line: "Several bots answering in one room", step: 5 },
+  { word: "Cron", line: "A prompt on a schedule", step: 8 },
 ];
-
-// ---- time, in frames: the plate opens, moves from roster to chat on beat 1, and the four
-// turns land on beats 2 to 5. What the app is stands on the axis from the start, with the
-// roster; what it took closes the page
-const PUSH = BEAT;
-const FIRST = 2 * BEAT;
-const landsAt = (i: number) => FIRST + i * BEAT;
-const STEP = 14; // a move of the plate, centred just after its beat
-const FACTS = 6;
-const BUILT = 5 * BEAT + 8;
-
-// ---- the type beside it
-const SIZE = 132;
-const PITCH = 152;
-const STATEMENT = 106;
-const TOP = 186;
-const AXIS = 846;
-const word: CSSProperties = { font: `900 ${SIZE}px/1 ${F.display}`, fontStretch: "112%", letterSpacing: "-0.045em", whiteSpace: "nowrap" };
-
-/** A word rising out of its baseline; unlike the system's `Rise` it leaves room for descenders. */
-const RiseWord = ({ from, children, style }: { from: number; children: ReactNode; style?: CSSProperties }) => {
-  const t = useT();
-  return (
-    <div style={{ overflow: "hidden", paddingBottom: "0.14em", ...style }}>
-      <div style={{ transform: `translateY(${(1 - t(from, from + 26)) * 118}%)` }}>{children}</div>
-    </div>
-  );
-};
+const TOP = 112;
+const PITCH = 140;
 
 export const Hermes = () => {
   const frame = useCurrentFrame();
   const t = useT();
-
-  // where the plate is in the conversation: a turn index that advances by one on each beat
-  const place = TURNS.slice(1).reduce((sum, _, i) => sum + interpolate(frame, [landsAt(i + 1) - 5, landsAt(i + 1) - 5 + STEP], [0, 1], { ...clamp, easing: inOut }), 0);
-  const a = TURNS[Math.min(TURNS.length - 1, Math.floor(place))];
-  const b = TURNS[Math.min(TURNS.length - 1, Math.floor(place) + 1)];
-  const k = place - Math.floor(place);
-  const mix = (from: number, to: number) => from + (to - from) * k;
-  const travel = Math.round(mix(a.rest, b.rest) * SCALE);
-
-  const open = t(0, 16);
-  const push = t(PUSH, PUSH + STEP, inOut);
-  // the mark beside the plate: the turn being read
-  const mark = t(FIRST, FIRST + 14);
-  const markTop = PLATE.y + mix(a.top, b.top) * SCALE - travel;
-  const markBottom = PLATE.y + mix(a.bottom, b.bottom) * SCALE - travel;
+  const now = STEPS.filter((step) => step.at <= frame).length - 1;
+  const next = STEPS[now + 1];
+  const open = t(4, 30, inOut);
+  // the tap that brings the next screen: a ring where the capture tapped
+  const tap = next && "tap" in next && next.tap && frame >= next.at - TAP ? { x: next.tap.x * SCALE, y: next.tap.y * SCALE, k: interpolate(frame, [next.at - TAP, next.at], [0, 1], clamp) } : null;
+  const said = SAID.filter((s) => STEPS[s.step].at <= frame).length - 1;
 
   return (
     <ToneProvider value={TONE}>
       <Ground>
         <RunningHead where="Hermes" what="Android messenger, 2026" page={pageOf("Hermes")} of={PAGES} enter />
 
-        {/* the plate: roster first, then one conversation, stepped through on the beat */}
-        <div style={{ position: "absolute", left: PLATE.x, top: PLATE.y, width: PLATE.w, height: VIEW, overflow: "hidden", clipPath: `inset(0 0 ${(1 - open) * 100}% 0)` }}>
-          {push < 1 && <Img src={staticFile("captures/hermes/bots.jpg")} style={{ position: "absolute", left: 0, top: 0, width: PLATE.w, transform: `translateX(${-push * PLATE.w}px)` }} />}
-          {push > 0 && <Img src={staticFile("captures/hermes/chat.jpg")} style={{ position: "absolute", left: 0, top: 0, width: PLATE.w, transform: `translate(${(1 - push) * PLATE.w}px, ${-travel}px)` }} />}
+        {/* the phone */}
+        <div style={{ ...at(PHONE.x, PHONE.y, PHONE.w), height: PHONE.h, overflow: "hidden", clipPath: `inset(0 0 ${(1 - open) * 100}% 0)` }}>
+          <Img src={staticFile(`captures/hermes/${STEPS[now].shot}.jpg`)} style={{ position: "absolute", left: 0, top: 0, width: PHONE.w, height: PHONE.h }} />
+          <div style={{ position: "absolute", inset: 0, boxShadow: `inset 0 0 0 1px ${TONE.line}` }} />
+          {tap && (
+            <div
+              style={{
+                position: "absolute",
+                left: tap.x - 30,
+                top: tap.y - 30,
+                width: 60,
+                height: 60,
+                borderRadius: "50%",
+                border: `2px solid ${TONE.text}`,
+                opacity: 0.9 - tap.k * 0.5,
+                transform: `scale(${0.35 + tap.k * 0.65})`,
+              }}
+            />
+          )}
         </div>
-        <div style={{ position: "absolute", left: PLATE.x + PLATE.w + 10, top: markTop, width: 3, height: (markBottom - markTop) * mark, background: TONE.accent }} />
 
-        {/* what it is, before anything else */}
-        <Rise from={2} style={at(col(6), STATEMENT)}>
-          <div style={{ font: `700 58px/1 ${F.display}`, letterSpacing: TIGHT, whiteSpace: "nowrap" }}>
-            Android app<span style={{ color: TONE.accent }}>/</span> a private messenger
-          </div>
-        </Rise>
+        {/* left: what it is, and its facts, ending on the phone's bottom edge */}
+        <div style={{ ...at(col(0), TOP, span(4)), font: `700 56px/1.02 ${F.display}`, letterSpacing: TIGHT, whiteSpace: "nowrap" }}>
+          <Rise from={4}>
+            Android app<span style={{ color: TONE.accent }}>/</span>
+          </Rise>
+          <Rise from={8}>a private</Rise>
+          <Rise from={12}>messenger</Rise>
+        </div>
+        <div style={at(col(0), FOOT - 6 * 56, span(4) - GUT)}>
+          <SheetRow first from={BEAT} item="Talks to" value="My own Hermes agents" labelWidth={span(1) + GUT} />
+          <SheetRow from={BEAT + 6} item="Network" value="Private, over Tailscale" labelWidth={span(1) + GUT} />
+          <SheetRow from={BEAT + 12} item="Voice" value="Live, over WebRTC" labelWidth={span(1) + GUT} />
+          <SheetRow from={BAR} item="Stack" value="Kotlin, Compose without Material" labelWidth={span(1) + GUT} />
+          <SheetRow from={BAR + 6} item="Designed" value="In Claude Design" labelWidth={span(1) + GUT} />
+          <SheetRow from={2 * BAR} item="Built" value={`${Math.round(COMMITS * t(2 * BAR, 2 * BAR + 26, outExpo))} commits, ${TESTS} unit tests`} labelWidth={span(1) + GUT} hot />
+        </div>
 
-        {/* the same four turns, as type */}
-        {TURNS.map((turn, i) => {
-          const from = landsAt(i);
-          const y = TOP + i * PITCH;
-          const label = t(from + 4, from + 20);
+        {/* right: what the flow shows, each line arriving with the screen SAID gives it */}
+        {SAID.map((s, i) => {
+          const from = Math.max(6, STEPS[s.step].at);
+          const lit = i === said;
           return (
-            <div key={turn.word} style={{ ...at(col(6), y, span(6)), textAlign: turn.mine ? "right" : "left" }}>
-              <div style={{ font: `400 19px/1 ${F.display}`, color: TONE.mute, fontVariantNumeric: "tabular-nums", opacity: label }}>
-                {turn.who ? <b style={{ color: TONE.text }}>{turn.who} </b> : null}
-                {turn.time}
-              </div>
-              <RiseWord from={from} style={{ marginTop: -2, marginLeft: -8, marginRight: -1 }}>
-                <div style={{ ...word, color: turn.hot ? TONE.accent : TONE.text, paddingRight: turn.mine ? "0.045em" : 0 }}>{turn.word}</div>
-              </RiseWord>
+            <div key={s.word} style={at(col(8), TOP + i * PITCH, span(4))}>
+              <div style={{ position: "absolute", left: -GUT / 2 - 3, top: 6, width: 3, height: 86, background: TONE.accent, opacity: lit ? t(from, from + 10) : 0 }} />
+              <Rise from={from}>
+                <div style={{ font: `700 64px/1 ${F.display}`, letterSpacing: TIGHT, whiteSpace: "nowrap", color: i <= said && !lit ? TONE.mute : TONE.text }}>{s.word}</div>
+              </Rise>
+              <div style={{ marginTop: 8, font: `400 21px/1.2 ${F.display}`, color: TONE.mute, whiteSpace: "nowrap", opacity: t(from + 6, from + 22) }}>{s.line}</div>
             </div>
           );
         })}
-
-        {/* the facts, on the axis */}
-        <div style={at(col(6), AXIS, span(6))}>
-          <SheetRow first from={FACTS + 4} item="Talks to" value={<span style={{ color: MID }}>My own agents, one at a time or in group rooms</span>} labelWidth={span(1) + GUT} />
-          <SheetRow from={FACTS + 10} item="Stack" value={<span style={{ color: MID }}>Kotlin, Jetpack Compose without Material, WebRTC for live voice</span>} labelWidth={span(1) + GUT} />
-          <SheetRow from={BUILT} item="Built" value={`${Math.round(COMMITS * t(BUILT, BUILT + 26, outExpo))} commits across ${DAYS} days, ${TESTS} unit tests, ${KOTLIN.toLocaleString("en-US")} lines of Kotlin`} labelWidth={span(1) + GUT} hot />
-        </div>
-        <div style={{ ...at(col(6), 1040, span(6)), font: `400 17px/1 ${F.display}`, color: TONE.mute, opacity: t(FACTS + 16, FACTS + 34) }}>Screens: the app on its built-in sample data</div>
+        <div style={{ ...at(col(8), FOOT - 17, span(4)), font: `400 17px/1 ${F.display}`, color: TONE.mute, opacity: t(BEAT, BEAT + 18) }}>Screens: the app on its built-in sample data</div>
       </Ground>
     </ToneProvider>
   );

@@ -13,7 +13,7 @@ const APP_V2: Chapter = {
   name: "App V2",
   nameSize: 372,
   statement: ["From quote to invoice", "one app"],
-  where: "imacx-app-v2.vercel.app",
+  where: "app.imacx.pt",
   kind: "Web app, 2026",
   rows: [
     { item: "Stack", value: "Next.js 16, React 19, TypeScript" },

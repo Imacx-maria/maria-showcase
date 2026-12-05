@@ -203,6 +203,9 @@ a:hover { color: var(--accent); }
 .ds-principle__body { align-items: start; padding-bottom: var(--space-11); }
 .ds-principle__text { grid-column: 3 / span 4; max-width: 56ch; font-size: var(--type-body-l); letter-spacing: var(--track-body); line-height: var(--leading-body); color: var(--on-inverse); }
 .ds-principle__text p + p { margin-top: var(--space-4); }
+.ds-principle__link { font-family: var(--font-mono); font-size: var(--type-meta); letter-spacing: var(--track-meta-wide); line-height: var(--space-6); text-transform: uppercase; white-space: nowrap; }
+.ds-principle__link a { color: var(--on-inverse-strong); }
+.ds-principle__link a:hover { color: var(--accent); }
 .ds-principle__text code { font-family: var(--font-mono); font-size: 0.82em; letter-spacing: 0; color: var(--on-inverse-strong); border-bottom: var(--border-hair) solid var(--accent); }
 .ds-principle__body .ds-sheet { grid-column: 7 / span 4; }
 .ds-principle__body .ds-sheet > div + div { border-top-color: rgba(242, 239, 233, 0.18); }
