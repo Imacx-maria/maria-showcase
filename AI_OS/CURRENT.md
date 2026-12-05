@@ -106,7 +106,7 @@ What changed from her recipes, and why, is in the commit messages of pull reques
 
 | # | Page | Chapter | Bars | Composition | The idea |
 |---|---|---|---|---|---|
-| 0 | 00 | Opening | 2 | `OpeningLine` | The page's Fig. 02 as the first page: the factory as one line, from an email to an invoice; a marker walks its four stations and a plate of each system at work hangs over it |
+| 0 | 00 | Opening | 2 | `OpeningLine` | The page's Fig. 02 as the first page: the factory as one line, from an email to an invoice; a marker walks its four stations and a plate of each system at work hangs over it. Email Ops has no screen, so its plate is the Email Ops chapter's own picture, cut to Email Ops itself (Read, Rebuild, Propose, Ticket): Read is lit on the first frame, which is the poster, and the plate ends held on Ticket lit; the answer is typed under it |
 | 1 | 01 | Email Ops | 4 | `EmailOps` | The page's Fig. 05, moving: the page's wide drawing at 1.45 times its size, from the description both read. One round travels it (mailbox, Read, Rebuild with App V2 read, Propose, the list out through Grok Bot, the answer typed by number above Maria and back, Ticket, the mailbox again, the brief to the quote engine and Desk); a part is solid vermillion while the round is there, grey otherwise, Maria paper, Grok Bot dashed and never filled. The page's four figures; "It never sends." large. No sender is named |
 | 2 | 02 | Desk | 2 | `DeskFilm` | "Desktop app/ Windows and Linux": the command palette's letters typed giant; the quote engine's three figures |
 | 3 | 03 | App V2 | 4 | `AppV2Film` | "Web app/ from quote to invoice": the product plays; tables, policies, tests counted |

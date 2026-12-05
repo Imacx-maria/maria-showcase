@@ -94,6 +94,11 @@ const ANSWER = ["1 ok", " · 3 no", " · the rest ok"];
 const FLOW = 22;
 const NUDGE: Record<string, [number, number]> = { in: [-15, 0], "propose-grok": [15, 0], "grok-propose": [15, 0], "ticket-mail": [0, 6] };
 const BREAKS = ["ticket-mail"];
+/** For the opening page's plate (OpeningLine.tsx), which shows this chapter cut to Email Ops itself: that
+ *  frame's place in the picture, and the two stretches of the round that pass through it, in frames: from
+ *  Read lit to Propose handing the list on, and from the answer's return to the last frame Ticket is fully lit. */
+const [FX, FY, FW, FH] = source.wide.frame;
+export const EMAIL_OPS_CORE = { x: px(FX) - 1, y: py(FY) - 1, w: K * FW + 2, h: K * FH + 2, takes: [[READ + 19, LIST + 16], [BACK + 19, BRIEF + 13]] };
 /** The order the parts are drawn in as the page opens: the round's. */
 const BORN = ["mailbox", "read", "rebuild", "appv2", "propose", "grok", "maria", "ticket", "quote", "desk"];
 
