@@ -2,7 +2,7 @@
 
 ## What This Project Is
 
-A short showcase film (1 min 48 s) and the one-page site that hosts it, made for
+A short showcase film (1 min 55 s) and the one-page site that hosts it, made for
 Maria Martins's application to Grok for Builders. The application form asks only for a GitHub
 profile and "Links to your work", so this repo and its Vercel page are the link. The film runs
 apps first (web, desktop, Android), then sites and shops (the Jocril shop among them), a game,

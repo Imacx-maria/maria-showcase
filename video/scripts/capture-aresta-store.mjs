@@ -1,14 +1,16 @@
-// Film the live Aresta store the way a customer uses it: the catalogue, one category, one product,
-// a print technique, a quantity, and the price table answering. Three takes of JPEG frames, and a
-// manifest that says where each state sits in its take and what the page itself printed there
-// (technique, quantity, unit price, line total), so the film shows nothing the page did not say.
+// Film the live Aresta store as pages, the whole width of each: the homepage from its hero down
+// to the categories and how an order goes, then one product from its photograph and price
+// down to the quantities and the price table answering. Two takes of JPEG frames, and a manifest
+// that says where each state sits in its take and what the page itself printed there (quantity,
+// unit price, line total), so the film shows nothing the page did not say. The catalogue page is
+// read for its counts and not filmed.
 //
-// The page is filmed at 1280 x 520 CSS pixels at 1.5x, which is 1920 x 780: the plate's size in
-// the film, pixel for pixel. Scrolls are photographed one position per frame; a click is
-// photographed once, after the page has settled, and the film holds it.
+// The page is filmed at 1338 x 700 CSS pixels at 1x: the film's wide plate, pixel for pixel.
+// Scrolls are photographed one position per frame; a click is photographed once, after the page
+// has settled, and the film holds it.
 //
-// What is touched on the live site: radio buttons and quantity buttons of one product page.
-// Nothing is added to the cart, typed, or submitted. The visitor's cookie choice is set to the
+// What is touched on the live site: quantity buttons of one product page. Nothing is added to
+// the cart, typed, or submitted. The visitor's cookie choice is set to the
 // store's own "reject all" record first, so the notice does not cover the page and no statistics
 // are sent.
 //
@@ -21,12 +23,10 @@ const [dest, manifestPath] = process.argv.slice(2);
 if (!dest || !manifestPath) throw new Error("usage: capture-aresta-store.mjs <frames dir> <manifest.json>");
 
 const BASE = "https://aresta-online.vercel.app";
-const CATEGORY = "catalogo/canecas-frascos-e-termos";
 const PRODUCT = "produto/abe-mo2105";
-const VIEW = { width: 1280, height: 520 };
-const SCALE = 1.5;
-const TECHNIQUES = ["Tampografia", "Serigrafia circular"]; // clicked in this order; the page opens on its own default
-const QUANTITIES = [100, 250, 500];
+const VIEW = { width: 1338, height: 700 };
+const SCALE = 1;
+const QUANTITIES = [250, 500]; // clicked in this order; the page opens on the product's minimum
 
 const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const out = (t) => 1 - (1 - t) ** 3;
@@ -89,7 +89,7 @@ const run = async (mark, from, to, frames, ease) => {
   }
 };
 
-// 1. the catalogue: its title and counts, then down its list of categories
+// the catalogue: its counts
 await open("catalogo");
 const listed = await page.evaluate(() => {
   const figures = [...document.querySelectorAll("main *")].filter((el) => el.children.length === 0 && /^\d[\d\s  ]*$/.test(el.textContent.trim()));
@@ -100,22 +100,22 @@ const listed = await page.evaluate(() => {
   return { products: read("produtos"), techniques: read("técnicas de impressão"), categories: new Set([...document.querySelectorAll('main a[href^="/catalogo/"]')].map((a) => a.getAttribute("href"))).size };
 });
 if (!listed.products) throw new Error("the catalogue page did not give a product count");
-await walk(0, 320);
-begin("catalogue");
-await run("scroll", 0, 170, 24, inOut); // short enough that the page's own product count stays in the window
-console.log(`catalogue: ${n} frames; the page lists ${listed.products} products`);
+console.log(`catalogue: the page lists ${listed.products} products`);
 
-// 2. one category: the shelf of product cards, from the photographs down to the names and prices
-await open(CATEGORY);
-await walk(0, 1300);
-begin("shelf");
-await run("scroll", 400, 740, 36, out);
-console.log(`shelf: ${n} frames`);
+// 1. the homepage: the hero, down to the categories, down to how an order goes
+await open("");
+const yCategories = await topOf(page.getByRole("heading", { name: "Escolha por categoria" }), 84);
+const yHow = await topOf(page.getByRole("heading", { name: "Como funciona" }), 114);
+await walk(0, yHow);
+begin("home");
+await state("hero");
+await run("toCategories", 0, yCategories, 20, inOut);
+await run("toHow", yCategories, yHow, 20, inOut);
+console.log(`home: ${n} frames`);
 
-// 3. one product: its page, a technique, a quantity, the price table
+// 2. one product: its page, down to the quantities, two of them chosen, the price table answering
 await open(PRODUCT);
 await walk(0, 2200);
-const technique = (name) => page.locator('label:has(input[name="tecnica"])').filter({ has: page.getByText(name, { exact: true }) });
 const quantity = (q) => page.getByRole("button", { name: `${q} un.`, exact: true });
 const readout = async () =>
   page.evaluate(() => {
@@ -126,32 +126,26 @@ const readout = async () =>
   });
 const states = {};
 begin("product");
-const yPrint = await topOf(page.getByRole("heading", { name: "Escolha a personalização" }), 26);
-await run("toPrint", 0, yPrint, 11, inOut);
+await state("top");
 states.opened = await readout();
-for (const [i, name] of TECHNIQUES.entries()) {
-  await technique(name).click();
-  await page.waitForTimeout(700);
-  await state(`print${i + 1}`);
-  states[`print${i + 1}`] = await readout();
-}
 const yQuantity = await topOf(page.getByRole("heading", { name: "Indique a quantidade" }), 26);
-await run("toQuantity", yPrint, yQuantity, 10, inOut);
+await run("toQuantity", 0, yQuantity, 22, inOut);
 for (const [i, q] of QUANTITIES.entries()) {
   await quantity(q).click();
-  await page.waitForTimeout(700);
+  // the summary answers a moment after the click: wait until it says this quantity
+  for (let tries = 0; tries < 40 && (await readout()).quantity !== q; tries++) await page.waitForTimeout(150);
+  await page.waitForTimeout(300);
   await state(`quantity${i + 1}`);
   states[`quantity${i + 1}`] = await readout();
+  if (states[`quantity${i + 1}`].quantity !== q) throw new Error(`the summary did not answer for ${q} units`);
 }
-const yTable = await topOf(page.getByText("Preço por quantidade, sem IVA", { exact: true }), 12); // the quantity buttons just out of the window
-await run("toTable", yQuantity, yTable, 18, inOut);
 console.log(`product: ${n} frames`, states);
 await browser.close();
 
 const manifest = {
   read: new Date().toISOString().slice(0, 10),
   site: BASE,
-  pages: ["catalogo", CATEGORY, PRODUCT],
+  pages: ["", PRODUCT],
   size: [VIEW.width * SCALE, VIEW.height * SCALE],
   listed,
   takes,

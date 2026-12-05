@@ -1,6 +1,6 @@
 # Maria Martins: selected work, 2026
 
-A film of 1 min 48 s and the page it lives on: an agent system, three apps, five sites, a game,
+A film of 1 min 55 s and the page it lives on: an agent system, three apps, five sites, a game,
 one year on GitHub and one logo, made for my application to Grok for Builders.
 
 [![The first page of the film: one line, from an email to an invoice](site/media/poster.jpg)](https://maria-showcase-opal.vercel.app)
