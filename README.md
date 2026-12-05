@@ -79,7 +79,8 @@ of the project.
 | `video/scripts/` | Capture, score, stills and checks |
 | `3d/jet/` | The aircraft and the closing shot, in Blender |
 | `assets/logo/` | The CR7 logo as vector, and how it was rebuilt |
-| `site/` | The page the film lives on: plain HTML and CSS |
+| `site/` | The page the film lives on: plain HTML and CSS, set in my design system "Anatomy of Less" |
+| `brand/anatomy-of-less/` | That system's tokens; `video/scripts/site-system.mjs` turns them into the page's CSS |
 
 ## Credits
 
@@ -91,6 +92,8 @@ of the project.
   is a model built for the film.
 - **"Top 0.5%"** and the language shares are [git-wrapped.com](https://git-wrapped.com)'s
   reading of my GitHub year; the other figures are read from the GitHub API.
-- **Type**: Archivo, by Omnibus-Type, under the SIL Open Font License.
+- **Type**: the film is set in Archivo, by Omnibus-Type; the page in Inter Tight, by The Inter
+  Project Authors, and JetBrains Mono, by JetBrains. All three are under the SIL Open Font
+  License. The page's two files are subsets: Latin, weights 400 to 700 and 400 to 500.
 
 Maria Martins, Lisbon. [GitHub](https://github.com/Imacx-maria) · [X](https://x.com/MariaMartinsPT)
