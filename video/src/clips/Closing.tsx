@@ -18,8 +18,8 @@ import { F, H, INKED, PAPER, W } from "../theme";
 // Footage: scripts/jet-frames.sh (from 3d/jet/frames). Fit: scripts/fit-mark.py.
 /** The beat the picture cuts to paper on; the score lands its hit on the same entry of cut.json. */
 const JET = (cut.find((part) => part.id === "Closing")?.hit ?? 15) * BEAT;
-/** The lockup, in frames: the word is written, held, unwritten from its last letter; then the cut along the slant. */
-const WORD = { write: 2, unwrite: 44 };
+/** The lockup, in frames: it stands whole, as the page's Fig. 04 opens; the word is unwritten from its last letter; then the cut along the slant. */
+const WORD = { unwrite: 44 };
 const SLICE: [number, number] = [68, 100];
 /** The shot is the push-in of scripts/jet-frames.sh played backwards: it rests on the painted mark until the cut has passed it. */
 const SHOT = { frames: 270, from: 94 };
@@ -164,9 +164,8 @@ export const Closing = () => {
   const paper = frame >= JET;
   const c = JET; // everything on paper is timed from the cut
   const word = MUSEU.map((_, i) => {
-    const written = t(WORD.write + i * 4, WORD.write + i * 4 + 18);
     const gone = t(WORD.unwrite + (MUSEU.length - 1 - i) * 2, WORD.unwrite + (MUSEU.length - 1 - i) * 2 + 13, Easing.in(Easing.exp));
-    return written * (1 - gone);
+    return 1 - gone;
   });
   const slice = t(SLICE[0], SLICE[1], inOut) * (1 + LEAN);
   const shot = Math.round(interpolate(frame, [SHOT.from, JET], [SHOT.frames - 1, 0], { ...clamp, easing: Easing.bezier(0.45, 0, 0.3, 1) }));

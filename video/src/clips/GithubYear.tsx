@@ -28,8 +28,9 @@ type Cut = { starts: [number, number, number, number]; rates: [number, number, n
 const FULL: Cut = { starts: [0, 212, 296, 392], rates: [1, 1, 1, 1], frames: 516 };
 export const GITHUB_YEAR_FRAMES = FULL.frames;
 // The film's cut, five bars: two for the year, one for each of the other pages. The pages are
-// the same; their clocks run faster, so every move lands before its page leaves.
-const FILM: Cut = { starts: [0, 2 * BAR, 3 * BAR, 4 * BAR], rates: [1.3, 1, 1.25, 1.25], frames: 5 * BAR };
+// the same; their clocks run faster, so every move lands before its page leaves. The rank has
+// one bar and runs twice as fast: "0.5%" lands a second in and holds for the rest of the bar.
+const FILM: Cut = { starts: [0, 2 * BAR, 3 * BAR, 4 * BAR], rates: [1.3, 2, 1.25, 1.25], frames: 5 * BAR };
 export const GITHUB_YEAR_FILM_FRAMES = FILM.frames;
 
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");

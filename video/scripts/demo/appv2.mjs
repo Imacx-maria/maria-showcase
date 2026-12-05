@@ -8,17 +8,20 @@ import { localNames } from "./route.mjs";
 const NAMES = localNames("appv2-names.json");
 
 // An email address carries its company in the domain, written as one lower-case word, which the
-// pairs do not match as they are written. Every address outside the factory's own domain moves
-// to a .demo domain: the invented company's where the pairs know the real one, "cliente" where
-// they do not.
+// pairs do not match as they are written. Every address outside the factory's own domain moves,
+// whole and whatever its case, to a .demo domain: the invented company's where the pairs know
+// one of its labels, "cliente" where they do not.
 const word = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
 const DOMAINS = new Map(NAMES.map(([from, to]) => [word(from), word(to)]));
-const ADDRESS = /([A-Za-z0-9._%+-]+)@([a-z0-9-]+)((?:\.[a-z]{2,})+)\b/g;
-const OWN = "imacx";
-const FILE = /\.(png|jpe?g|webp|svg|gif)$/; // "icon@2x.png" is a picture's name, not an address
+const ADDRESS = /([A-Za-z0-9._%+-]+)@((?:[a-z0-9-]+\.)+[a-z0-9-]{2,})/gi;
+const OWN = "imacx.pt";
+const FILE = /\.(png|jpe?g|webp|svg|gif)$/i; // "icon@2x.png" is a picture's name, not an address
+// only the pages' own data and interface scripts, by the end of their file name
+const OURS = /(-data\.js|-export\.js|dashboard-metrics\.js|\.jsx)$/;
+const invented = (host) => host.split(".").map((label) => DOMAINS.get(word(label))).find(Boolean) ?? "cliente";
 
 export default (url, body) => {
-  if (!/-data.js|-export.js|dashboard-metrics.js|.jsx/.test(url)) return body;
+  if (!OURS.test(url.split(/[?#]/)[0])) return body;
   for (const [from, to] of NAMES) body = body.split(from).join(to);
-  return body.replace(ADDRESS, (all, who, host) => (host === OWN || FILE.test(all) ? all : `${who}@${DOMAINS.get(word(host)) ?? "cliente"}.demo`));
+  return body.replace(ADDRESS, (all, who, host) => (host.toLowerCase() === OWN || FILE.test(all) ? all : `${who}@${invented(host.toLowerCase())}.demo`));
 };
