@@ -743,7 +743,8 @@
       svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
       art.setAttribute("transform", clip.dataset.markFit);
       for (const letter of letters) letter.style.strokeDasharray = letter.getTotalLength();
-      clip.addEventListener("loadeddata", run);
+      // the clip is ready: at first, and again after each pass, when it has gone back to its first frame
+      for (const ready of ["loadeddata", "seeked"]) clip.addEventListener(ready, run);
       clip.addEventListener("ended", () => { phase = "landed"; outro.pause(0); run(); });
       clip.lastElementChild.addEventListener("error", still);
       button.hidden = false;
