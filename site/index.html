@@ -214,7 +214,7 @@
 
     <div class="ds-row">
       <div class="chart__label">
-        <p class="chart__say">The agents typed most of those 7,039. The gate is why they count.</p>
+        <p class="chart__say">The agents typed most of those <span class="numeral" data-fact="total">7,039</span>. The gate is why they count.</p>
         <p class="ds-meta">Read from the GitHub API on <span data-fact="asof">4 December 2026</span>. Vermillion marks the weeks of <span data-fact="running">the running streak</span>: <span data-fact="streak">47</span> days, the longest of the year.</p>
       </div>
       <figure class="chart">
@@ -243,10 +243,10 @@
       <span>No.</span><span>What I learned</span><span>What happened</span><span>State</span>
     </div>
     <ol class="notes">
-      <li class="ds-row note"><span class="note__no numeral">01</span><h3>What an agent says it did is not a log.</h3><p>I compared what Grok Bot, my chief of staff, said it had done with the mailbox, message by message. Three labels it reported were not there. Two threads it reported archived were still in the inbox. Now a bot names the effect and one local runtime applies it, with a ledger line and a readback.</p><span class="note__state">Changed</span></li>
-      <li class="ds-row note"><span class="note__no numeral">02</span><h3>A search count is not a count.</h3><p>After 71 changes in one batch, the mailbox search answered 0 for a label that 13 messages carried. Search lags. Reading the message is always right. Eligibility is now computed from the messages, never from a search.</p><span class="note__state">Changed</span></li>
-      <li class="ds-row note"><span class="note__no numeral">03</span><h3>The agent made its own noise.</h3><p>It labelled three requests "to quote" hours after I had already sent the quote. Now it reads what was sent before it proposes anything.</p><span class="note__state">Changed</span></li>
-      <li class="ds-row note"><span class="note__no numeral">04</span><h3>The clock measured the wrong silence.</h3><p>A client portal's deadline passed. The timers measured how long we had been silent, and nothing read the date the client had set.</p><span class="note__state note__state--open">Still open</span></li>
+      <li class="ds-row note"><span class="note__no numeral">01</span><h3>What an agent says it did is not a log.</h3><p>I compared what Grok Bot, my chief of staff, said it had done with the mailbox, message by message. Three labels it reported were not there. Two threads it reported archived were still in the inbox. Now a bot names the effect and one local runtime applies it, with a ledger line and a readback.</p><span class="note__state"><span class="ds-sr">State: </span>Changed</span></li>
+      <li class="ds-row note"><span class="note__no numeral">02</span><h3>A search count is not a count.</h3><p>After 71 changes in one batch, the mailbox search answered 0 for a label that 13 messages carried. Search lags. Reading the message is always right. Eligibility is now computed from the messages, never from a search.</p><span class="note__state"><span class="ds-sr">State: </span>Changed</span></li>
+      <li class="ds-row note"><span class="note__no numeral">03</span><h3>The agent made its own noise.</h3><p>It labelled three requests "to quote" hours after I had already sent the quote. Now it reads what was sent before it proposes anything.</p><span class="note__state"><span class="ds-sr">State: </span>Changed</span></li>
+      <li class="ds-row note"><span class="note__no numeral">04</span><h3>The clock measured the wrong silence.</h3><p>A client portal's deadline passed. The timers measured how long we had been silent, and nothing read the date the client had set.</p><span class="note__state note__state--open"><span class="ds-sr">State: </span>Still open</span></li>
     </ol>
   </div>
 </section>
@@ -339,12 +339,12 @@
 <script>
   // The film plays, muted, while it is on screen, unless the viewer has asked for less motion.
   const film = document.querySelector(".film video");
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) film.play().catch(() => {});
-      else film.pause();
-    }, { threshold: 0.5 }).observe(film);
-  }
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) film.pause();
+    else if (!calm.matches) film.play().catch(() => {});
+  }, { threshold: 0.5 }).observe(film);
+  calm.addEventListener("change", () => calm.matches && film.pause());
 
   // The grid the page is set on, shown on request.
   const overlay = document.querySelector(".ds-grid-overlay");

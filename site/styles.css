@@ -42,6 +42,7 @@ a:hover { color: var(--accent); }
 ::selection { background: var(--accent); color: var(--paper); }
 .numeral { font-variant-numeric: tabular-nums; font-feature-settings: "tnum", "lnum"; }
 .accent { color: var(--accent); }
+.ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .arrow { font-family: var(--font-sans); }
 
 /* ---- PageGrid and GridRow: every block begins and ends on a column line */
@@ -180,13 +181,11 @@ a:hover { color: var(--accent); }
 .ds-principle__body { align-items: start; padding-bottom: var(--space-11); }
 .ds-principle__text { grid-column: 3 / span 4; max-width: 56ch; font-size: var(--type-body-l); letter-spacing: var(--track-body); line-height: var(--leading-body); color: var(--on-inverse); }
 .ds-principle__text p + p { margin-top: var(--space-4); }
-.ds-principle__text code { font-family: var(--font-mono); font-size: 0.82em; letter-spacing: 0; white-space: nowrap; color: var(--on-inverse-strong); border-bottom: var(--border-hair) solid var(--accent); }
+.ds-principle__text code { font-family: var(--font-mono); font-size: 0.82em; letter-spacing: 0; color: var(--on-inverse-strong); border-bottom: var(--border-hair) solid var(--accent); }
 .ds-principle__body .ds-sheet { grid-column: 7 / span 4; border-top-color: var(--rule-inverse); }
 .ds-principle__body .ds-sheet > div { border-bottom-color: rgba(242, 239, 233, 0.18); }
 .ds-principle__body .ds-sheet dt { color: var(--on-inverse-muted); }
 .ds-principle__body .ds-sheet dd { font-size: var(--type-caption); color: var(--on-inverse-strong); }
-.ds-principle__body .ds-sheet a { color: var(--text-inverse); }
-.ds-principle__body .ds-sheet a:hover { color: var(--accent); }
 .ds-principle__body .ds-mark { grid-column: 12 / span 1; justify-self: end; width: 96px; max-width: 100%; height: 96px; }
 
 /* ---- GeometricMark: circles, rules and rectangles, one of them vermillion */
