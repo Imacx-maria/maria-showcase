@@ -6,7 +6,9 @@ Last updated: 2026-12-05
 
 The film's second pass is assembled (108 s): it answers Maria's notes on v1 of 2026-12-05, whose
 point was that the film must read "developer", not "designer". The page is deployed behind Vercel
-login. Maria watches both and fine-tunes; then the launch steps, which are hers: open the page to
+login. On 2026-12-05 Maria asked for her Claude Design system "Anatomy of Less" to be used,
+"start with the webpage": the page is rebuilt in it; the film is still in its own Swiss system
+(Archivo, gold accent) and is next. Maria watches both and fine-tunes; then the launch steps, which are hers: open the page to
 the public, make the repo public, publish the profile README, send the application
 (https://grok.com/builders?apply=true: GitHub profile and "Links to your work").
 
@@ -44,7 +46,10 @@ the public, make the repo public, publish the profile README, send the applicati
 
 - Closing: the cut from the painted logo to the vector lands on beat 15. The vector is laid over the last frame of the shot by a homography (`video/scripts/fit-mark.py`; matrix in `Closing.tsx`). The end card says "I designed this logo" (logo and brand image: Maria Martins; made for Museu CR7, Cristiano Ronaldo's museum), credits the aircraft as a model and the livery to Happy Design. On beat 22 an original pictogram of Cristiano Ronaldo's celebration lands beside the logo, named "Siu".
 - Score: `python video/scripts/score.py` writes `video/public/audio/score.wav` (git-ignored): synthesised, no samples, -14.0 LUFS.
-- The page `site/` (plain HTML and CSS, Archivo): name, film, nine project rows in the film's order, the GitHub figures, the logo.
+- The page `site/` (plain HTML and CSS) is set in Maria's design system "Anatomy of Less" (a design system she keeps in Claude Design, under that name): paper ground, one vermillion accent, Inter Tight and JetBrains Mono, twelve columns. Topbar with a grid toggle; the name; 01 the film; 02 the nine projects as rows that open one at a time into a black slab with a fact sheet; 03 the GitHub year with one bar a week; 04 the logo; the closing mark and colophon.
+- The system's tokens are vendored, unchanged, in `brand/anatomy-of-less/tokens.json`. `node video/scripts/site-system.mjs` writes `site/tokens.css` from them and the week chart in `site/index.html` from `video/src/data/github-2026.json`, and fails if the figures typed in the page disagree with the data. `site/styles.css` ports the system's components (Topbar, SectionHeader, StatBlock, Button, PrincipleRow, ImagePlate, GeometricMark, GiantMark, Colophon, GridOverlay) to plain CSS.
+- One departure from the system on the page, measured: at its display tracking (-0.055em, -0.04em) letters touch in Inter Tight ("rt", "ti", "fi", "ft") and at its display leading (0.9) descenders meet ascenders, which is the fault Maria named on the film's first cut. The name, titles and project names use `--track-lead`; titles that wrap use a leading of 1. The film's logo and the film itself keep their own colours on the page (no black-and-white plate filter).
+- Checking the page: `node scripts/shoot-site.mjs` in `video/` photographs it at three widths into `video/work/site/` and prints the horizontal overflow.
 - Footage: every chapter has a capture script (`video/scripts/capture-*.sh`) that films the real site or app frame by frame on a virtual clock into `video/public/captures/` (git-ignored). App V2 and Desk are filmed on invented names (`video/scripts/demo/`); the real-name lists stay in the ignored `video/scripts/demo/local/`.
 - Every number on screen was counted with a command; the commands are beside the numbers in `video/src/data/apps-facts.json`, `video/src/data/girly-things-measured.json`, `video/src/clips/aresta/*.json`, `video/src/clips/imacx-site/*.json` and the header of each chapter file.
 - The logo exists as vector in `assets/logo/` (three SVGs), checked against the source PNG (`assets/logo/README.md`).
@@ -56,6 +61,8 @@ the public, make the repo public, publish the profile README, send the applicati
 - Maria has not seen the second pass, and has not heard the score.
 - The jet shot was checked as paused frames and frame-to-frame differences; nobody has watched it playing on its own.
 - The score was written and levelled by measurement only (loudness, band balance); no ear has judged it.
+- The page and the film are in two different systems until the film follows: the film's opening frame (its name page, in Archivo) sits right under the page's name in Inter Tight.
+- The system's `mute` (#7c7870) is 3.8:1 on paper, under the 4.5:1 that WCAG AA asks of small text; the page uses it only for mono metadata, as the system says. A Lighthouse accessibility audit will count it.
 - The page is not public and the repo is private, so the "Source" links on the page and in the end card do not open for a stranger yet.
 - Before the repo goes public: GitHub still serves, by its hash, an unreferenced commit of the task branch that held a private-network address and an ssh user name in a capture script (the branch was squashed and force-pushed; no branch or tag points at it). The history of `main` also holds a workstation name and one path on another machine in two docs. Neither is a credential. Maria decides between two routes, and the repo stays private until the route she chose is finished and checked:
   - Recreate the repository from the final tree (one commit) under the same name. This clears both. Check: `git log --oneline --all` shows one commit, and `gh api repos/Imacx-maria/maria-showcase/commits/cb71602` answers "No commit found".
@@ -103,8 +110,9 @@ object `figure`. It is on screen, small, until the camera passes it at about 6 s
 
 ## Next Safe Action
 
-Maria watches `video/out/film-v4.mp4` and opens the page (logged in to Vercel), then says what to
-change. Launch, in order, when she is happy, each step only after the one before it is done: the
+Maria opens the page (logged in to Vercel) and says what to change in its new system. Then the
+film moves to the same system ("Anatomy of Less"), which she asked for after the page. She also
+watches `video/out/film-v4.mp4`. Launch, in order, when she is happy, each step only after the one before it is done: the
 history decision above, carried out and checked as written there (deciding is not enough);
 Vercel Authentication off; repo public
 (`gh repo edit Imacx-maria/maria-showcase --visibility public --accept-visibility-change-consequences`);

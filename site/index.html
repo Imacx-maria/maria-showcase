@@ -11,148 +11,359 @@
 <meta property="og:url" content="https://maria-showcase-opal.vercel.app/">
 <meta property="og:image" content="https://maria-showcase-opal.vercel.app/media/poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="fonts/Archivo.ttf" as="font" type="font/ttf" crossorigin>
+<meta name="theme-color" content="#f2efe9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23e63312'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/InterTight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/JetBrainsMono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="page">
 
-<header class="head grid">
-  <b>Maria Martins</b>
-  <span>Lisbon</span>
-  <span>Selected work, 2026</span>
-  <nav>
-    <a href="https://github.com/Imacx-maria">GitHub</a>
-    <a href="https://x.com/MariaMartinsPT">X</a>
-  </nav>
+<header class="ds-topbar">
+  <div class="ds-topbar__in ds-row">
+    <a class="ds-topbar__brand" href="#top"><i class="ds-dot"></i><span>Maria Martins<span class="ds-topbar__sub"> — Selected work</span></span></a>
+    <nav aria-label="Sections">
+      <a href="#sect-01">01 / Film</a>
+      <a href="#sect-02">02 / Work</a>
+      <a href="#sect-03">03 / Year</a>
+      <a href="#sect-04">04 / Logo</a>
+    </nav>
+    <button class="ds-topbar__util" type="button" aria-label="Grid" aria-pressed="false" data-grid>Grid · <span>Off</span></button>
+  </div>
 </header>
 
-<main>
-<h1 class="name">Maria<br>Martins</h1>
-<div class="axis grid">
-  <p class="statement">Selected work<span class="accent">/</span> 2026</p>
-  <p class="intro">Three apps, five sites, a game and one logo. I design the product, decide how it is built, and direct a fleet of coding agents that builds it with me: <b>Claude, Codex, Grok</b>.</p>
-</div>
+<main id="top">
 
-<div class="film">
-  <video controls muted loop playsinline preload="metadata" poster="media/poster.jpg">
-    <source src="media/film.mp4" type="video/mp4">
-  </video>
-  <div class="caption grid">
-    <b>The film, <span class="num">1 min 48 s</span></b>
-    <span>It starts muted; the score is in the player. Every frame is rendered from code in this repository: the pages are React components, the jet is a Blender model, the score is synthesised.</span>
+<div class="ds-page ds-page--top">
+  <div class="ds-row hero">
+    <p class="hero__vol ds-meta">Vol. 2026 — Selected work · Lisbon, PT</p>
+    <p class="hero__links ds-meta ds-meta--ink"><a href="https://github.com/Imacx-maria">GitHub <span class="arrow">→</span></a><a href="https://x.com/MariaMartinsPT">X <span class="arrow">→</span></a></p>
+    <h1 class="hero__name">Maria<br>Martins</h1>
+    <dl class="ds-stats hero__stats">
+      <div><dt>Apps</dt><dd class="numeral">3</dd></div>
+      <div><dt>Sites and shops</dt><dd class="numeral">5</dd></div>
+      <div><dt>Browser game</dt><dd class="numeral">1</dd></div>
+      <div><dt>Logo</dt><dd class="numeral">1</dd></div>
+    </dl>
+    <p class="hero__lead">Three apps, five sites, a game and one logo. I design the product, decide how it is built, and direct a fleet of coding agents that builds it with me: Claude, Codex, Grok.</p>
+    <div class="hero__actions">
+      <a class="ds-btn ds-btn--solid" href="#sect-01"><span>Watch the film</span><span class="arrow">→</span></a>
+      <a class="ds-btn ds-btn--outline" href="https://github.com/Imacx-maria/maria-showcase"><span>Read the source</span><span class="arrow">→</span></a>
+    </div>
   </div>
 </div>
 
-<section id="work">
-  <div class="label grid"><b>Index</b><span>Three apps, four sites and shops, a game, two awards</span></div>
-  <h2>Work</h2>
-
-  <article class="row grid">
-    <span class="no">01</span>
-    <h3>App V2</h3>
-    <p class="what"><b>Web app.</b> The system a print and display factory runs on, from quote to invoice: quotes, production, logistics, billing, finance. <span class="num">87</span> tables behind <span class="num">235</span> row-level-security policies, <span class="num">3,663</span> unit tests and <span class="num">149</span> end-to-end tests.</p>
-    <p class="stack">Next.js 16, React 19, TypeScript, Supabase Postgres</p>
-    <p class="fact"><span class="num">1,709</span> commits since June</p>
-  </article>
-  <article class="row grid">
-    <span class="no">02</span>
-    <h3>Desk</h3>
-    <p class="what"><b>Desktop app,</b> Windows and Linux. The same factory's sales desk: an email request becomes a quote. It works offline on a local database and syncs when it is back; <span class="num">232</span> Rust commands sit behind the interface.</p>
-    <p class="stack">Tauri 2, Rust, SQLite</p>
-    <p class="fact"><span class="num">949</span> commits since August</p>
-  </article>
-  <article class="row grid">
-    <span class="no">03</span>
-    <h3>Hermes</h3>
-    <p class="what"><b>Android app.</b> A private messenger for my own bots, one at a time or in a room together, with live voice over WebRTC. The interface is drawn on Compose foundation with the app's own components.</p>
-    <p class="stack">Kotlin, Jetpack Compose, WebRTC</p>
-    <p class="fact"><span class="num">281</span> unit tests</p>
-  </article>
-  <article class="row grid">
-    <span class="no">04</span>
-    <h3>IMACX</h3>
-    <p class="what"><b>Website.</b> The factory's site. Scrolling builds a cardboard racing car from <span class="num">102</span> parts, then the site goes on under it.</p>
-    <p class="stack">HTML, CSS, GSAP ScrollTrigger, Lenis</p>
-    <p class="fact"><a href="https://www.imacx.pt/en/">www.imacx.pt</a></p>
-  </article>
-  <article class="row grid">
-    <span class="no">05</span>
-    <h3>Jocril</h3>
-    <p class="what"><b>Online shop</b> for acrylic displays: <span class="num">346</span> product pages, prices by quantity, a cart and a checkout, on a CMS the owner edits.</p>
-    <p class="stack">Next.js 16, Payload CMS 3, Postgres</p>
-    <p class="fact"><a href="https://loja.jocril.pt">loja.jocril.pt</a></p>
-  </article>
-  <article class="row grid">
-    <span class="no">06</span>
-    <h3>Girly Things</h3>
-    <p class="what"><b>Online shop</b> for personalised planners: choose the cover and the inside, and your name goes on it. Lighthouse, mobile: performance <span class="num">95</span>, accessibility <span class="num">100</span>, best practices <span class="num">100</span>, SEO <span class="num">100</span>; on desktop, four times <span class="num">100</span>.</p>
-    <p class="stack">Next.js 16, Payload CMS 3, Postgres</p>
-    <p class="fact"><a href="https://girly-things.com">girly-things.com</a></p>
-  </article>
-  <article class="row grid">
-    <span class="no">07</span>
-    <h3>Aresta</h3>
-    <p class="what"><b>Online store</b> of Aresta Periférica, for printed promotional products: pick a product, a print technique and a quantity, see the price, pay. Not launched yet.</p>
-    <p class="stack">Next.js 16, Payload CMS 4, Supabase Postgres</p>
-    <p class="fact"><span class="num">1,128</span> commits in sixteen days</p>
-  </article>
-  <article class="row grid">
-    <span class="no">08</span>
-    <h3>SnapShift</h3>
-    <p class="what"><b>Browser game</b> that teaches Git by playing it: change, diff, stage, commit, history.</p>
-    <p class="stack">Three.js, TypeScript, <span class="num">27</span> models made in Blender</p>
-    <p class="fact"><a href="https://snapshift-ecru.vercel.app">snapshift-ecru.vercel.app</a></p>
-  </article>
-  <article class="row grid">
-    <span class="no">09</span>
-    <h3>Flow Party</h3>
-    <p class="what"><b>Two Awwwards awards.</b> A Webflow site made by a team of six, and I was one of them. Site of the Day, 26 February 2024: one site a day, scored by a jury of at least 18. Then the Developer Award, <span class="num">7.2</span>: a second jury, of developers, scores each Site of the Day on semantics, accessibility, performance and markup, and above 7 wins it.</p>
-    <p class="stack">Webflow</p>
-    <p class="fact"><a href="https://www.awwwards.com/sites/flow-party">Awwwards, <span class="num">7.72</span></a></p>
-  </article>
-</section>
-
-<section id="github">
-  <div class="label grid"><b>GitHub, 2026</b><span>Read from the GitHub API on 4 December 2026</span></div>
-  <h2>One year</h2>
-  <div class="figures grid">
-    <div>Contributions<b>7,039</b><span>in 2026, almost all in private repositories</span></div>
-    <div>Active days<b>184</b><span>of 338 so far this year</span></div>
-    <div>Longest streak<b>47</b><span>days in a row, <span class="accent">still running</span></span></div>
-    <div>Rank<b>0.5%</b><span>top of developers on GitHub, by git-wrapped.com</span></div>
+<section id="sect-01">
+  <div class="ds-page">
+    <div class="ds-row ds-section-head">
+      <div class="ds-section-head__no numeral">01</div>
+      <div class="ds-section-head__tag">The film / 1 min 48 s</div>
+      <h2>One film, from code.</h2>
+    </div>
   </div>
-</section>
-
-<section id="mark">
-  <div class="label grid"><b>The CR7 logo</b><span>Identity</span></div>
-  <h2>One logo</h2>
-  <div class="mark grid">
-    <div class="plate"><img src="media/cr7-mark.svg" alt="The CR7 logo: stencil letters C, R and 7, with a gold stroke on the 7" width="1700" height="1000"></div>
-    <div class="text">
-      <p>I designed this logo and the brand image of Museu CR7, the museum of Cristiano Ronaldo. It now flies on his jet, forward of the door.</p>
-      <p>The film ends on it. The aircraft in that shot is a model built for the film; its livery, "Carboneum", is the work of Happy Design. The brand is the museum's; the logo and its brand image are my design.</p>
+  <figure class="film">
+    <div class="film__band">
+      <div class="ds-page">
+        <video controls muted loop playsinline preload="metadata" poster="media/poster.jpg">
+          <source src="media/film.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+    <figcaption class="ds-page">
+      <div class="ds-plate__caption ds-meta ds-meta--sm">
+        <span><span class="accent">Fig. 01</span>&nbsp;&nbsp;The film · 1 min 48 s · It starts muted; the score is in the player</span>
+        <span>1920 × 1080 · 30 fps</span>
+      </div>
+    </figcaption>
+  </figure>
+  <div class="ds-page">
+    <div class="ds-row film__notes">
+      <p class="film__label ds-meta ds-meta--ink">How it is made</p>
+      <p class="film__lead">Every frame comes from this repository: the pages are React components, the jet is a Blender model, the score is synthesised.</p>
+      <dl class="ds-sheet film__sheet">
+        <div><dt>Frames</dt><dd class="numeral">3,240</dd></div>
+        <div><dt>Chapters</dt><dd class="numeral">15</dd></div>
+        <div><dt>Pages</dt><dd>Remotion 4, React 19</dd></div>
+        <div><dt>Jet</dt><dd>Blender, 270 frames</dd></div>
+      </dl>
     </div>
   </div>
 </section>
+
+<section id="sect-02">
+  <div class="ds-page">
+    <div class="ds-row ds-section-head">
+      <div class="ds-section-head__no numeral">02</div>
+      <div class="ds-section-head__tag">Index / Nine projects</div>
+      <h2>Three apps, five sites and a game.</h2>
+    </div>
+
+    <div class="ds-row ds-table-head work__head" aria-hidden="true">
+      <span>No.</span><span>Project</span><span>Kind · Stack</span><span>Entry</span>
+    </div>
+
+    <details class="ds-principle" name="work" open>
+      <summary class="ds-row">
+        <span class="ds-principle__no numeral">01</span>
+        <h3 class="ds-principle__title">App V2</h3>
+        <span class="ds-principle__meta"><b>Web app</b>Next.js 16 · React 19 · TypeScript · Supabase Postgres</span>
+        <span class="ds-principle__toggle" aria-hidden="true"><span class="when-closed">Read</span><span class="when-open">Close</span><i></i></span>
+      </summary>
+      <div class="ds-row ds-principle__body">
+        <p>The system a print and display factory runs on, from quote to invoice: quotes, production, logistics, billing, finance.</p>
+        <dl class="ds-sheet">
+          <div><dt>Tables</dt><dd class="numeral">87</dd></div>
+          <div><dt>Row-level-security policies</dt><dd class="numeral">235</dd></div>
+          <div><dt>Unit tests</dt><dd class="numeral">3,663</dd></div>
+          <div><dt>End-to-end tests</dt><dd class="numeral">149</dd></div>
+          <div><dt>Commits since June</dt><dd class="numeral">1,709</dd></div>
+        </dl>
+        <svg class="ds-mark" viewBox="0 0 100 100" aria-hidden="true"><line class="i" x1="18" y1="8" x2="18" y2="92" stroke-width="1"/><line class="i" x1="50" y1="8" x2="50" y2="92" stroke-width="1"/><line class="i" x1="82" y1="8" x2="82" y2="92" stroke-width="1"/><rect class="if" x="18" y="24" width="32" height="2.5"/><rect class="if" x="50" y="42" width="32" height="2.5"/><rect class="if" x="18" y="60" width="64" height="2.5"/><rect class="if" x="50" y="78" width="32" height="2.5"/><rect class="af" x="54" y="29" width="24" height="10"/></svg>
+      </div>
+    </details>
+
+    <details class="ds-principle" name="work">
+      <summary class="ds-row">
+        <span class="ds-principle__no numeral">02</span>
+        <h3 class="ds-principle__title">Desk</h3>
+        <span class="ds-principle__meta"><b>Desktop app · Windows, Linux</b>Tauri 2 · Rust · SQLite</span>
+        <span class="ds-principle__toggle" aria-hidden="true"><span class="when-closed">Read</span><span class="when-open">Close</span><i></i></span>
+      </summary>
+      <div class="ds-row ds-principle__body">
+        <p>The same factory's sales desk: an email request becomes a quote. It works offline on a local database and syncs when it is back.</p>
+        <dl class="ds-sheet">
+          <div><dt>Rust commands behind the interface</dt><dd class="numeral">232</dd></div>
+          <div><dt>Commits since August</dt><dd class="numeral">949</dd></div>
+        </dl>
+        <svg class="ds-mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="if" x="20" y="10" width="60" height="14"/><rect class="if" x="20" y="28" width="60" height="14"/><rect class="af" x="20" y="46" width="60" height="14"/><rect class="if" x="20" y="64" width="60" height="14"/><rect class="if" x="20" y="82" width="60" height="6"/></svg>
+      </div>
+    </details>
+
+    <details class="ds-principle" name="work">
+      <summary class="ds-row">
+        <span class="ds-principle__no numeral">03</span>
+        <h3 class="ds-principle__title">Hermes</h3>
+        <span class="ds-principle__meta"><b>Android app</b>Kotlin · Jetpack Compose · WebRTC</span>
+        <span class="ds-principle__toggle" aria-hidden="true"><span class="when-closed">Read</span><span class="when-open">Close</span><i></i></span>
+      </summary>
+      <div class="ds-row ds-principle__body">
+        <p>A private messenger for my own bots, one at a time or in a room together, with live voice over WebRTC. The interface is drawn on Compose foundation with the app's own components.</p>
+        <dl class="ds-sheet">
+          <div><dt>Unit tests</dt><dd class="numeral">281</dd></div>
+        </dl>
+        <svg class="ds-mark" viewBox="0 0 100 100" aria-hidden="true"><circle class="i" cx="50" cy="50" r="8" stroke-width="0.4"/><circle class="i" cx="50" cy="50" r="14.6" stroke-width="0.4"/><circle class="i" cx="50" cy="50" r="21.2" stroke-width="0.4"/><circle class="i" cx="50" cy="50" r="27.8" stroke-width="0.4"/><circle class="i" cx="50" cy="50" r="34.4" stroke-width="0.4"/><circle class="a" cx="50" cy="50" r="41" stroke-width="1"/><circle class="af" cx="50" cy="50" r="3"/></svg>
+      </div>
+    </details>
+
+    <details class="ds-principle" name="work">
+      <summary class="ds-row">
+        <span class="ds-principle__no numeral">04</span>
+        <h3 class="ds-principle__title">IMACX</h3>
+        <span class="ds-principle__meta"><b>Website</b>HTML · CSS · GSAP ScrollTrigger · Lenis</span>
+        <span class="ds-principle__toggle" aria-hidden="true"><span class="when-closed">Read</span><span class="when-open">Close</span><i></i></span>
+      </summary>
+      <div class="ds-row ds-principle__body">
+        <p>The factory's site. Scrolling builds a cardboard racing car from its parts, then the site goes on under it.</p>
+        <dl class="ds-sheet">
+          <div><dt>Parts in the car</dt><dd class="numeral">102</dd></div>
+          <div><dt>Live</dt><dd><a href="https://www.imacx.pt/en/">www.imacx.pt <span class="arrow">→</span></a></dd></div>
+        </dl>
+        <svg class="ds-mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="if" x="20" y="20" width="50" height="50" transform="rotate(15 45 45)"/><circle class="af" cx="72" cy="58" r="16"/></svg>
+      </div>
+    </details>
+
+    <details class="ds-principle" name="work">
+      <summary class="ds-row">
+        <span class="ds-principle__no numeral">05</span>
+        <h3 class="ds-principle__title">Jocril</h3>
+        <span class="ds-principle__meta"><b>Online shop</b>Next.js 16 · Payload CMS 3 · Postgres</span>
+        <span class="ds-principle__toggle" aria-hidden="true"><span class="when-closed">Read</span><span class="when-open">Close</span><i></i></span>
+      </summary>
+      <div class="ds-row ds-principle__body">
+        <p>A shop for acrylic displays, with prices by quantity, a cart and a checkout, on a CMS the owner edits.</p>
+        <dl class="ds-sheet">
+          <div><dt>Product pages</dt><dd class="numeral">346</dd></div>
+          <div><dt>Live</dt><dd><a href="https://loja.jocril.pt">loja.jocril.pt <span class="arrow">→</span></a></dd></div>
+        </dl>
+        <svg class="ds-mark" viewBox="0 0 100 100" aria-hidden="true"><path class="i" stroke-width="0.4" d="M10 10V90M26 10V90M42 10V90M58 10V90M74 10V90M90 10V90M10 10H90M10 26H90M10 42H90M10 58H90M10 74H90M10 90H90"/><rect class="af" x="42" y="26" width="16" height="16"/><rect class="if" x="26" y="58" width="32" height="16"/></svg>
+      </div>
+    </details>
+
+    <details class="ds-principle" name="work">
+      <summary class="ds-row">
+        <span class="ds-principle__no numeral">06</span>
+        <h3 class="ds-principle__title">Girly Things</h3>
+        <span class="ds-principle__meta"><b>Online shop</b>Next.js 16 · Payload CMS 3 · Postgres</span>
+        <span class="ds-principle__toggle" aria-hidden="true"><span class="when-closed">Read</span><span class="when-open">Close</span><i></i></span>
+      </summary>
+      <div class="ds-row ds-principle__body">
+        <p>A shop for personalised planners: choose the cover and the inside, and your name goes on it. The figures are Lighthouse scores on mobile; on desktop it is four times 100.</p>
+        <dl class="ds-sheet">
+          <div><dt>Performance</dt><dd class="numeral">95</dd></div>
+          <div><dt>Accessibility</dt><dd class="numeral">100</dd></div>
+          <div><dt>Best practices</dt><dd class="numeral">100</dd></div>
+          <div><dt>SEO</dt><dd class="numeral">100</dd></div>
+          <div><dt>Live</dt><dd><a href="https://girly-things.com">girly-things.com <span class="arrow">→</span></a></dd></div>
+        </dl>
+        <svg class="ds-mark" viewBox="0 0 100 100" aria-hidden="true"><path class="i" stroke-width="0.6" d="M2 60V90M6.17 80V90M10.34 70V90M14.51 80V90M18.68 60V90M22.85 80V90M27.02 70V90M31.19 80V90M35.36 60V90M39.53 80V90M43.7 70V90M47.87 80V90M56.21 80V90M60.38 70V90M64.55 80V90M68.72 60V90M72.89 80V90M77.06 70V90M81.23 80V90M85.4 60V90M89.57 80V90M93.74 70V90M97.91 80V90"/><line class="a" x1="52.04" y1="60" x2="52.04" y2="90" stroke-width="1.4"/><line class="i" x1="0" y1="90" x2="100" y2="90" stroke-width="0.4"/></svg>
+      </div>
+    </details>
+
+    <details class="ds-principle" name="work">
+      <summary class="ds-row">
+        <span class="ds-principle__no numeral">07</span>
+        <h3 class="ds-principle__title">Aresta</h3>
+        <span class="ds-principle__meta"><b>Online store · Not launched yet</b>Next.js 16 · Payload CMS 4 · Supabase Postgres</span>
+        <span class="ds-principle__toggle" aria-hidden="true"><span class="when-closed">Read</span><span class="when-open">Close</span><i></i></span>
+      </summary>
+      <div class="ds-row ds-principle__body">
+        <p>The store of Aresta Periférica, for printed promotional products: pick a product, a print technique and a quantity, see the price, pay.</p>
+        <dl class="ds-sheet">
+          <div><dt>Commits in sixteen days</dt><dd class="numeral">1,128</dd></div>
+        </dl>
+        <svg class="ds-mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="if" x="10" y="10" width="80" height="6"/><rect class="if" x="10" y="20" width="73" height="6"/><rect class="af" x="10" y="30" width="66" height="6"/><rect class="if" x="10" y="40" width="59" height="6"/><rect class="if" x="10" y="50" width="52" height="6"/><rect class="if" x="10" y="60" width="45" height="6"/><rect class="if" x="10" y="70" width="38" height="6"/><rect class="if" x="10" y="80" width="31" height="6"/></svg>
+      </div>
+    </details>
+
+    <details class="ds-principle" name="work">
+      <summary class="ds-row">
+        <span class="ds-principle__no numeral">08</span>
+        <h3 class="ds-principle__title">SnapShift</h3>
+        <span class="ds-principle__meta"><b>Browser game</b>Three.js · TypeScript · Blender</span>
+        <span class="ds-principle__toggle" aria-hidden="true"><span class="when-closed">Read</span><span class="when-open">Close</span><i></i></span>
+      </summary>
+      <div class="ds-row ds-principle__body">
+        <p>A game that teaches Git by playing it: change, diff, stage, commit, history.</p>
+        <dl class="ds-sheet">
+          <div><dt>Models made in Blender</dt><dd class="numeral">27</dd></div>
+          <div><dt>Live</dt><dd><a href="https://snapshift-ecru.vercel.app">snapshift-ecru.vercel.app <span class="arrow">→</span></a></dd></div>
+        </dl>
+        <svg class="ds-mark" viewBox="0 0 100 100" aria-hidden="true"><line class="i" x1="10" y1="90" x2="90" y2="10" stroke-width="1.2"/><line class="i" x1="10" y1="80" x2="80" y2="10" stroke-width="0.6"/><line class="i" x1="10" y1="70" x2="70" y2="10" stroke-width="0.4"/><circle class="af" cx="50" cy="50" r="6"/></svg>
+      </div>
+    </details>
+
+    <details class="ds-principle" name="work">
+      <summary class="ds-row">
+        <span class="ds-principle__no numeral">09</span>
+        <h3 class="ds-principle__title">Flow Party</h3>
+        <span class="ds-principle__meta"><b>Two Awwwards awards</b>Webflow · A team of six</span>
+        <span class="ds-principle__toggle" aria-hidden="true"><span class="when-closed">Read</span><span class="when-open">Close</span><i></i></span>
+      </summary>
+      <div class="ds-row ds-principle__body">
+        <p>A Webflow site made by a team of six, and I was one of them. Site of the Day, 26 February 2024: one site a day, scored by a jury of at least 18. Then the Developer Award: a second jury, of developers, scores each Site of the Day on semantics, accessibility, performance and markup, and above 7 wins it.</p>
+        <dl class="ds-sheet">
+          <div><dt>Site of the Day</dt><dd class="numeral">7.72</dd></div>
+          <div><dt>Developer Award</dt><dd class="numeral">7.2</dd></div>
+          <div><dt>Entry</dt><dd><a href="https://www.awwwards.com/sites/flow-party">Awwwards <span class="arrow">→</span></a></dd></div>
+        </dl>
+        <svg class="ds-mark" viewBox="0 0 100 100" aria-hidden="true"><circle class="i" cx="50" cy="50" r="42" stroke-width="0.4"/><circle class="i" cx="50" cy="50" r="31" stroke-width="0.4"/><circle class="i" cx="50" cy="50" r="20" stroke-width="0.4"/><circle class="if" cx="50" cy="50" r="9"/><rect class="af" x="49" y="8" width="2" height="84" transform="rotate(28 50 50)"/></svg>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="sect-03">
+  <div class="ds-page">
+    <div class="ds-row ds-section-head">
+      <div class="ds-section-head__no numeral">03</div>
+      <div class="ds-section-head__tag">GitHub / 2026</div>
+      <h2>One year, counted.</h2>
+    </div>
+
+    <div class="ds-row figures">
+      <div class="figure"><b class="numeral" data-fact="total">7,039</b><span class="ds-meta ds-meta--ink">Contributions</span><p>In 2026, almost all in private repositories.</p></div>
+      <div class="figure"><b class="numeral" data-fact="active">184</b><span class="ds-meta ds-meta--ink">Active days</span><p>Of <span class="numeral" data-fact="days">338</span> so far this year.</p></div>
+      <div class="figure"><b class="numeral" data-fact="streak">47</b><span class="ds-meta ds-meta--ink">Longest streak</span><p>Days in a row<span data-fact="running">, and still running</span>.</p></div>
+      <div class="figure"><b class="numeral">0.5%</b><span class="ds-meta ds-meta--ink">Rank</span><p>Top of developers on GitHub, by git-wrapped.com.</p></div>
+    </div>
+
+    <div class="ds-row">
+      <p class="chart__label ds-meta">Read from the GitHub API on <span data-fact="asof">4 December 2026</span>. Vermillion marks the weeks of the running streak.</p>
+      <figure class="chart">
+      <!-- year-chart:begin (generated by video/scripts/site-system.mjs) -->
+      <div class="chart__plot" role="img" aria-label="Contributions per week in 2026, from 1 January to 4 December: 7,039 in all, with a peak of 1,188 in the week of 5 November."><i style="--v:0.0000"></i><i style="--v:0.0210"></i><i style="--v:0.0000"></i><i style="--v:0.0000"></i><i style="--v:0.0000"></i><i style="--v:0.0000"></i><i style="--v:0.0000"></i><i style="--v:0.0000"></i><i style="--v:0.0000"></i><i style="--v:0.0008"></i><i style="--v:0.0000"></i><i style="--v:0.0008"></i><i style="--v:0.0000"></i><i style="--v:0.0000"></i><i style="--v:0.0000"></i><i style="--v:0.0152"></i><i style="--v:0.0093"></i><i style="--v:0.0463"></i><i style="--v:0.0345"></i><i style="--v:0.0025"></i><i style="--v:0.0042"></i><i style="--v:0.0025"></i><i style="--v:0.0017"></i><i style="--v:0.0093"></i><i style="--v:0.0278"></i><i style="--v:0.0396"></i><i style="--v:0.0303"></i><i style="--v:0.0547"></i><i style="--v:0.0657"></i><i style="--v:0.0522"></i><i style="--v:0.0093"></i><i style="--v:0.0244"></i><i style="--v:0.0152"></i><i style="--v:0.2559"></i><i style="--v:0.1212"></i><i style="--v:0.0749"></i><i style="--v:0.2424"></i><i style="--v:0.1423"></i><i style="--v:0.1128"></i><i style="--v:0.1086"></i><i style="--v:0.0766"></i><i class="is-streak" style="--v:0.2525"></i><i class="is-streak" style="--v:0.7896"></i><i class="is-streak" style="--v:0.6322"></i><i class="is-streak" style="--v:1.0000"></i><i class="is-streak" style="--v:0.4242"></i><i class="is-streak" style="--v:0.4806"></i><i class="is-streak" style="--v:0.4731"></i><i class="is-streak" style="--v:0.2710"></i></div>
+      <div class="chart__months" aria-hidden="true"><span style="flex:31">J</span><span style="flex:28">F</span><span style="flex:31">M</span><span style="flex:30">A</span><span style="flex:31">M</span><span style="flex:30">J</span><span style="flex:31">J</span><span style="flex:31">A</span><span style="flex:30">S</span><span style="flex:31">O</span><span style="flex:30">N</span><span style="flex:4">D</span><b style="flex:5"></b></div>
+      <figcaption class="chart__caption ds-meta ds-meta--sm">
+        <span><span class="accent">Fig. 02</span>&nbsp;&nbsp;Contributions per week, 1 January to 4 December</span>
+        <span>Peak 1,188, week of 5 November</span>
+      </figcaption>
+      <!-- year-chart:end -->
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="sect-04">
+  <div class="ds-page">
+    <div class="ds-row ds-section-head">
+      <div class="ds-section-head__no numeral">04</div>
+      <div class="ds-section-head__tag">Identity / Museu CR7</div>
+      <h2>One logo, on a jet.</h2>
+    </div>
+
+    <div class="ds-row mark">
+      <figure class="ds-plate mark__plate">
+        <div class="ds-plate__ground"><img src="media/cr7-mark.svg" alt="The CR7 logo: stencil letters C, R and 7, with a gold stroke on the 7" width="1700" height="1000"></div>
+        <figcaption class="ds-plate__caption ds-meta ds-meta--sm">
+          <span><span class="accent">Fig. 03</span>&nbsp;&nbsp;The CR7 logo · Museu CR7</span>
+          <span>Logo and brand image: Maria Martins</span>
+        </figcaption>
+      </figure>
+      <div class="mark__text">
+        <p class="mark__lead">I designed this logo and the brand image of Museu CR7, the museum of Cristiano Ronaldo. It now flies on his jet, forward of the door.</p>
+        <p>The film ends on it. The aircraft in that shot is a model built for the film; its livery, "Carboneum", is the work of Happy Design. The brand is the museum's; the logo and its brand image are my design.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer class="grid">
-  <p>Made for the Grok for Builders application, December 2026. Film: Remotion, React and Blender; type: Archivo. The source of the film and of this page is public.</p>
-  <nav>
-    <a href="https://github.com/Imacx-maria/maria-showcase">Source</a>
-    <a href="https://github.com/Imacx-maria">GitHub</a>
-    <a href="https://x.com/MariaMartinsPT">X</a>
-  </nav>
+<footer class="ds-page ds-page--end">
+  <div class="ds-row">
+    <div class="ds-giant">
+      <span>MM<span class="accent">/</span>26</span>
+      <span class="ds-giant__meta">Maria Martins<br>Selected work, 2026</span>
+    </div>
+    <div class="ds-colophon ds-row">
+      <div><b>Made for</b><div>Grok for Builders</div><div>December 2026</div></div>
+      <div><b>Film</b><div>Remotion and React</div><div>Blender</div><div>Set in Archivo</div></div>
+      <div><b>Page</b><div>Anatomy of Less</div><div>Set in Inter Tight</div><div>and JetBrains Mono</div></div>
+      <div><b>Source, public</b><div><a href="https://github.com/Imacx-maria/maria-showcase">Film and page <span class="arrow">→</span></a></div><div><a href="https://github.com/Imacx-maria">GitHub <span class="arrow">→</span></a></div><div><a href="https://x.com/MariaMartinsPT">X <span class="arrow">→</span></a></div></div>
+    </div>
+  </div>
 </footer>
 
-</div>
+<div class="ds-grid-overlay" aria-hidden="true" hidden><div class="ds-page ds-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
 <script>
   // The film starts by itself, muted, unless the viewer has asked for less motion.
   const film = document.querySelector(".film video");
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) film.play().catch(() => {});
+
+  // The grid the page is set on, shown on request.
+  const overlay = document.querySelector(".ds-grid-overlay");
+  const toggle = document.querySelector("[data-grid]");
+  toggle.addEventListener("click", () => {
+    const on = overlay.hidden;
+    overlay.hidden = !on;
+    toggle.setAttribute("aria-pressed", String(on));
+    toggle.lastElementChild.textContent = on ? "On" : "Off";
+  });
+
+  // The topbar marks the section being read.
+  const links = [...document.querySelectorAll(".ds-topbar nav a")];
+  const inView = new Set();
+  const watch = new IntersectionObserver((entries) => {
+    for (const entry of entries) inView[entry.isIntersecting ? "add" : "delete"](entry.target.id);
+    const current = links.findLast((link) => inView.has(link.hash.slice(1)));
+    for (const link of links) {
+      if (link === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }, { rootMargin: "-48px 0px -55% 0px" });
+  for (const section of document.querySelectorAll("main section[id]")) watch.observe(section);
 </script>
 </body>
 </html>

@@ -1,0 +1,109 @@
+/* Anatomy of Less — generated from brand/anatomy-of-less/tokens.json by video/scripts/site-system.mjs. Do not edit. */
+:root {
+  /* color */
+  --paper: #f2efe9;
+  --paper-2: #e8e4dc;
+  --ink: #0e0e0c;
+  --ink-2: #1a1916;
+  --mute: #7c7870;
+  --accent: #e63312;
+  --accent-2: #d52b0c;
+  --surface-page: var(--paper);
+  --surface-raised: var(--paper-2);
+  --surface-inverse: var(--ink);
+  --text-primary: var(--ink);
+  --text-body: var(--ink-2);
+  --text-muted: var(--mute);
+  --text-inverse: var(--paper);
+  --text-accent: var(--accent);
+  --rule: var(--ink-2);
+  --rule-hairline: rgba(26, 25, 22, 0.18);
+  --rule-inverse: rgba(242, 239, 233, 0.45);
+  --accent-wash: rgba(230, 51, 18, 0.04);
+  --accent-wash-2: rgba(230, 51, 18, 0.07);
+  --accent-line: rgba(230, 51, 18, 0.25);
+  --on-inverse-strong: rgba(242, 239, 233, 0.95);
+  --on-inverse: rgba(242, 239, 233, 0.85);
+  --on-inverse-muted: rgba(242, 239, 233, 0.6);
+  --img-tint: rgba(242, 239, 233, 0.05);
+
+  /* type */
+  --font-sans: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  /* spacing */
+  --baseline: 8px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-11: 44px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-18: 72px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* radius */
+  --radius: 0px;
+  --radius-round: 50%;
+
+  /* shadow */
+  --shadow: none;
+
+  /* typeScale */
+  --type-numeral-xl: 96px;
+  --type-numeral-l: 48px;
+  --type-numeral-m: 28px;
+  --type-statement: 36px;
+  --type-lead-l: 28px;
+  --type-lead: 22px;
+  --type-lead-s: 20px;
+  --type-body-l: 17px;
+  --type-body: 14px;
+  --type-caption: 12px;
+  --type-meta: 11px;
+  --type-meta-s: 10px;
+
+  /* fontWeight */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* tracking */
+  --track-mega: -0.055em;
+  --track-display: -0.04em;
+  --track-title: -0.03em;
+  --track-statement: -0.025em;
+  --track-lead: -0.012em;
+  --track-body: -0.005em;
+  --track-meta: 0.04em;
+  --track-meta-wide: 0.06em;
+  --track-meta-widest: 0.08em;
+
+  /* leading */
+  --leading-mega: 0.82;
+  --leading-display: 0.9;
+  --leading-title: 0.95;
+  --leading-statement: 1.06;
+  --leading-lead: 1.28;
+  --leading-body: 1.5;
+  --leading-meta: 1.6;
+
+  /* grid */
+  --grid-cols: 12;
+  --col-gap: 24px;
+  --margin: 56px;
+  --max-w: 1440px;
+  --topbar-h: 48px;
+
+  /* border */
+  --border-hair: 1px;
+}
