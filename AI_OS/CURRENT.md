@@ -4,7 +4,7 @@ Last updated: 2026-12-05
 
 ## Active Goal
 
-The film is recut to the page: `film-v7`, 115.2 s. The recut was `film-v5` (Maria, 2026-12-05: "good now lets do the new fine
+The film is recut to the page: `film-v8`, 115.2 s. The recut was `film-v5` (Maria, 2026-12-05: "good now lets do the new fine
 tuned video so that we can bring this public!"; on the stills of the recut, the same day: "I dont
 see any value of a frame like this; Jocril and aresta should be presented somtthing along the lines
 of girly things and not be so proeminent on the overall video. Make sure fonts and style align with
@@ -17,7 +17,12 @@ harder and more dev oriented)". `film-v7` follows her notes on `film-v6`, the sa
 is fine"; "Meybe we don't need aresta in the video, its not live yet, and showcase better the
 hermes App = Rune App"; "regarding the voice look at how claude on the artifact showcased it"
 (with the walkthrough video of the app's design). Aresta is out of the film, its three bars went
-to Hermes, and Hermes shows live voice. The film is set in the page's faces, colours and rules for lines,
+to Hermes, and Hermes shows live voice. `film-v8` follows her note on `film-v7`, the same day, on
+the Email Ops chapter: "why didnt you use the a diagramn here? maybe with a little bit more color
+black and orange and white and gray... something like that. i believe it showcases better the
+sysmem. If i didnt knew it i wouldnt have figure it out" and "remember this is how the video
+starts it has to grab the person. the video is fast, animations work better than text". That
+chapter is now the page's Fig. 05, moving. The film is set in the page's faces, colours and rules for lines,
 runs in the page's order, opens on the line from an email to an invoice and ends in Fig. 04's
 order. The page is deployed with it behind Vercel login. What is left is the launch, and every step
 of it is hers: open the page to the public, make the repo public, publish the profile README, send
@@ -28,8 +33,8 @@ the design system and changes structure and copy: one claim in the hero ("A prin
 on software I built."), three crafts under it (designer, web designer, developer: her reason for
 applying), then 01 the factory as one line (Email Ops, Quote engine, Desk, App V2), 02 how it is
 built, 03 field notes, 04 also made, 05 why and what comes next with Grok. The film's player sits
-right under the hero, as Fig. 01. The film is `film-v7`: the recut to the page of 2026-12-05,
-reworked twice the same day on her notes. The App V2 card links to `https://app.imacx.pt/` (Maria,
+right under the hero, as Fig. 01. The film is `film-v8`: the recut to the page of 2026-12-05,
+reworked three times the same day on her notes. The App V2 card links to `https://app.imacx.pt/` (Maria,
 2026-12-05: "you can add the link, no problem").
 
 On the page and live since 2026-12-05 (Maria: "aproved"; pull request 8): an animated scheme of
@@ -37,7 +42,10 @@ Email Ops, Fig. 05, in section 05 after "Today". Maria,
 2026-12-05: "Instead of showing a interface tha doesnt exist, we showcase with animation and
 diagrams what exists applied to grok bot (what i want to build)". The drawing and its wording are
 the content thread's; it is drawn wide for a desk and narrow below 1180 px, plays one round in
-seven steps while it is in view, and marks Grok Bot as a plan. The Email Ops row now says
+seven steps while it is in view, and marks Grok Bot as a plan. Its description (the parts, what
+connects to what, the wide drawing, the four figures) is `video/src/data/email-ops-scheme.json`,
+which the page's generator and the film's Email Ops chapter both read, so the two cannot drift;
+the gate holds the page's four Email Ops figures to it. The Email Ops row now says
 "Supabase", not "Supabase, read-only": Email Ops has one approved write, a purchase-order number
 on a job.
 
@@ -85,9 +93,9 @@ What changed from her recipes, and why, is in the commit messages of pull reques
 ## Active Branch / Deployment / Workspace
 
 - Repo: GitHub `Imacx-maria/maria-showcase`, private until launch
-- The film: `video/out/film-v7.mp4` (local, git-ignored): the recut to the page, without Aresta and with Hermes on seven bars. The page is deployed from it. `video/out/film-v6.mp4` (Aresta in, Hermes on four bars), `video/out/film-v5.mp4` (the first recut) and `video/out/film-v4.mp4` (the cut before it) are kept for comparison only. Render: `npx remotion render src/index.ts Film out/film-v7.mp4` in `video/`
+- The film: `video/out/film-v8.mp4` (local, git-ignored): the recut to the page, with Email Ops as the page's scheme in motion. The page is deployed from it. `video/out/film-v7.mp4` (Email Ops as a table of five messages), `video/out/film-v6.mp4` (Aresta in, Hermes on four bars), `video/out/film-v5.mp4` (the first recut) and `video/out/film-v4.mp4` (the cut before it) are kept for comparison only. Render: `npx remotion render src/index.ts Film out/film-v8.mp4` in `video/`
 - The page: https://maria-showcase-opal.vercel.app, Vercel project `maria-showcase`, team `maria-martins-projects`. Every deployment asks for a Vercel login (`ssoProtection: all`) until Maria opens it: Project Settings, Deployment Protection, Vercel Authentication off
-- Deploying the page: from a box where the Vercel CLI is logged in to that team. `bash video/scripts/site-media.sh out/film-v7.mp4` builds `site/media/film.mp4` (git-ignored) and the poster (the film's first frame, tracked); then `npx vercel deploy --prod --yes --scope maria-martins-projects` in `site/`
+- Deploying the page: from a box where the Vercel CLI is logged in to that team. `bash video/scripts/site-media.sh out/film-v8.mp4` builds `site/media/film.mp4` (git-ignored) and the poster (the film's first frame, tracked); then `npx vercel deploy --prod --yes --scope maria-martins-projects` in `site/`
 - Jet: model and closing shot under `3d/jet/` (`3d/jet/README.md`), built in its own thread on `claude/jet-model`; frames land in `3d/jet/frames/` (git-ignored), and `bash video/scripts/jet-frames.sh` turns them into the film's footage
 
 ## Known Working Behavior
@@ -99,7 +107,7 @@ What changed from her recipes, and why, is in the commit messages of pull reques
 | # | Page | Chapter | Bars | Composition | The idea |
 |---|---|---|---|---|---|
 | 0 | 00 | Opening | 2 | `OpeningLine` | The page's Fig. 02 as the first page: the factory as one line, from an email to an invoice; a marker walks its four stations and a plate of each system at work hangs over it |
-| 1 | 01 | Email Ops | 4 | `EmailOps` | One round by number, as the page's Fig. 05: five messages become a numbered list, the answer is typed by number, every yes becomes a ticket; invented senders, the page's four figures |
+| 1 | 01 | Email Ops | 4 | `EmailOps` | The page's Fig. 05, moving: the page's wide drawing at 1.45 times its size, from the description both read. One round travels it (mailbox, Read, Rebuild with App V2 read, Propose, the list out through Grok Bot, the answer typed by number above Maria and back, Ticket, the mailbox again, the brief to the quote engine and Desk); a part is solid vermillion while the round is there, grey otherwise, Maria paper, Grok Bot dashed and never filled. The page's four figures; "It never sends." large. No sender is named |
 | 2 | 02 | Desk | 2 | `DeskFilm` | "Desktop app/ Windows and Linux": the command palette's letters typed giant; the quote engine's three figures |
 | 3 | 03 | App V2 | 4 | `AppV2Film` | "Web app/ from quote to invoice": the product plays; tables, policies, tests counted |
 | 4 | / | Sites and shops | 1 | `SitesIntro` | Three columns, 04 to 06, each with its stack: a count-in on three beats, and a beat standing |
@@ -128,7 +136,7 @@ What changed from her recipes, and why, is in the commit messages of pull reques
 
 ## Known Broken Or Unproven Behavior
 
-- Maria watched `film-v5` and `film-v6` and gave notes on each; she has not watched `film-v7`, which the content thread checks on stills and by frame comparison. Whether she has heard the score is not known. The agent that built the film cannot play video or hear audio: it was checked as frame strips.
+- Maria watched `film-v5`, `film-v6` and `film-v7` and gave notes on each; she has not watched `film-v8`, which the content thread checks on stills and by frame comparison. Whether she has heard the score is not known. The agent that built the film cannot play video or hear audio: it was checked as frame strips, so the pace of the Email Ops round (moves of ten to twelve frames) is judged by nobody yet.
 - The jet shot was checked as paused frames and frame-to-frame differences; nobody has watched it playing on its own.
 - The score was written and levelled by measurement only (loudness, band balance); no ear has judged it.
 - The system's `mute` (#7c7870) is 3.8:1 on paper, under the 4.5:1 that WCAG AA asks of small text; the page uses it only for mono metadata, as the system says. A Lighthouse accessibility audit will count it.
@@ -137,10 +145,10 @@ What changed from her recipes, and why, is in the commit messages of pull reques
   - Ask GitHub Support to purge the unreferenced commit. A request sent is not a purge done: the same `gh api` call must answer "No commit found" first. This route leaves the workstation name and the path in the history of `main`; Maria then either accepts those two as public, in writing here, or takes the first route after all.
 - Flow Party's own domain now serves an unrelated gambling page: never link or film it. The footage is the Internet Archive copy of 26 February 2024, and the take stops before the speakers' photos.
 - Girly Things: the first page's footage shows the brand's own photo of a woman holding a planner (what the live site shows; Maria's call). On the measured page, mobile LCP (2.96 s) is past Lighthouse's 2.5 s limit and is left off the chart; the hero image is the element.
-- Jocril: the shop's own listing says "3 referências" while its sitemap has 346 product pages; the film says "346 product pages". Maria confirms the number. The words on the two shops' pages ("Acrylic displays, made to order", the storefront's own headline; "Your print on 12,356 products" for Aresta) and their sheet rows were chosen by the agent, for her to accept or replace. So were the words of the Hermes page: its five cards (titles "Ten bots, each with its own face", "Preview first, then a yes", "Voice, measured", which is the walkthrough's, "Several bots, one room", "A prompt on a schedule", each with a sentence and its states), its six sheet rows (Talks to, Network, Voice, Stack, Designed, Built), and the opener's head "One website, two shops". Jocril is closed (Maria, 2026-12-05: "jocril is fine").
+- Jocril: the shop's own listing says "3 referências" while its sitemap has 346 product pages; the film says "346 product pages". Maria confirms the number. The words on the two shops' pages ("Acrylic displays, made to order", the storefront's own headline; "Your print on 12,356 products" for Aresta) and their sheet rows were chosen by the agent, for her to accept or replace. So were the words of the Hermes page: its five cards (titles "Ten bots, each with its own face", "Preview first, then a yes", "Voice, measured", which is the walkthrough's, "Several bots, one room", "A prompt on a schedule", each with a sentence and its states), its six sheet rows (Talks to, Network, Voice, Stack, Designed, Built), and the opener's head "One website, two shops". So are the film's choices in the Email Ops scheme, which she has not accepted yet: the line under each part's name left out (seven lines), the page's section numbers left out, the sentence under the head cut to "A sales desk run by agents, with a person deciding.", the parts solid grey, "It never sends." set large, the table of five invented senders gone. Jocril is closed (Maria, 2026-12-05: "jocril is fine").
 - Aresta is out of the film because it is not live yet (Maria, 2026-12-05); the page's Aresta lines stay. When it launches, the composition `Aresta` is the scene to put back: three bars, its pages across their whole width. Two things to know then: its homepage hero is the store's own photograph of a woman holding a tote bag, and its product page carried an unfilled placeholder in the store's text, `[[30 % do valor do artigo]]`, in six frames of the glide.
 - IMACX: the film never shows the site's portfolio, which names ten clients and shows one client's logo: `ImacxSite` leaves frames 97 to 136 of the page take out (`takeAt`) and the scroll cuts from the process to the production matrix. Maria can say "keep the portfolio". Lighthouse desktop performance is 89 from one run.
-- Vercel keeps every earlier deployment at its own address (`maria-showcase-<hash>-maria-martins-projects.vercel.app`), 14 of them on 2026-12-05 besides the live one, each serving the film of its day (`film-v4` or earlier); each later deploy adds the one before it: 15 after `film-v6` went live, 16 after `film-v7`. They are behind the login today; turning Vercel Authentication off opens them too. Before that step: `npx vercel ls maria-showcase --scope maria-martins-projects`, `npx vercel remove <deployment>` for each one no alias points at, and the list read back. It is a deletion on Maria's account and waits for her yes.
+- Vercel keeps every earlier deployment at its own address (`maria-showcase-<hash>-maria-martins-projects.vercel.app`), 14 of them on 2026-12-05 besides the live one, each serving the film of its day (`film-v4` or earlier); each later deploy adds the one before it: 15 after `film-v6` went live, 16 after `film-v7`, 17 after `film-v8`. They are behind the login today; turning Vercel Authentication off opens them too. Before that step: `npx vercel ls maria-showcase --scope maria-martins-projects`, `npx vercel remove <deployment>` for each one no alias points at, and the list read back. It is a deletion on Maria's account and waits for her yes.
 - `film-v4`, the cut before this one, must not be published or deployed again: it shows that portfolio, and its App V2 footage carries real brand names in job titles and one client's email address, which the name list of the time missed (found by reading the frames with OCR on 2026-12-05). The names check that goes with any new App V2 or Desk footage: read the frames (OCR), search them for every real name in the local lists, and read the distinct lines by eye, because the list only knows the names somebody wrote into it.
 - Hermes: the app works, against Maria's own Hermes host on her private network, with live voice (Maria, 2026-12-05: "the app exists, it's worked, it works, it's connected to my Hermes and my Tailscale network, it has voice, it's fully functional"); the film says so in the present tense. Four of its five parts are the built app on its sample data. The live voice part is the scripted session of the app's design prototype, because the built app shows a session only against her realtime key and a reachable host (without a key its voice sheet, which has the same parts as the prototype's, says "connecting" for about a second and ends); the film draws the tap on the built app's own voice button, then plays the prototype's session about one and a half times as fast as the prototype does, and its caption reads "Screens: the app on its sample data; live voice from its design prototype". A take of the built app in a real session is still possible and is hers to ask for: her key in the emulator session, a microphone source, a reachable host. On screen: one of her machines by name (in one line of the conversation through the approval part, in one line of the voice transcript, and dimmed in the prototype's status bar), a sample model label ("grok-4.6") and invented companies (acme, globex, initech). The transfers and settings screens are left out because they list her machines by name. Maria wrote "the hermes App = Rune App"; the chapter is named Hermes until she says the film should say Rune. Desk's quote builder shows the fixture's line items and prices.
 - The page's copy of the film is not in the repository, so a Git-connected Vercel deploy would publish the page without it.
@@ -182,7 +190,7 @@ object `figure`. It is on screen, small, until the camera passes it at about 6 s
 ## Next Safe Action
 
 The launch, which is Maria's. Nothing is public yet. Open for her before or with it: the film
-playing in its `film-v7` cut, which she has not seen; the libraries self-hosted or from jsDelivr;
+playing in its `film-v8` cut, which she has not seen; the libraries self-hosted or from jsDelivr;
 the hero says 39 people at the factory (counted) where she said 50 from memory; the three crafts
 carry no years because the repo has no dated source for the logo. Every figure on the page and
 the command that counted it: `video/scripts/demo/local/page-v2-facts.md` (local, git-ignored). Launch, in order, when she is happy, each step only after the one before it is done: the
