@@ -12,6 +12,13 @@ login. On 2026-12-05 Maria asked for her Claude Design system "Anatomy of Less" 
 the public, make the repo public, publish the profile README, send the application
 (https://grok.com/builders?apply=true: GitHub profile and "Links to your work").
 
+Page V2 is the page (Maria, 2026-12-05: "V2, keep the developer line, name Grok Bot"). It keeps
+the design system and changes structure and copy: one claim in the hero ("A print factory runs
+on software I built."), three crafts under it (designer, web designer, developer: her reason for
+applying), then 01 the factory as one line (Email Ops, Quote engine, Desk, App V2), 02 how it is
+built, 03 field notes, 04 also made (the film's player is here), 05 why and what comes next with
+Grok. The film, the score and `cut.json` are untouched until she is satisfied with the page.
+
 ## Active Branch / Deployment / Workspace
 
 - Repo: GitHub `Imacx-maria/maria-showcase`, private until launch
@@ -46,7 +53,7 @@ the public, make the repo public, publish the profile README, send the applicati
 
 - Closing: the cut from the painted logo to the vector lands on beat 15. The vector is laid over the last frame of the shot by a homography (`video/scripts/fit-mark.py`; matrix in `Closing.tsx`). The end card says "I designed this logo" (logo and brand image: Maria Martins; made for Museu CR7, Cristiano Ronaldo's museum), credits the aircraft as a model and the livery to Happy Design. On beat 22 an original pictogram of Cristiano Ronaldo's celebration lands beside the logo, named "Siu".
 - Score: `python video/scripts/score.py` writes `video/public/audio/score.wav` (git-ignored): synthesised, no samples, -14.0 LUFS.
-- The page `site/` (plain HTML and CSS) is set in Maria's design system "Anatomy of Less" (a design system she keeps in Claude Design, under that name): paper ground, one vermillion accent, Inter Tight and JetBrains Mono, twelve columns. Topbar with a grid toggle; the name; 01 the film; 02 the nine projects as rows that open one at a time into a black slab with a fact sheet; 03 the GitHub year with one bar a week; 04 the logo; the closing mark and colophon.
+- The page `site/` (plain HTML and CSS) is set in Maria's design system "Anatomy of Less" (a design system she keeps in Claude Design, under that name): paper ground, one vermillion accent, Inter Tight and JetBrains Mono, twelve columns. Topbar with a grid toggle; the name, one claim and four figures of use; three crafts, each linked to its proof; 01 the factory's line drawn on the grid, then its four systems as rows that open one at a time into a black slab with a fact sheet; 02 three rules, four figures and the GitHub year with one bar a week; 03 four field notes, one still open; 04 the film's player, one line a project, and the logo; 05 why, and what comes next with Grok; the closing mark and colophon. The film plays only while it is on screen.
 - The system's tokens are vendored, unchanged, in `brand/anatomy-of-less/tokens.json`. `node video/scripts/site-system.mjs` writes `site/tokens.css` from them and the week chart in `site/index.html` from `video/src/data/github-2026.json`, and fails if the figures typed in the page disagree with the data. `site/styles.css` ports the system's components (Topbar, SectionHeader, StatBlock, Button, PrincipleRow, ImagePlate, GeometricMark, GiantMark, Colophon, GridOverlay) to plain CSS.
 - One departure from the system on the page, measured: at its display tracking (-0.055em, -0.04em) letters touch in Inter Tight ("rt", "ti", "fi", "ft") and at its display leading (0.9) descenders meet ascenders, which is the fault Maria named on the film's first cut. The name, titles and project names use `--track-lead`; titles that wrap use a leading of 1. The film's logo and the film itself keep their own colours on the page (no black-and-white plate filter).
 - Checking the page: `node scripts/shoot-site.mjs` in `video/` photographs it at three widths into `video/work/site/` and prints the horizontal overflow.
@@ -110,8 +117,12 @@ object `figure`. It is on screen, small, until the camera passes it at about 6 s
 
 ## Next Safe Action
 
-Maria opens the page (logged in to Vercel) and says what to change in its new system. Then the
-film moves to the same system ("Anatomy of Less"), which she asked for after the page. She also
+Maria reads the page (logged in to Vercel) and says what to change. The film still tells the V1
+story (nine projects, ending on the logo) and sits in section 04: it is recut and moved to
+"Anatomy of Less" only after the page is settled, and then goes back to the top. Open for her:
+the hero says 39 people at the factory (counted) where she said 50 from memory; the three crafts
+carry no years because the repo has no dated source for the logo. Every figure on the page and
+the command that counted it: `video/scripts/demo/local/page-v2-facts.md` (local, git-ignored). She also
 watches `video/out/film-v4.mp4`. Launch, in order, when she is happy, each step only after the one before it is done: the
 history decision above, carried out and checked as written there (deciding is not enough);
 Vercel Authentication off; repo public

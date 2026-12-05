@@ -88,8 +88,8 @@ else if (/<\/?(figure|section|main)\b/.test(between)) problems.push("the year-ch
 const [asOfYear, asOfMonth, asOfDay] = year.asOf.split("-").map(Number);
 const facts = { total: fmt(total), active: String(active), streak: String(longest), days: String(days), asof: `${asOfDay} ${MONTHS[asOfMonth - 1]} ${asOfYear}` };
 for (const [name, value] of Object.entries(facts)) {
-  const found = new RegExp(`data-fact="${name}">([^<]*)<`).exec(page);
-  if (!found || found[1] !== value) problems.push(`${name} should read ${value}`);
+  const found = [...page.matchAll(new RegExp(`data-fact="${name}">([^<]*)<`, "g"))];
+  if (!found.length || found.some((match) => match[1] !== value)) problems.push(`${name} should read ${value}`);
 }
 if (page.includes('data-fact="running"') && running !== longest) problems.push(`the page says the longest streak is still running, but the running streak is ${running} days and the longest ${longest}`);
 
