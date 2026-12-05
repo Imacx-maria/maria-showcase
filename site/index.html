@@ -341,7 +341,7 @@
   const film = document.querySelector(".film video");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) film.pause();
+    if (entry.intersectionRatio < 0.5) film.pause();
     else if (!calm.matches) film.play().catch(() => {});
   }, { rootMargin: "-48px 0px 0px 0px", threshold: 0.5 }).observe(film);
   calm.addEventListener("change", () => calm.matches && film.pause());
