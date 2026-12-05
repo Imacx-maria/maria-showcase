@@ -34,6 +34,18 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--topbar-h); }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
+/* with Lenis running, Lenis scrolls: the browser's own smooth scroll would act a second time.
+   The four rules after it are Lenis's own stylesheet (lenis@1.2.3/dist/lenis.css), kept here so that
+   the first paint never waits for another server */
+html.lenis { scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+/* a sentence that will rise into view waits hidden (the class is set and lifted by the page's scripts);
+   a line's mask is deepened by what its descenders need, and gives the same back, so nothing is cut or moved */
+.reveal-pending [data-split="heading"] { visibility: hidden; }
+.split-line-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
 html, body { margin: 0; padding: 0; background: var(--surface-page); color: var(--text-primary); font-family: var(--font-sans); font-feature-settings: "ss01", "cv11"; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 h1, h2, h3, p, dl, dd, figure { margin: 0; }
 a { color: var(--text-primary); text-decoration: none; transition: var(--transition-color); }

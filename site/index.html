@@ -17,6 +17,15 @@
 <link rel="preload" href="fonts/JetBrainsMono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="styles.css">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.mjs">
+<script>
+  // The sentences that rise into view wait hidden for their libraries: only with JavaScript, only when
+  // motion is welcome, and for three seconds at most. After that they show as they are and stay still.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("reveal-pending");
+    setTimeout(() => document.documentElement.classList.remove("reveal-pending"), 3000);
+  }
+</script>
 </head>
 <body>
 
@@ -48,7 +57,7 @@
       <div><dt>Actions they logged</dt><dd class="numeral">53,642</dd></div>
     </dl>
     <div class="hero__text">
-      <p class="hero__claim">A print factory runs on software I built.</p>
+      <p class="hero__claim" data-split="heading">A print factory runs on software I built.</p>
       <p class="hero__sub">I am not a developer by trade. I was a designer, then a web designer. Now I build software. I design the product, decide how it is built, and direct a fleet of coding agents that builds it with me: Claude, Codex, Grok.</p>
     </div>
     <div class="hero__actions">
@@ -70,7 +79,7 @@
     <div class="ds-row ds-section-head">
       <div class="ds-section-head__no numeral">01</div>
       <div class="ds-section-head__tag">The factory / IMACX, Portugal</div>
-      <h2>One line, from an email to an invoice.</h2>
+      <h2 data-split="heading">One line, from an email to an invoice.</h2>
     </div>
 
     <div class="ds-row intro">
@@ -191,7 +200,7 @@
     <div class="ds-row ds-section-head">
       <div class="ds-section-head__no numeral">02</div>
       <div class="ds-section-head__tag">Method / One fleet</div>
-      <h2>One person, a fleet, one gate.</h2>
+      <h2 data-split="heading">One person, a fleet, one gate.</h2>
     </div>
 
     <div class="ds-row intro">
@@ -236,7 +245,7 @@
     <div class="ds-row ds-section-head">
       <div class="ds-section-head__no numeral">03</div>
       <div class="ds-section-head__tag">Field notes / Email Ops</div>
-      <h2>What broke, and what I changed.</h2>
+      <h2 data-split="heading">What broke, and what I changed.</h2>
     </div>
 
     <div class="ds-row ds-table-head notes__head" aria-hidden="true">
@@ -256,7 +265,7 @@
     <div class="ds-row ds-section-head">
       <div class="ds-section-head__no numeral">04</div>
       <div class="ds-section-head__tag">Range / Also made</div>
-      <h2>Three shops, a site, an app, a game, two awards and a logo.</h2>
+      <h2 data-split="heading">Three shops, a site, an app, a game, two awards and a logo.</h2>
     </div>
   </div>
   <figure class="film" id="film">
@@ -305,7 +314,7 @@
     <div class="ds-row ds-section-head">
       <div class="ds-section-head__no numeral">05</div>
       <div class="ds-section-head__tag">Why / What comes next</div>
-      <h2>Next, with Grok.</h2>
+      <h2 data-split="heading">Next, with Grok.</h2>
     </div>
 
     <div class="plan">
@@ -442,6 +451,9 @@
 
 <div class="ds-grid-overlay" aria-hidden="true" hidden><div class="ds-page ds-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js"></script>
 <script>
   // The film plays, muted, while half of it shows under the topbar, unless the viewer has asked for less motion.
   const film = document.querySelector(".film video");
@@ -573,6 +585,79 @@
     }
   }, { rootMargin: "-48px 0px -55% 0px" });
   for (const section of document.querySelectorAll("main section[id]")) watch.observe(section);
+</script>
+<script type="module">
+  // Motion, when its libraries arrived and less motion was not asked for. Lenis eases the wheel's scroll,
+  // and the display sentences rise out of a mask, line by line, as they come into view. This runs after
+  // the libraries whether they loaded or not; without them the page stays as it is.
+  // Lenis comes as a module: its script build keeps its parts in global variables (t, i, e, s), and
+  // GSAP registers SplitText under the global name e.
+  const root = document.documentElement;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const show = () => root.classList.remove("reveal-pending");
+  const Lenis = calm.matches ? null : (await import("https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.mjs").catch(() => null))?.default;
+  if (calm.matches || !window.gsap || !window.ScrollTrigger) show();
+  else {
+    gsap.registerPlugin(ScrollTrigger);
+    const undo = [];
+
+    if (Lenis) {
+      const lenis = new Lenis();
+      const tick = (time) => lenis.raf(time * 1000);
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+      undo.push(() => (gsap.ticker.remove(tick), lenis.destroy()));
+      // A clicked link to a place on the page is scrolled to by Lenis, to under the topbar. One followed
+      // from the keyboard jumps, as the browser does it, so that Tab goes on from where it landed.
+      addEventListener("click", (event) => {
+        const link = event.target.closest?.('a[href^="#"]');
+        const target = link && document.getElementById(link.hash.slice(1));
+        if (!target || event.detail === 0 || !root.classList.contains("lenis")) return;
+        event.preventDefault();
+        history.pushState(null, "", link.hash);
+        lenis.scrollTo(target.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0));
+      });
+    }
+
+    const SPLIT = { lines: { duration: 0.8, stagger: 0.08 }, words: { duration: 0.6, stagger: 0.06 }, chars: { duration: 0.4, stagger: 0.01 } };
+    if (!window.SplitText) show();
+    else document.fonts.ready.then(() => {
+      if (calm.matches || !root.classList.contains("reveal-pending")) return show(); // too late: they show already
+      gsap.registerPlugin(SplitText);
+      show();
+      for (const heading of document.querySelectorAll('[data-split="heading"]')) {
+        const type = heading.dataset.splitReveal || "lines";
+        const split = SplitText.create(heading, {
+          type: type === "lines" ? "lines" : type === "words" ? "lines, words" : "lines, words, chars",
+          mask: "lines",
+          autoSplit: true,
+          linesClass: "split-line",
+          wordsClass: "split-word",
+          charsClass: "split-letter",
+          onSplit: (split) => gsap.from(split[type], {
+            yPercent: 110,
+            duration: SPLIT[type].duration,
+            stagger: SPLIT[type].stagger,
+            ease: "expo.out",
+            scrollTrigger: {
+              trigger: heading,
+              start: "clamp(top 80%)",
+              once: true,
+              // a sentence on the first screen starts where the page starts, and no scroll passes that point
+              onRefresh: (self) => self.scroll() >= self.start && self.animation.play(),
+            },
+          }),
+        });
+        undo.push(() => split.revert());
+      }
+    });
+
+    // Less motion asked for while the page is open: the scroll goes back to the browser's and the sentences stand.
+    calm.addEventListener("change", () => {
+      while (calm.matches && undo.length) undo.pop()();
+    });
+  }
 </script>
 </body>
 </html>
