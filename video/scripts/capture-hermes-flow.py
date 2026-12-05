@@ -78,12 +78,15 @@ def step(name, tap=None, wait=2.5, at_once=False):
 
 
 def give_back():
-    """Leave the device as it was found. Each command on its own: one that fails must not keep the rest from running."""
+    """Leave the device as it was found. Each command on its own: one that fails must not keep the rest from running. Returns the ones that failed."""
+    failed = []
     for command in (f"shell am force-stop {PACKAGE}", "shell am broadcast -a com.android.systemui.demo -e command exit", "shell wm density reset", "shell wm size reset"):
         try:
             adb(command)
         except subprocess.CalledProcessError as error:
             print(f"left as it is: adb {command} ({error})", file=sys.stderr)
+            failed.append(command)
+    return failed
 
 
 out.mkdir(parents=True, exist_ok=True)
@@ -116,7 +119,7 @@ try:
     step("09-menu", tap="≡", wait=1.5)
     step("10-cron", tap="cron jobs", wait=3.5)
 finally:
-    give_back()
+    left = give_back()
 
 manifest = {
     "read": datetime.date.today().isoformat(),
@@ -128,3 +131,5 @@ manifest = {
 manifest_path.parent.mkdir(parents=True, exist_ok=True)
 manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 print(f"manifest: {manifest_path}")
+if left:
+    raise SystemExit("the capture is whole, but the device was not left as it was found: adb " + "; adb ".join(left))
