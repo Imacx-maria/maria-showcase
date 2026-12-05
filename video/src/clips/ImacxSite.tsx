@@ -20,7 +20,9 @@ import page from "./imacx-site/page.json";
 // car's section to the whole page: the 46 ticks close up into their place on it, the eight sections
 // take their places, and the solid stretch becomes the window, a scrollbar drawn as a scale. Then
 // the page is used: the car is dragged round, the scroll runs through the site's exit and its own
-// sentence, past the process and the portfolio, and comes to rest on the production matrix.
+// sentence, past the process, and comes to rest on the production matrix. Between the two the site
+// has its portfolio, a list of the factory's clients by name. The film names no client, so those
+// frames of the take are left out and the scroll cuts from the process to the matrix (takeAt).
 //
 // Footage and facts: scripts/capture-imacx-site.sh. `car` holds one frame per scroll position,
 // filmed with the page at rest, so the count on screen is the count in the picture; `page` is one
@@ -74,6 +76,14 @@ const pageOf = (t: number) => page.car.start + ((t - car.choreoStart) / car.chor
 // this corner of the plate, the two coincide (measured on the frames; scripts/capture-imacx-site.sh).
 const MATCH = page.match as { w: number; x: number; y: number };
 const SHOT_H = (w: number) => (w * page.viewport.height) / page.viewport.width;
+// Which frame of the page take a frame of the film shows. The take is one frame per frame of the
+// film until the scroll leaves the process section; frames OUT[0] to OUT[1] of it, exclusive, have
+// the portfolio's client names in the window and are never shown. The page is at rest on frame REST,
+// so that picture is held HOLD frames longer and the matrix is still reached on a beat (beat 13).
+const REST = 84;
+const HOLD = 4;
+const OUT = [96, 137];
+const takeAt = (n: number) => (n <= REST ? n : n <= REST + HOLD ? REST : n - HOLD <= OUT[0] ? n - HOLD : Math.min(page.frames - 1, n - HOLD + OUT[1] - OUT[0] - 1));
 
 // the scale's graduations: the part that seats at a tick, by its name in the choreography, and how
 // many parts are in place once it has
@@ -140,7 +150,7 @@ export const ImacxSite = () => {
   // the stage opening to the site, and everything that pulls back with it
   const g = t(SITE, OPENED, inOut);
   const mix = (a: number, b: number) => a + (b - a) * g;
-  const k = Math.min(page.frames - 1, Math.max(0, frame - SITE));
+  const k = takeAt(Math.max(0, frame - SITE));
   const pageScroll = (page.scroll as number[])[k];
   const plateW = mix(PLATE.w, WIDE);
   const scaleX = plateW; // the plate's right edge is the scale

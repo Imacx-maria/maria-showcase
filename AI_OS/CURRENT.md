@@ -128,7 +128,7 @@ What changed from her recipes, and why, is in the commit messages of pull reques
 - Flow Party's own domain now serves an unrelated gambling page: never link or film it. The footage is the Internet Archive copy of 26 February 2024, and the take stops before the speakers' photos.
 - Girly Things: the first page's footage shows the brand's own photo of a woman holding a planner (what the live site shows; Maria's call). On the measured page, mobile LCP (2.96 s) is past Lighthouse's 2.5 s limit and is left off the chart; the hero image is the element.
 - Jocril: the shop's own listing says "3 referências" while its sitemap has 346 product pages; the film says "346 product pages". Maria confirms the number.
-- IMACX: the portfolio shot shows client names and one client's logo for about half a second, as the public site does. Lighthouse desktop performance is 89 from one run.
+- IMACX: `film-v4` (on `main` and production until the recut lands) shows the site's portfolio for about half a second, with ten client names and one client's logo. The recut never shows it: `ImacxSite` leaves frames 97 to 136 of the page take out (`takeAt`) and the scroll cuts from the process to the production matrix. Lighthouse desktop performance is 89 from one run.
 - Hermes footage shows the app's sample data, which names a machine and a model label. Desk's quote builder shows the fixture's line items and prices.
 - The page's copy of the film is not in the repository, so a Git-connected Vercel deploy would publish the page without it.
 - Review follow-up, not done: `video/scripts/capture-snapshift-film.mjs` empties whatever directory `--out` names; it should refuse a path outside the capture directory.
@@ -190,10 +190,10 @@ page's order (47 bars), page numbers and the film's length read from `cut.json`,
 step, `site`, that holds the page's "Ten of these projects in 1 min 53 s" to the cut. Until this
 branch lands, `main` and production carry `film-v4` and the page's old words. After her answer:
 fit what is left by eye, render, `site-media.sh` (a new poster frame: the opening is whole on
-frame 0), contact sheet old against new, review, pull request, deploy with the film. One thing
-found on the way, for her: the IMACX site's portfolio passes through the frame with its client
-names and one client's logo, as the public site shows them, and the recut's brief says no client
-names. Open for her besides:
+frame 0), contact sheet old against new, review, pull request, deploy with the film. Found on
+the way and cut on the content thread's word (her rule: no client names): the IMACX site's
+portfolio, with ten client names and one client's logo; she can say "keep the portfolio". Open for
+her besides:
 the hero says 39 people at the factory (counted) where she said 50 from memory; the three crafts
 carry no years because the repo has no dated source for the logo. Every figure on the page and
 the command that counted it: `video/scripts/demo/local/page-v2-facts.md` (local, git-ignored). She also
