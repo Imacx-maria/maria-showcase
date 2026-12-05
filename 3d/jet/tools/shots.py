@@ -27,7 +27,7 @@ def main():
     scale = args[2] if len(args) > 2 else "0.5"
     samples = args[3] if len(args) > 3 else "96"
     out = HERE / "work" / tag
-    if out.resolve().parent != HERE / "work":
+    if Path(tag).name != tag or out.resolve().parent != HERE / "work":
         sys.exit("the tag is a folder name under 3d/jet/work/, not a path")
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("jet_*.png"):

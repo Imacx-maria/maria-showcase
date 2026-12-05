@@ -58,8 +58,10 @@ def main():
         t0 = time.time()
         scene.frame_set(frame)
         part = out / f"part_{frame:04d}.png"
+        part.unlink(missing_ok=True)       # nothing left over from an interrupted run
         scene.render.filepath = str(part)
-        bpy.ops.render.render(write_still=True)
+        if "FINISHED" not in bpy.ops.render.render(write_still=True):
+            sys.exit(f"frame {frame} did not finish rendering")
         part.replace(path)                 # a frame takes its name only once it is whole
         print(f"FRAME {frame} {time.time() - t0:.1f}s {path}", flush=True)
 
