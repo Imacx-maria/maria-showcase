@@ -1,0 +1,457 @@
+{
+  "read": "2026-12-05",
+  "source": "the design prototype's scripted session",
+  "tick_ms": 130,
+  "size": [
+    888,
+    1922
+  ],
+  "marks": {
+    "connecting": 0,
+    "listening": 6,
+    "thinking": 34,
+    "speaking": 48
+  },
+  "ticks": [
+    {
+      "shot": "voice-000",
+      "status": "connecting",
+      "level": 0
+    },
+    {
+      "shot": "voice-001",
+      "status": "connecting",
+      "level": 0
+    },
+    {
+      "shot": "voice-002",
+      "status": "connecting",
+      "level": 0
+    },
+    {
+      "shot": "voice-003",
+      "status": "connecting",
+      "level": 0
+    },
+    {
+      "shot": "voice-004",
+      "status": "connecting",
+      "level": 0
+    },
+    {
+      "shot": "voice-005",
+      "status": "connecting",
+      "level": 0
+    },
+    {
+      "shot": "voice-006",
+      "status": "listening",
+      "level": 10
+    },
+    {
+      "shot": "voice-007",
+      "status": "listening",
+      "level": 11
+    },
+    {
+      "shot": "voice-008",
+      "status": "listening",
+      "level": 13
+    },
+    {
+      "shot": "voice-009",
+      "status": "listening",
+      "level": 14
+    },
+    {
+      "shot": "voice-010",
+      "status": "listening",
+      "level": 13
+    },
+    {
+      "shot": "voice-011",
+      "status": "listening",
+      "level": 8
+    },
+    {
+      "shot": "voice-012",
+      "status": "listening",
+      "level": 4
+    },
+    {
+      "shot": "voice-013",
+      "status": "listening",
+      "level": 1
+    },
+    {
+      "shot": "voice-014",
+      "status": "listening",
+      "level": 2
+    },
+    {
+      "shot": "voice-015",
+      "status": "listening",
+      "level": 6
+    },
+    {
+      "shot": "voice-016",
+      "status": "listening",
+      "level": 10
+    },
+    {
+      "shot": "voice-017",
+      "status": "listening",
+      "level": 13
+    },
+    {
+      "shot": "voice-018",
+      "status": "listening",
+      "level": 13
+    },
+    {
+      "shot": "voice-019",
+      "status": "listening",
+      "level": 11
+    },
+    {
+      "shot": "voice-020",
+      "status": "listening",
+      "level": 9
+    },
+    {
+      "shot": "voice-021",
+      "status": "listening",
+      "level": 9
+    },
+    {
+      "shot": "voice-022",
+      "status": "listening",
+      "level": 12
+    },
+    {
+      "shot": "voice-023",
+      "status": "listening",
+      "level": 16
+    },
+    {
+      "shot": "voice-024",
+      "status": "listening",
+      "level": 18
+    },
+    {
+      "shot": "voice-025",
+      "status": "listening",
+      "level": 17
+    },
+    {
+      "shot": "voice-026",
+      "status": "listening",
+      "level": 14
+    },
+    {
+      "shot": "voice-027",
+      "status": "listening",
+      "level": 9
+    },
+    {
+      "shot": "voice-028",
+      "status": "listening",
+      "level": 5
+    },
+    {
+      "shot": "voice-029",
+      "status": "listening",
+      "level": 4
+    },
+    {
+      "shot": "voice-030",
+      "status": "listening",
+      "level": 6
+    },
+    {
+      "shot": "voice-031",
+      "status": "listening",
+      "level": 9
+    },
+    {
+      "shot": "voice-032",
+      "status": "listening",
+      "level": 10
+    },
+    {
+      "shot": "voice-033",
+      "status": "listening",
+      "level": 9
+    },
+    {
+      "shot": "voice-034",
+      "status": "thinking",
+      "level": 0
+    },
+    {
+      "shot": "voice-035",
+      "status": "thinking",
+      "level": 0
+    },
+    {
+      "shot": "voice-036",
+      "status": "thinking",
+      "level": 0
+    },
+    {
+      "shot": "voice-037",
+      "status": "thinking",
+      "level": 0
+    },
+    {
+      "shot": "voice-038",
+      "status": "thinking",
+      "level": 0
+    },
+    {
+      "shot": "voice-039",
+      "status": "thinking",
+      "level": 0
+    },
+    {
+      "shot": "voice-040",
+      "status": "thinking",
+      "level": 0
+    },
+    {
+      "shot": "voice-041",
+      "status": "thinking",
+      "level": 0
+    },
+    {
+      "shot": "voice-042",
+      "status": "thinking",
+      "level": 0
+    },
+    {
+      "shot": "voice-043",
+      "status": "thinking",
+      "level": 0
+    },
+    {
+      "shot": "voice-044",
+      "status": "thinking",
+      "level": 0
+    },
+    {
+      "shot": "voice-045",
+      "status": "thinking",
+      "level": 0
+    },
+    {
+      "shot": "voice-046",
+      "status": "thinking",
+      "level": 0
+    },
+    {
+      "shot": "voice-047",
+      "status": "thinking",
+      "level": 0
+    },
+    {
+      "shot": "voice-048",
+      "status": "speaking",
+      "level": 10
+    },
+    {
+      "shot": "voice-049",
+      "status": "speaking",
+      "level": 6
+    },
+    {
+      "shot": "voice-050",
+      "status": "speaking",
+      "level": 2
+    },
+    {
+      "shot": "voice-051",
+      "status": "speaking",
+      "level": 1
+    },
+    {
+      "shot": "voice-052",
+      "status": "speaking",
+      "level": 3
+    },
+    {
+      "shot": "voice-053",
+      "status": "speaking",
+      "level": 8
+    },
+    {
+      "shot": "voice-054",
+      "status": "speaking",
+      "level": 13
+    },
+    {
+      "shot": "voice-055",
+      "status": "speaking",
+      "level": 15
+    },
+    {
+      "shot": "voice-056",
+      "status": "speaking",
+      "level": 14
+    },
+    {
+      "shot": "voice-057",
+      "status": "speaking",
+      "level": 12
+    },
+    {
+      "shot": "voice-058",
+      "status": "speaking",
+      "level": 10
+    },
+    {
+      "shot": "voice-059",
+      "status": "speaking",
+      "level": 10
+    },
+    {
+      "shot": "voice-060",
+      "status": "speaking",
+      "level": 13
+    },
+    {
+      "shot": "voice-061",
+      "status": "speaking",
+      "level": 16
+    },
+    {
+      "shot": "voice-062",
+      "status": "speaking",
+      "level": 17
+    },
+    {
+      "shot": "voice-063",
+      "status": "speaking",
+      "level": 15
+    },
+    {
+      "shot": "voice-064",
+      "status": "speaking",
+      "level": 10
+    },
+    {
+      "shot": "voice-065",
+      "status": "speaking",
+      "level": 5
+    },
+    {
+      "shot": "voice-066",
+      "status": "speaking",
+      "level": 2
+    },
+    {
+      "shot": "voice-067",
+      "status": "speaking",
+      "level": 3
+    },
+    {
+      "shot": "voice-068",
+      "status": "speaking",
+      "level": 6
+    },
+    {
+      "shot": "voice-069",
+      "status": "speaking",
+      "level": 9
+    },
+    {
+      "shot": "voice-070",
+      "status": "speaking",
+      "level": 11
+    },
+    {
+      "shot": "voice-071",
+      "status": "speaking",
+      "level": 10
+    },
+    {
+      "shot": "voice-072",
+      "status": "speaking",
+      "level": 7
+    },
+    {
+      "shot": "voice-073",
+      "status": "speaking",
+      "level": 6
+    },
+    {
+      "shot": "voice-074",
+      "status": "speaking",
+      "level": 7
+    },
+    {
+      "shot": "voice-075",
+      "status": "speaking",
+      "level": 11
+    },
+    {
+      "shot": "voice-076",
+      "status": "listening",
+      "level": 16
+    },
+    {
+      "shot": "voice-077",
+      "status": "listening",
+      "level": 19
+    },
+    {
+      "shot": "voice-078",
+      "status": "listening",
+      "level": 18
+    },
+    {
+      "shot": "voice-079",
+      "status": "listening",
+      "level": 15
+    },
+    {
+      "shot": "voice-080",
+      "status": "listening",
+      "level": 10
+    },
+    {
+      "shot": "voice-081",
+      "status": "listening",
+      "level": 7
+    },
+    {
+      "shot": "voice-082",
+      "status": "listening",
+      "level": 7
+    },
+    {
+      "shot": "voice-083",
+      "status": "listening",
+      "level": 8
+    },
+    {
+      "shot": "voice-084",
+      "status": "listening",
+      "level": 10
+    },
+    {
+      "shot": "voice-085",
+      "status": "listening",
+      "level": 11
+    },
+    {
+      "shot": "voice-086",
+      "status": "listening",
+      "level": 8
+    },
+    {
+      "shot": "voice-087",
+      "status": "listening",
+      "level": 5
+    }
+  ]
+}

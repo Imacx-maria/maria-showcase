@@ -7,6 +7,8 @@ import repo from "./aresta/repo.json";
 import store from "./aresta/store.json";
 
 // Aresta Online: the online store of Aresta Periférica, printed promotional products, in build.
+// Out of the film until the store is live (Maria, 2026-12-05): it is not in film/cut.json, so it
+// has no page number, and stays here as a composition of its own to put back.
 // Three bars, in the shops' form (swiss/Shop.tsx) with one plate as wide as two: the store's own
 // pages across their whole width, as a visitor's screen shows them, what it is, a short fact
 // sheet, the name.

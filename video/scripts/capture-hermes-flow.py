@@ -5,6 +5,11 @@ over ssh with adb. Each step is found by the text the app itself puts on screen 
 tapped at its centre, and photographed with screencap, which is lossless. The app has no
 transitions to film: a tap replaces the screen, so one photograph is one state.
 
+The flow has five parts, as the film shows them: the roster; one conversation and its approval
+(preview, run, receipt); the tap on live voice; the groups and one room; the menu and the cron
+jobs. A part may begin on a screen the film did not see the tap for (the way back from voice, the
+way from a room to the menu): that step is marked `cut` in the manifest and carries no tap.
+
 Usage: python scripts/capture-hermes-flow.py <ssh destination> <apk path there> <out dir> <manifest.json>
 """
 import datetime
@@ -22,9 +27,12 @@ from PIL import Image
 host, apk, out, manifest_path = sys.argv[1], sys.argv[2], Path(sys.argv[3]), Path(sys.argv[4])
 PACKAGE = "pt.imacx.hermes.v3.debug"
 ACTIVITY = f"{PACKAGE}/pt.imacx.hermes.MainActivity"
-# A phone 393 dp wide and 16:9: the app's type is large enough to read at half size in the film.
-SIZE = (1080, 1920)
+# A phone 393 dp wide in the shape the app was designed for (390 x 844), so that the one step the
+# film takes from the design prototype (live voice, scripts/capture-hermes-voice.mjs) fits the
+# same phone. Photographs are kept at twice the size the film shows them.
+SIZE = (1080, 2338)
 DENSITY = 440
+KEPT = (888, 1922)
 
 
 def remote(command, binary=False):
@@ -54,21 +62,40 @@ def centre_of(text):
 def save(name, png):
     image = Image.open(BytesIO(png)).convert("RGB")
     assert image.size == SIZE, image.size
-    image.save(out / f"{name}.jpg", quality=96, subsampling=0)  # no chroma subsampling: thin coloured type stays sharp
+    image.resize(KEPT, Image.LANCZOS).save(out / f"{name}.jpg", quality=96, subsampling=0)  # no chroma subsampling: thin coloured type stays sharp
     print(out / f"{name}.jpg")
+
+
+def sample():
+    """A fresh install on the app's own sample data: nothing on the network."""
+    adb(f"shell am force-stop {PACKAGE}")
+    adb(f"shell pm clear {PACKAGE}")
+    adb(f"shell pm grant {PACKAGE} android.permission.RECORD_AUDIO")  # cleared with the data; without it live voice opens on the system's question
+    adb(f"shell am start -n {ACTIVITY} --es screen sample")
+    time.sleep(4)
+
+
+def go(tap, wait=2.5):
+    """Tap the text `tap` without photographing: a screen the film passes without showing."""
+    x, y = centre_of(tap)
+    adb(f"shell input tap {x} {y}")
+    time.sleep(wait)
 
 
 steps = []
 
 
-def step(name, tap=None, wait=2.5, at_once=False):
-    """Tap the text `tap` (if any), wait for the app, photograph. `at_once` photographs in the same breath as the tap, for a state that lasts about a second."""
+def step(name, tap=None, wait=2.5, at_once=None, cut=False):
+    """Tap the text `tap` (if any), wait for the app, photograph. `at_once` photographs in the same breath as the tap, that many seconds after it, for a state that lasts about a second. `cut` says the screen before this one is not the photograph before it."""
     entry = {"shot": name}
+    if cut:
+        entry["cut"] = True
     if tap:
         x, y = centre_of(tap)
-        entry["tap"] = {"text": tap, "x": x, "y": y}
-        if at_once:
-            save(name, remote(f"adb shell input tap {x} {y}; adb exec-out screencap -p", binary=True))
+        if not cut:
+            entry["tap"] = {"text": tap, "x": round(x * KEPT[0] / SIZE[0]), "y": round(y * KEPT[1] / SIZE[1])}
+        if at_once is not None:
+            save(name, remote(f"adb shell input tap {x} {y}; sleep {at_once}; adb exec-out screencap -p", binary=True))
             steps.append(entry)
             return
         adb(f"shell input tap {x} {y}")
@@ -103,29 +130,32 @@ try:
     demo("-e command notifications -e visible false")
     demo("-e command network -e wifi show -e level 4 -e mobile hide -e satellite hide")
     demo("-e command battery -e level 100 -e plugged false")
-    # a fresh install, then the app's own sample data: nothing on the network
-    adb(f"shell am force-stop {PACKAGE}")
-    adb(f"shell pm clear {PACKAGE}")
-    adb(f"shell am start -n {ACTIVITY} --es screen sample")
 
-    step("01-roster", wait=4)
+    # the roster, then one conversation and its approval
+    sample()
+    step("01-roster", wait=1)
     step("02-chat", tap="rune")
-    step("03-running", tap="→ run", at_once=True)
+    step("03-running", tap="→ run", at_once=0)
     step("04-done", wait=3)
-    step("05-roster", tap="←")
-    step("06-groups", tap="groups")
+    # live voice: the tap, and the built app's sheet in the second before it finds no key. The
+    # film draws this tap and then shows the session from the design prototype.
+    step("05-voice", tap="▂▅▇", at_once=0.4)
+    # the groups and one room, from a fresh start
+    sample()
+    step("06-groups", tap="groups", cut=True)
     step("07-room", tap="planning group", wait=3.5)
-    step("08-groups", tap="←")
-    step("09-menu", tap="≡", wait=1.5)
-    step("10-cron", tap="cron jobs", wait=3.5)
+    # the menu and the cron jobs
+    go("←")
+    step("08-menu", tap="≡", wait=1.5, cut=True)
+    step("09-cron", tap="cron jobs", wait=3.5)
 finally:
     left = give_back()
 
 manifest = {
     "read": datetime.date.today().isoformat(),
     "apk": remote(f"sha256sum '{apk}'").split()[0][:12],
-    "size": list(SIZE),
-    "density": DENSITY,
+    "size": list(KEPT),
+    "device": {"size": list(SIZE), "density": DENSITY},
     "steps": steps,
 }
 manifest_path.parent.mkdir(parents=True, exist_ok=True)
