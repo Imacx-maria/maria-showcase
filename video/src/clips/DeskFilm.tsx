@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
-import { COL, GUT, Ground, HEAD_RULE, M, Rise, RunningHead, ToneProvider, at, clamp, col, fig, inOut, outExpo, span, useT, type Tone } from "../swiss/system";
-import { F } from "../theme";
+import { COL, GUT, Ground, HEAD_RULE, M, Rise, RunningHead, ToneProvider, at, clamp, col, fig, inOut, outExpo, span, useT, type Tone, TIGHT } from "../swiss/system";
+import { F, PAPER } from "../theme";
 
 // IMACX Desk as it runs in the film: two bars, the app in its light theme. (Desk.tsx is the
 // standalone chapter Maria approved on 2026-12-04; this is another form.)
@@ -20,7 +20,7 @@ import { F } from "../theme";
 export const DESK_FILM_FRAMES = 2 * BAR;
 
 // the app's light theme (ui/assets/imacx.css): --bg, --border, --fg, --fg-subtle, --accent
-const TONE: Tone = { bg: "#f6f5f2", line: "#d9d6cd", text: "#0a0a0a", mute: "#6f6b60", accent: "#f46105" };
+const TONE: Tone = PAPER;
 const COMMITS = 949; // git rev-list --count HEAD
 const COMMANDS_IN_RUST = 232; // entries of tauri::generate_handler! in src-tauri/src/lib.rs
 const TABLES = 67; // the 40 migrations applied to an empty SQLite database
@@ -114,7 +114,7 @@ const Letters = () => {
   );
 };
 
-const statement: CSSProperties = { font: `700 58px/1 ${F.display}`, letterSpacing: "-0.035em", whiteSpace: "nowrap" };
+const statement: CSSProperties = { font: `700 58px/1 ${F.display}`, letterSpacing: TIGHT, whiteSpace: "nowrap" };
 const strong: CSSProperties = { color: TONE.text, fontWeight: 700 };
 
 export const DeskFilm = () => {
@@ -151,7 +151,7 @@ export const DeskFilm = () => {
             const p = t(enterAt(i) + 4, enterAt(i) + 22);
             return (
               <div key={c.word} style={{ position: "relative", display: "grid", gridTemplateColumns: `${span(1) + GUT}px 1fr`, alignItems: "center", height: ROW, font: `400 21px/1 ${F.display}` }}>
-                <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 1, background: TONE.line, transformOrigin: "left", transform: `scaleX(${t(enterAt(i), enterAt(i) + 20)})` }} />
+                {i > 0 && <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 1, background: TONE.line, transformOrigin: "left", transform: `scaleX(${t(enterAt(i), enterAt(i) + 20)})` }} />}
                 <b style={{ opacity: p, transform: `translateX(${(1 - p) * 14}px)` }}>{c.word}</b>
                 <span style={{ opacity: p, color: i === done ? TONE.accent : TONE.mute, transform: `translateX(${(1 - p) * 14}px)` }}>{c.opens}</span>
               </div>

@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
-import { COL, Ground, HEAD_RULE, RunningHead, ToneProvider, at, clamp, col, fig, inOut, span, useT, type Tone } from "../swiss/system";
-import { F, H, W } from "../theme";
+import { COL, Ground, HEAD_RULE, RunningHead, ToneProvider, at, clamp, col, fig, inOut, span, useT, type Tone, TIGHT } from "../swiss/system";
+import { F, H, PAPER, W } from "../theme";
 import car from "./imacx-site/car.json";
 import page from "./imacx-site/page.json";
 
@@ -26,9 +26,9 @@ import page from "./imacx-site/page.json";
 // take on a virtual clock (scripts/capture-imacx-site-page.mjs), one frame per frame of the film.
 // Colours are the site's own tokens (index.html, :root). Sheet: the page's hero cell and script
 // tags, assets/f1/f1-live.js and assets/f1/src/f1-real.src.js, git, and a Lighthouse run.
-const TONE: Tone = { bg: "#f3f2ed", line: "#d6d3cd", text: "#141414", mute: "#706d67", accent: "#ff5a00" };
+const TONE: Tone = PAPER;
 const STAGE = "#161a25";
-const AHEAD = "#b9b5ae"; // ticks the scroll has not reached: the site's strong rule
+const AHEAD = "rgba(26, 25, 22, 0.32)"; // ticks the scroll has not reached
 
 export const IMACX_SITE_FRAMES = 4 * BAR;
 
@@ -223,7 +223,7 @@ export const ImacxSite = () => {
         })}
 
         {/* what this is, said once; then the site's own sentence, in two halves: drawn, then produced */}
-        <div style={{ ...at(col(0) - 2, LINE), font: `700 58px/1 ${F.display}`, letterSpacing: "-0.035em", whiteSpace: "nowrap" }}>
+        <div style={{ ...at(col(0) - 2, LINE), font: `700 58px/1 ${F.display}`, letterSpacing: TIGHT, whiteSpace: "nowrap" }}>
           <Line from={2} out={3 * BEAT - 12} up style={{ position: "absolute", left: 0, top: 0 }}>
             The website of IMACX, a point-of-sale display factory.
           </Line>
@@ -233,8 +233,7 @@ export const ImacxSite = () => {
           </div>
         </div>
 
-        {/* the sheet, as one row of cells on a hairline that follows the stage's edge and then runs the full measure */}
-        <div style={{ ...at(col(0), SHEET, mix(PLATE.w, RIGHT) - col(0)), height: 1, background: TONE.line, transformOrigin: "left", transform: `scaleX(${t(8, 38)})` }} />
+        {/* the sheet, as one row of cells */}
         {CELLS.map((cell) => {
           const p = t(cell.from, cell.from + 20);
           return (

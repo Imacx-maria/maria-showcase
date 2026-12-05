@@ -1,11 +1,11 @@
 import { ProjectChapter, chapterFrames, type Chapter } from "../swiss/Chapter";
-import { INK } from "../theme";
+import { INKED } from "../theme";
 
 // IMACX Desk. Footage: the app's own UI folder served as a page, with every company, brand,
 // campaign and person replaced by invented ones (scripts/capture-desk.sh). Stack and commit
 // count: AI_OS/CURRENT.md, read from the repo's manifests and git on 2026-12-04.
 const DESK: Chapter = {
-  tone: { ...INK, accent: "#f46105" }, // IMACX orange, as in the app
+  tone: INKED,
   index: 2,
   of: 8,
   name: "Desk",

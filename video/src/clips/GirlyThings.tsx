@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
-import { GUT, Ground, HEAD_RULE, Rise, RunningHead, SheetRow, ToneProvider, at, clamp, col, fig, inOut, span, useT, useTone, type Tone } from "../swiss/system";
-import { F } from "../theme";
+import { GUT, Ground, HEAD_RULE, Rise, RunningHead, SheetRow, ToneProvider, at, clamp, col, fig, inOut, span, useT, useTone, type Tone, TIGHT } from "../swiss/system";
+import { F, PAPER } from "../theme";
 
 // Girly Things: a shop for personalised planners, live at girly-things.com.
 //
@@ -25,7 +25,7 @@ import { F } from "../theme";
 //   page names and addresses: the site's own navigation and URLs
 // Colours: the site's own tokens (src/styles/globals.css): --color-surface-cream, --color-ink,
 // --color-text-secondary, --color-line as it falls on cream, and --color-accent.
-const TONE: Tone = { bg: "#f6f0e4", line: "#d9d3c9", text: "#231f20", mute: "#5a5758", accent: "#ffa79d" };
+const TONE: Tone = PAPER;
 
 export const GIRLY_THINGS_FRAMES = 3 * BAR;
 
@@ -99,7 +99,7 @@ const Plate = ({ k }: { k: number }) => {
 export const GirlyThings = () => {
   const t = useT();
   const commits = Math.round(COMMITS * t(SHEET + 22, SHEET + 58));
-  const statement: CSSProperties = { font: `700 56px/1.02 ${F.display}`, letterSpacing: "-0.035em" };
+  const statement: CSSProperties = { font: `700 56px/1.02 ${F.display}`, letterSpacing: TIGHT };
   return (
     <ToneProvider value={TONE}>
       <Ground>
@@ -123,7 +123,7 @@ export const GirlyThings = () => {
 
         {/* and the facts, ending on the line the plates end on */}
         <div style={at(quarter(3), FOOT - 5 * 56, QW)}>
-          <SheetRow from={SHEET} item="Stack" value="Next.js 16, React 19" labelWidth={span(1) + GUT} />
+          <SheetRow first from={SHEET} item="Stack" value="Next.js 16, React 19" labelWidth={span(1) + GUT} />
           <SheetRow from={SHEET + 6} item="CMS" value="Payload 3" labelWidth={span(1) + GUT} />
           <SheetRow from={SHEET + 12} item="Data" value="Postgres, Drizzle" labelWidth={span(1) + GUT} />
           <SheetRow

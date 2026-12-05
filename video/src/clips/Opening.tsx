@@ -1,13 +1,13 @@
 import { interpolate, useCurrentFrame } from "remotion";
 import { BAR } from "../film/beats";
-import { Ground, HEAD_RULE, M, Rise, RunningHead, ToneProvider, at, clamp, col, fig, inOut, span, useT, type Tone } from "../swiss/system";
-import { F, H, W } from "../theme";
+import { Ground, HEAD_RULE, M, Rise, RunningHead, ToneProvider, at, clamp, col, fig, inOut, span, useT, type Tone, TIGHT } from "../swiss/system";
+import { F, H, PAPER, W } from "../theme";
 
 // The film's first page: the grid itself draws in, the name lands on it, and the contents of
 // the film count in under it. Paper and ink; the one accent is the gold of the CR7 mark, which
 // the film ends on (assets/logo/README.md).
 export const OPENING_FRAMES = 2 * BAR;
-const TONE: Tone = { bg: "#f4f2ee", line: "#cbc7be", text: "#0a0a0a", mute: "#7a756d", accent: "#867747" };
+const TONE: Tone = PAPER;
 
 /** The film in order. The nine projects carry their page number; the last two are not projects. */
 const CONTENTS: [string, string][] = [
@@ -56,7 +56,7 @@ export const Opening = () => {
         </Rise>
 
         {/* what the film is, low on the left */}
-        <div style={{ ...at(col(0), AXIS + 28), font: `700 58px/1 ${F.display}`, letterSpacing: "-0.035em", opacity: t(50, 68) }}>
+        <div style={{ ...at(col(0), AXIS + 28), font: `700 58px/1 ${F.display}`, letterSpacing: TIGHT, opacity: t(50, 68) }}>
           Selected work<span style={{ color: TONE.accent }}>/</span> 2026
         </div>
         <div style={{ ...at(col(0), AXIS + 106, span(6)), font: `400 23px/1.45 ${F.display}`, color: TONE.mute, opacity: t(58, 78) }}>

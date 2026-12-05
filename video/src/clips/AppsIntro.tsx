@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
-import { GUT, HEAD_RULE, ToneProvider, at, clamp, col, fig, inOut, span, useT, type Tone } from "../swiss/system";
-import { F, H, INK, W } from "../theme";
+import { GUT, HEAD_RULE, ToneProvider, at, clamp, col, fig, inOut, span, useT, type Tone, TIGHT } from "../swiss/system";
+import { F, H, INKED, PAPER, W } from "../theme";
 
 // The opener of the apps. Three products follow, and they are three different things: a web
 // app, a desktop app, an Android app, each on its own stack. So the page is cut into three
@@ -23,7 +23,7 @@ const BANDS: Band[] = [
     does: "Runs a print factory, from quote to invoice",
     word: "Web",
     bearing: 0.012,
-    tone: { ...INK, accent: "#f46105" }, // App V2: ink, and the app's orange
+    tone: INKED,
     layers: [
       { name: "TypeScript", role: "Language" },
       { name: "Next.js 16, React 19", role: "Interface" },
@@ -36,7 +36,7 @@ const BANDS: Band[] = [
     does: "The same factory's sales desk, from email to quote",
     word: "Desktop",
     bearing: 0.058,
-    tone: { bg: "#f6f5f2", line: "#d9d6cd", text: "#0a0a0a", mute: "#6f6b60", accent: "#f46105" }, // the Desk's light theme
+    tone: PAPER,
     layers: [
       { name: "Rust", role: "Language" },
       { name: "Tauri 2", role: "Interface" },
@@ -49,7 +49,7 @@ const BANDS: Band[] = [
     does: "A private messenger for her own bots",
     word: "Android",
     bearing: 0.012,
-    tone: { bg: "#101315", line: "#343d41", text: "#cacccc", mute: "#9fa5a9", accent: "#de6145" }, // Hermes: its Solitude tokens
+    tone: INKED,
     layers: [
       { name: "Kotlin", role: "Language" },
       { name: "Jetpack Compose", role: "Interface" },
@@ -115,8 +115,8 @@ const BandView = ({ band, i }: { band: Band; i: number }) => {
             const p = t(from + 3, from + 21);
             return (
               <div key={layer.name} style={{ position: "relative", height: ROW, display: "flex", alignItems: "flex-end", justifyContent: "space-between", paddingBottom: 13, boxSizing: "border-box", whiteSpace: "nowrap" }}>
-                <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 1, background: j === 2 ? tone.text : tone.line, transformOrigin: "left", transform: `scaleX(${t(from, from + 20)})` }} />
-                <b style={{ font: `700 40px/1 ${F.display}`, letterSpacing: "-0.035em", opacity: p, transform: `translateX(${(1 - p) * 14}px)` }}>{layer.name}</b>
+                {j < 2 && <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 1, background: tone.line, transformOrigin: "left", transform: `scaleX(${t(from, from + 20)})` }} />}
+                <b style={{ font: `700 40px/1 ${F.display}`, letterSpacing: TIGHT, opacity: p, transform: `translateX(${(1 - p) * 14}px)` }}>{layer.name}</b>
                 <span style={{ font: `400 19px/1 ${F.display}`, color: tone.mute, paddingBottom: 3, opacity: role, transform: `translateX(${(1 - role) * 10}px)` }}>{layer.role}</span>
               </div>
             );
@@ -138,7 +138,7 @@ const Head = ({ tone }: { tone: Tone }) => {
         <span style={{ color: tone.mute }}>Three platforms</span>
         <b style={{ textAlign: "right", color: tone.accent }}>/</b>
       </div>
-      <div style={{ ...at(col(0), HEAD_RULE, span(12)), height: 1, background: tone.line, transformOrigin: "left", transform: `scaleX(${t(0, 30)})` }} />
+      <div style={{ ...at(col(0), HEAD_RULE, span(12)), height: 1, background: tone.text, transformOrigin: "left", transform: `scaleX(${t(0, 30)})` }} />
     </>
   );
 };

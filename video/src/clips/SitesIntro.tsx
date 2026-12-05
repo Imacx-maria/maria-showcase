@@ -1,7 +1,7 @@
 import { interpolate, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
-import { GUT, HEAD_RULE, ToneProvider, at, clamp, col, fig, inOut, outExpo, span, useT, type Tone } from "../swiss/system";
-import { F, H, W } from "../theme";
+import { GUT, HEAD_RULE, ToneProvider, at, clamp, col, fig, inOut, outExpo, span, useT, type Tone, TIGHT } from "../swiss/system";
+import { F, H, INKED, PAPER, W } from "../theme";
 
 // The opener of the sites. Four follow: one website and three shops. Where the apps' opener
 // stacks three bands, this one stands four columns side by side, one bar long: a count-in.
@@ -13,10 +13,10 @@ export const SITES_INTRO_FRAMES = 1 * BAR;
 
 type Site = { no: string; name: string; kind: string; tone: Tone; stack: [string, string, string] };
 const SITES: Site[] = [
-  { no: "04", name: "IMACX", kind: "Website", tone: { bg: "#f3f2ed", line: "#d6d3cd", text: "#141414", mute: "#706d67", accent: "#ff5a00" }, stack: ["HTML, CSS", "GSAP ScrollTrigger", "Lenis"] },
-  { no: "05", name: "Jocril", kind: "Online shop", tone: { bg: "#0a0a0a", line: "#262626", text: "#fafafa", mute: "#8a8a8a", accent: "#2dd4cd" }, stack: ["Next.js 16", "Payload CMS 3", "Postgres"] },
-  { no: "06", name: "Girly Things", kind: "Online shop", tone: { bg: "#f6f0e4", line: "#d9d3c9", text: "#231f20", mute: "#5a5758", accent: "#ffa79d" }, stack: ["Next.js 16", "Payload CMS 3", "Postgres"] },
-  { no: "07", name: "Aresta", kind: "Online store", tone: { bg: "#edf1f1", line: "#c6cccc", text: "#0a0f10", mute: "#566163", accent: "#00e5d6" }, stack: ["Next.js 16", "Payload CMS 4", "Supabase Postgres"] },
+  { no: "04", name: "IMACX", kind: "Website", tone: PAPER, stack: ["HTML, CSS", "GSAP ScrollTrigger", "Lenis"] },
+  { no: "05", name: "Jocril", kind: "Online shop", tone: INKED, stack: ["Next.js 16", "Payload CMS 3", "Postgres"] },
+  { no: "06", name: "Girly Things", kind: "Online shop", tone: PAPER, stack: ["Next.js 16", "Payload CMS 3", "Postgres"] },
+  { no: "07", name: "Aresta", kind: "Online store", tone: INKED, stack: ["Next.js 16", "Payload CMS 4", "Supabase Postgres"] },
 ];
 
 // ---- geometry: four columns of three, each running off the bottom
@@ -45,7 +45,7 @@ const Column = ({ site, i }: { site: Site; i: number }) => {
         <div style={{ ...at(x - FIGURE * 0.045, BASE - TOP - FIGURE * 0.744), height: FIGURE * 0.744 + 6, width: span(3) + 40, overflow: "hidden" }}>
           <div style={{ ...fig(FIGURE), transform: `translateY(${(1 - t(start + 1, start + 17, outExpo)) * FIGURE * 0.78}px)` }}>{site.no}</div>
         </div>
-        <div style={{ ...at(x, BASE - TOP + 34), font: `700 58px/1 ${F.display}`, letterSpacing: "-0.035em", whiteSpace: "nowrap", opacity: text, transform: `translateY(${(1 - text) * 10}px)` }}>
+        <div style={{ ...at(x, BASE - TOP + 34), font: `700 58px/1 ${F.display}`, letterSpacing: TIGHT, whiteSpace: "nowrap", opacity: text, transform: `translateY(${(1 - text) * 10}px)` }}>
           {site.name}
           <span style={{ color: tone.accent }}>/</span>
         </div>
@@ -57,7 +57,7 @@ const Column = ({ site, i }: { site: Site; i: number }) => {
             const p = t(from, from + 14);
             return (
               <div key={layer} style={{ position: "relative", height: ROW, display: "flex", alignItems: "flex-end", paddingBottom: 13, boxSizing: "border-box", whiteSpace: "nowrap" }}>
-                <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 1, background: j === 2 ? tone.text : tone.line, transformOrigin: "left", transform: `scaleX(${t(from - 2, from + 12)})` }} />
+                {j < 2 && <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 1, background: tone.line, transformOrigin: "left", transform: `scaleX(${t(from - 2, from + 12)})` }} />}
                 <b style={{ font: `700 27px/1 ${F.display}`, letterSpacing: "-0.02em", opacity: p, transform: `translateX(${(1 - p) * 12}px)` }}>{layer}</b>
               </div>
             );
@@ -79,7 +79,7 @@ const Head = ({ tone }: { tone: Tone }) => {
         <span style={{ color: tone.mute }}>One website, three shops</span>
         <b style={{ textAlign: "right", color: tone.accent }}>/</b>
       </div>
-      <div style={{ ...at(col(0), HEAD_RULE, span(12)), height: 1, background: tone.line, transformOrigin: "left", transform: `scaleX(${t(0, 22)})` }} />
+      <div style={{ ...at(col(0), HEAD_RULE, span(12)), height: 1, background: tone.text, transformOrigin: "left", transform: `scaleX(${t(0, 22)})` }} />
     </>
   );
 };

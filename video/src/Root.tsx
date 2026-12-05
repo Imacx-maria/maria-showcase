@@ -14,6 +14,8 @@ import { SnapShift, SNAPSHIFT_FRAMES } from "./clips/SnapShift";
 import { Hermes, HERMES_FRAMES } from "./clips/Hermes";
 import { FlowParty, FLOW_PARTY_FRAMES } from "./clips/FlowParty";
 import { Closing, CLOSING_FRAMES } from "./clips/Closing";
+import { EmailOps, EMAIL_OPS_FRAMES } from "./clips/EmailOps";
+import { OpeningLine, OPENING_LINE_FRAMES } from "./clips/OpeningLine";
 import { AppsIntro, APPS_INTRO_FRAMES } from "./clips/AppsIntro";
 import { SitesIntro, SITES_INTRO_FRAMES } from "./clips/SitesIntro";
 import { GirlyThingsTech, GIRLY_THINGS_TECH_FRAMES } from "./clips/GirlyThingsTech";
@@ -25,6 +27,8 @@ export const Root = () => (
   <>
     <Composition id="Film" component={Film} durationInFrames={FILM_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="FilmSilent" component={Film} defaultProps={{ sound: false }} durationInFrames={FILM_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="OpeningLine" component={OpeningLine} durationInFrames={OPENING_LINE_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="EmailOps" component={EmailOps} durationInFrames={EMAIL_OPS_FRAMES + TAIL} fps={FPS} width={W} height={H} />
     <Composition id="Closing" component={Closing} durationInFrames={CLOSING_FRAMES + TAIL} fps={FPS} width={W} height={H} />
     <Composition id="BookPilot" component={BookPilot} durationInFrames={BOOK_PILOT_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="AppV2" component={AppV2} durationInFrames={APP_V2_FRAMES} fps={FPS} width={W} height={H} />

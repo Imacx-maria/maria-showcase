@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { F, H, W } from "../theme";
-import { GUT, HEAD_RULE, Ground, Rise, RunningHead, SheetRow, ToneProvider, WIPE, at, clamp, col, columnWipe, fig, inOut, outExpo, span, useT, useTone, type Tone } from "./system";
+import { GUT, HEAD_RULE, Ground, Rise, RunningHead, SheetRow, ToneProvider, WIPE, at, clamp, col, columnWipe, fig, inOut, outExpo, span, useT, useTone, type Tone, TIGHT } from "./system";
 
 // One project, in three beats, on the film's grid:
 //   title   the name on top, a fact sheet low on the left, and the product as a plate that runs
@@ -65,19 +65,16 @@ const TitlePage = ({ c }: { c: Chapter }) => {
   const tone = useTone();
   return (
     <Ground>
-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
-        <line x1={col(0)} y1={AXIS} x2={col(0) + (PLATE.x - GUT - col(0)) * t(6, 40)} y2={AXIS} stroke={tone.line} strokeWidth={1} />
-      </svg>
       <Rise from={2} style={at(col(0) - 10, 118)}>
         <div style={{ ...fig(c.nameSize), whiteSpace: "nowrap" }}>{c.name}</div>
       </Rise>
-      <div style={{ ...at(col(0), 452), font: `700 58px/1 ${F.display}`, letterSpacing: "-0.035em", opacity: t(14, 34) }}>
+      <div style={{ ...at(col(0), 452), font: `700 58px/1 ${F.display}`, letterSpacing: TIGHT, opacity: t(14, 34) }}>
         {c.statement[0]}
         <span style={{ color: tone.accent }}>/</span> {c.statement[1]}
       </div>
       <div style={at(col(0), AXIS, span(4))}>
         {c.rows.map((row, i) => (
-          <SheetRow key={row.item} from={22 + i * 7} item={row.item} value={row.value} hot={row.hot} labelWidth={span(1) + GUT} />
+          <SheetRow key={row.item} first={i === 0} from={22 + i * 7} item={row.item} value={row.value} hot={row.hot} labelWidth={span(1) + GUT} />
         ))}
       </div>
     </Ground>
@@ -93,7 +90,7 @@ const ClosingPage = ({ c, skip }: { c: Chapter; skip: number }) => {
       <Rise from={0} style={at(col(0) - 10, 118)}>
         <div style={fig(372)}>{count.toLocaleString("en-US")}</div>
       </Rise>
-      <div style={{ ...at(col(0), 452), font: `700 58px/1 ${F.display}`, letterSpacing: "-0.035em", opacity: t(10, 30) }}>
+      <div style={{ ...at(col(0), 452), font: `700 58px/1 ${F.display}`, letterSpacing: TIGHT, opacity: t(10, 30) }}>
         {c.closing.caption[0]}
         <span style={{ color: tone.accent }}>/</span> {c.closing.caption[1]}
       </div>

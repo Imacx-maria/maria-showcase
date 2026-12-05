@@ -1,7 +1,7 @@
 import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
-import { COL, GUT, Ground, HEAD_RULE, M, Rise, RunningHead, SheetRow, ToneProvider, at, clamp, col, fig, inOut, span, useT, type Tone } from "../swiss/system";
-import { F, H, W } from "../theme";
+import { COL, GUT, Ground, HEAD_RULE, M, Rise, RunningHead, SheetRow, ToneProvider, at, clamp, col, fig, inOut, span, useT, type Tone, TIGHT } from "../swiss/system";
+import { F, H, PAPER, W } from "../theme";
 import git from "./aresta/commits.json";
 import repo from "./aresta/repo.json";
 import store from "./aresta/store.json";
@@ -28,7 +28,7 @@ import store from "./aresta/store.json";
 //     quantity's tier; print is read from the technique's table by quantity, colours and area)
 //   commits per day, total, dates: git, scripts/capture-aresta-commits.mjs (aresta/commits.json)
 //   colours: the store's own tokens (--mist, --ink, --muted, --line over mist, --aqua)
-const TONE: Tone = { bg: "#edf1f1", line: "#c6cccc", text: "#0a0f10", mute: "#566163", accent: "#00e5d6" };
+const TONE: Tone = PAPER;
 export const ARESTA_FRAMES = 3 * BAR;
 
 // ---- the data
@@ -112,7 +112,7 @@ export const Aresta = () => {
 
         {/* what it is: the left half of the band */}
         <Rise from={2} style={at(col(0) - 3, 96)}>
-          <div style={{ font: `700 58px/1 ${F.display}`, letterSpacing: "-0.035em", whiteSpace: "nowrap" }}>Aresta Online</div>
+          <div style={{ font: `700 58px/1 ${F.display}`, letterSpacing: TIGHT, whiteSpace: "nowrap" }}>Aresta Online</div>
         </Rise>
         <div style={{ ...at(col(0), 168, span(6)), font: `700 34px/1.18 ${F.display}`, letterSpacing: "-0.025em" }}>
           <Rise from={5}>The online store of Aresta Periférica:</Rise>
@@ -126,12 +126,11 @@ export const Aresta = () => {
 
         {/* what is behind the picture: four rows from the head rule down to the store's edge */}
         <div style={at(col(6), HEAD_RULE, span(6))}>
-          <SheetRow from={BEAT} labelWidth={LABEL} item="Catalogue" value={`${fmt(store.listed.products)} products, ${repo.importers} supplier importers`} />
+          <SheetRow first from={BEAT} labelWidth={LABEL} item="Catalogue" value={`${fmt(store.listed.products)} products, ${repo.importers} supplier importers`} />
           <SheetRow from={T.print[0]} labelWidth={LABEL} item="Print" value="a price table per technique: quantity, colours, area" />
           <SheetRow from={T.quantity[0]} labelWidth={LABEL} item="Price" value="supplier cost × markup by cost band and quantity tier" />
           <SheetRow from={T.lower[0] + 6} labelWidth={LABEL} item="Payment" value="Eupago: Multibanco, MB WAY" />
         </div>
-        <div style={{ ...at(col(0), EDGE[0] - 1, span(12)), height: 1, background: TONE.line, transformOrigin: "left", transform: `scaleX(${t(0, 30)})` }} />
 
         {/* what built it: the commits per day, in the band the store leaves */}
         {frame >= T.lower[0] && (
@@ -142,7 +141,7 @@ export const Aresta = () => {
         <div style={{ ...at(col(9), TOP + Math.round(FIG * 0.7) + 14), font: `700 34px/1 ${F.display}`, letterSpacing: "-0.025em", whiteSpace: "nowrap", opacity: t(T.lower[1], T.lower[1] + 18) }}>
           commits<span style={{ color: TONE.accent }}>/</span> {WORDS[DAYS.length]} days
         </div>
-        <div style={{ ...at(col(0), FLOOR, span(12)), height: 1, background: TONE.line, transformOrigin: "left", transform: `scaleX(${t(T.lower[0], T.lower[0] + 24)})` }} />
+        <div style={{ ...at(col(0), FLOOR, span(12)), height: 1, background: TONE.text, transformOrigin: "left", transform: `scaleX(${t(T.lower[0], T.lower[0] + 24)})` }} />
         {DAYS.map((d, i) => {
           const h = d.commits === 0 ? 0 : Math.max(3, (d.commits / PEAK) * (FLOOR - TOP)) * grown[i];
           const label = t(T.lower[0] + 6 + i, T.lower[0] + 22 + i);

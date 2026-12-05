@@ -1,7 +1,7 @@
 import { Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
-import { Ground, HEAD_RULE, Rise, RunningHead, SheetRow, ToneProvider, at, clamp, col, fig, span, useT, type Tone } from "../swiss/system";
-import { F, H, W } from "../theme";
+import { Ground, HEAD_RULE, Rise, RunningHead, SheetRow, ToneProvider, at, clamp, col, fig, span, useT, type Tone, TIGHT } from "../swiss/system";
+import { F, H, INKED, W } from "../theme";
 import telemetry from "./snapshift/telemetry.json";
 
 // SnapShift: a browser game that teaches Git, the one chapter in real-time 3D.
@@ -23,7 +23,7 @@ import telemetry from "./snapshift/telemetry.json";
 // a virtual clock (scripts/capture-snapshift.sh). Speed, screen position and file counts come
 // out of the same run (snapshift/telemetry.json), so the figures and the picture cannot drift.
 // Colours are the game's own CSS variables: --ink, --cream, --coral, and its muted sage.
-const TONE: Tone = { bg: "#153f46", line: "#2f6a6c", text: "#fff2d4", mute: "#94b7ae", accent: "#ff7852" };
+const TONE: Tone = INKED;
 
 export const SNAPSHIFT_FRAMES = 2 * BAR;
 
@@ -122,12 +122,12 @@ const Telemetry = () => {
       </div>
 
       <Rise from={DIVE + 4} style={at(col(6), SLOT_TOP - 9)}>
-        <div style={{ font: `700 58px/1 ${F.display}`, letterSpacing: "-0.035em", whiteSpace: "nowrap" }}>
+        <div style={{ font: `700 58px/1 ${F.display}`, letterSpacing: TIGHT, whiteSpace: "nowrap" }}>
           SnapShift<span style={{ color: TONE.accent }}>/</span> a game that teaches Git
         </div>
       </Rise>
       <div style={at(col(6), LAST_RULE - 2 * 56, span(6))}>
-        <SheetRow from={DIVE + BEAT / 2} item="Teaches" value="Change, diff, stage, commit, history" />
+        <SheetRow first from={DIVE + BEAT / 2} item="Teaches" value="Change, diff, stage, commit, history" />
         <SheetRow from={DIVE + BEAT} item="Built with" value="Three.js, TypeScript, 27 models made in Blender" />
       </div>
     </>

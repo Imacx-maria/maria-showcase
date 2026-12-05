@@ -1,7 +1,7 @@
 import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
-import { COL, GUT, Ground, HEAD_RULE, Rise, RunningHead, SheetRow, ToneProvider, at, clamp, col, fig, inOut, outExpo, span, useT, useTone, type Tone } from "../swiss/system";
-import { F } from "../theme";
+import { COL, GUT, Ground, HEAD_RULE, Rise, RunningHead, SheetRow, ToneProvider, at, clamp, col, fig, inOut, outExpo, span, useT, useTone, type Tone, TIGHT } from "../swiss/system";
+import { F, INKED } from "../theme";
 
 // The Jocril online shop (loja.jocril.pt), in three bars. The left six columns are always the
 // shop itself; the right six say what it is, then what was built.
@@ -20,7 +20,7 @@ export const JOCRIL_FRAMES = 3 * BAR;
 
 // The shop's own dark theme: --dark-base-primary, --light-base-primary, --color-base-600,
 // --neutral-800 and --accent-100.
-const TONE: Tone = { bg: "#0a0a0a", line: "#262626", text: "#fafafa", mute: "#8a8a8a", accent: "#2dd4cd" };
+const TONE: Tone = INKED;
 const captures = (file: string) => staticFile(`captures/jocril/${file}`);
 
 // ---- timing, in frames: every cut is on a beat
@@ -205,7 +205,7 @@ export const Jocril = () => {
           <div style={fig(190, -0.02)}>Jocril</div>
         </Rise>
         <Rise from={3} style={at(col(6) - 3, 288)}>
-          <div style={{ font: `700 72px/1 ${F.display}`, letterSpacing: "-0.035em" }}>Online shop</div>
+          <div style={{ font: `700 72px/1 ${F.display}`, letterSpacing: TIGHT }}>Online shop</div>
         </Rise>
         <div style={{ ...at(col(6), 380, span(6)), font: `400 25px/1 ${F.display}`, color: TONE.mute, opacity: t(8, 24), transform: `translateX(${(1 - t(8, 24)) * 14}px)` }}>
           <span style={{ color: TONE.text }}>Acrylic displays, made to order.</span> Live at loja.jocril.pt
@@ -213,7 +213,7 @@ export const Jocril = () => {
 
         {/* what was built: a row for each part of the story, as it is shown */}
         <div style={at(col(6), row(2), span(6))}>
-          <SheetRow from={T.run} labelWidth={label} item="Stack" value="Next.js 16, Payload CMS 3, Postgres" />
+          <SheetRow first from={T.run} labelWidth={label} item="Stack" value="Next.js 16, Payload CMS 3, Postgres" />
           <SheetRow from={T.sheet} labelWidth={label} item="Catalogue" value="346 product pages" />
           {frame >= T.page - 2 && <SheetRow from={T.page - 2} labelWidth={label} item="Price" value={`${UNITS[on]} units at € ${money(TIERS[on].cents)} each${on ? `, ${TIERS[on].less}% less` : ""}`} hot={on > 0} />}
           {frame >= T.cart && <SheetRow from={T.cart} labelWidth={label} item="Checkout" value="MB WAY or Multibanco, priced on the server" />}
