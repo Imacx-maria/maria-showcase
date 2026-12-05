@@ -19,14 +19,21 @@ applying), then 01 the factory as one line (Email Ops, Quote engine, Desk, App V
 built, 03 field notes, 04 also made (the film's player is here), 05 why and what comes next with
 Grok. The film, the score and `cut.json` are untouched until she is satisfied with the page.
 
-On branch `claude/email-ops-scheme` (pushed, on a preview deployment, no pull request until Maria
-has seen it): an animated scheme of Email Ops, Fig. 05, in section 05 after "Today". Maria,
+On the page and live since 2026-12-05 (Maria: "aproved"; pull request 8): an animated scheme of
+Email Ops, Fig. 05, in section 05 after "Today". Maria,
 2026-12-05: "Instead of showing a interface tha doesnt exist, we showcase with animation and
 diagrams what exists applied to grok bot (what i want to build)". The drawing and its wording are
 the content thread's; it is drawn wide for a desk and narrow below 1180 px, plays one round in
 seven steps while it is in view, and marks Grok Bot as a plan. The Email Ops row now says
 "Supabase", not "Supabase, read-only": Email Ops has one approved write, a purchase-order number
 on a job.
+
+On branch `claude/page-motion` (pushed, on a preview deployment, no pull request until Maria says
+yes): the motion she asked for on 2026-12-05, from her two recipes. Lenis 1.2.3 eases the wheel's
+scroll, and the hero claim and the five section titles rise out of a line mask as they come into
+view (GSAP 3.15 SplitText and ScrollTrigger, from jsDelivr). Without JavaScript, without the CDN
+or with less motion asked for, the page is as it was. What changed from her recipes, and why, is
+in the branch's commit messages.
 
 ## Active Branch / Deployment / Workspace
 
@@ -126,8 +133,8 @@ object `figure`. It is on screen, small, until the camera passes it at about 6 s
 
 ## Next Safe Action
 
-Maria reads the page (logged in to Vercel) and says what to change, and looks at the scheme on
-its preview: a pull request for `claude/email-ops-scheme` follows her yes. The film still tells the V1
+Maria reads the page (logged in to Vercel) and says what to change, and looks at the motion on
+its preview: a pull request for `claude/page-motion` follows her yes. The film still tells the V1
 story (nine projects, ending on the logo) and sits in section 04: it is recut and moved to
 "Anatomy of Less" only after the page is settled, and then goes back to the top. Open for her:
 the hero says 39 people at the factory (counted) where she said 50 from memory; the three crafts
