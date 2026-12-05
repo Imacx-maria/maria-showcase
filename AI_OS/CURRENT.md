@@ -12,7 +12,7 @@ the public, make the repo public, publish the profile README, send the applicati
 
 ## Active Branch / Deployment / Workspace
 
-- Repo/workspace: `D:\Projects\maria-showcase`; GitHub `Imacx-maria/maria-showcase`, private until launch
+- Repo: GitHub `Imacx-maria/maria-showcase`, private until launch
 - The film: `video/out/film-v3.mp4` (local, git-ignored). Render: `npx remotion render src/index.ts Film out/film.mp4` in `video/`
 - The page: https://maria-showcase-opal.vercel.app, Vercel project `maria-showcase`, team `maria-martins-projects`. Every deployment asks for a Vercel login (`ssoProtection: all`) until Maria opens it: Project Settings, Deployment Protection, Vercel Authentication off
 - Deploying the page: from a box where the Vercel CLI is logged in to that team. `bash video/scripts/site-media.sh out/film.mp4` builds `site/media/film.mp4` (git-ignored) and the poster; then `npx vercel deploy --prod --yes --scope maria-martins-projects` in `site/`
