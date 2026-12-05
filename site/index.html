@@ -337,13 +337,13 @@
 <div class="ds-grid-overlay" aria-hidden="true" hidden><div class="ds-page ds-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 
 <script>
-  // The film plays, muted, while it is on screen, unless the viewer has asked for less motion.
+  // The film plays, muted, while half of it shows under the topbar, unless the viewer has asked for less motion.
   const film = document.querySelector(".film video");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) film.pause();
     else if (!calm.matches) film.play().catch(() => {});
-  }, { threshold: 0.5 }).observe(film);
+  }, { rootMargin: "-48px 0px 0px 0px", threshold: 0.5 }).observe(film);
   calm.addEventListener("change", () => calm.matches && film.pause());
 
   // The grid the page is set on, shown on request.
