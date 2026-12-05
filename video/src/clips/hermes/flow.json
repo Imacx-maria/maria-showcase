@@ -2,10 +2,16 @@
   "read": "2026-12-05",
   "apk": "9a456d57f558",
   "size": [
-    1080,
-    1920
+    888,
+    1922
   ],
-  "density": 440,
+  "device": {
+    "size": [
+      1080,
+      2338
+    ],
+    "density": 440
+  },
   "steps": [
     {
       "shot": "01-roster"
@@ -14,67 +20,51 @@
       "shot": "02-chat",
       "tap": {
         "text": "rune",
-        "x": 262,
-        "y": 422
+        "x": 215,
+        "y": 366
       }
     },
     {
       "shot": "03-running",
       "tap": {
         "text": "→ run",
-        "x": 174,
-        "y": 994
+        "x": 143,
+        "y": 1161
       }
     },
     {
       "shot": "04-done"
     },
     {
-      "shot": "05-roster",
+      "shot": "05-voice",
       "tap": {
-        "text": "←",
-        "x": 47,
-        "y": 169
+        "text": "▂▅▇",
+        "x": 812,
+        "y": 159
       }
     },
     {
       "shot": "06-groups",
-      "tap": {
-        "text": "groups",
-        "x": 266,
-        "y": 1794
-      }
+      "cut": true
     },
     {
       "shot": "07-room",
       "tap": {
         "text": "planning group",
-        "x": 329,
-        "y": 416
+        "x": 271,
+        "y": 361
       }
     },
     {
-      "shot": "08-groups",
-      "tap": {
-        "text": "←",
-        "x": 47,
-        "y": 169
-      }
+      "shot": "08-menu",
+      "cut": true
     },
     {
-      "shot": "09-menu",
-      "tap": {
-        "text": "≡",
-        "x": 1032,
-        "y": 170
-      }
-    },
-    {
-      "shot": "10-cron",
+      "shot": "09-cron",
       "tap": {
         "text": "cron jobs",
-        "x": 547,
-        "y": 434
+        "x": 450,
+        "y": 376
       }
     }
   ]

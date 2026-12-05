@@ -21,10 +21,9 @@ same grid the picture is cut on.
 | 04 | **IMACX** | Website. Scrolling builds a cardboard racing car from 102 parts, then the site goes on | HTML, CSS, GSAP ScrollTrigger, Lenis |
 | 05 | **Jocril** | Online shop for acrylic displays, 346 product pages | Next.js 16, Payload CMS 3, Postgres |
 | 06 | **Girly Things** | Online shop for personalised planners. Lighthouse on mobile: performance 95, accessibility 100, best practices 100, SEO 100 | Next.js 16, Payload CMS 3, Postgres |
-| 07 | **Aresta** | The online store of Aresta Periférica, for printed promotional products; 1,128 commits in its first sixteen days | Next.js 16, Payload CMS 4, Supabase Postgres |
-| 08 | **Hermes** | Android app. A private messenger for my own bots, with live voice; 281 unit tests | Kotlin, Jetpack Compose, WebRTC |
-| 09 | **SnapShift** | A browser game that teaches Git by playing it | Three.js, TypeScript, Blender |
-| 10 | **Flow Party** | A Webflow site by a team of six. Awwwards Site of the Day, 26 February 2024, and the Developer Award a second, developer jury gives to a Site of the Day it scores above 7 | Webflow |
+| 07 | **Hermes** | Android app. A private messenger for my own bots, with live voice; 281 unit tests | Kotlin, Jetpack Compose, WebRTC |
+| 08 | **SnapShift** | A browser game that teaches Git by playing it | Three.js, TypeScript, Blender |
+| 09 | **Flow Party** | A Webflow site by a team of six. Awwwards Site of the Day, 26 February 2024, and the Developer Award a second, developer jury gives to a Site of the Day it scores above 7 | Webflow |
 | / | **GitHub, 2026** | 7,039 contributions, 184 active days, a streak of 47 days | |
 | / | **The CR7 logo** | The logo and brand image I designed for Museu CR7, the museum of Cristiano Ronaldo | |
 
