@@ -2,11 +2,14 @@
 
 ## What This Project Is
 
-A short showcase film (about 60–70 seconds) and the one-page site that hosts it, made for
+A short showcase film (1 min 48 s) and the one-page site that hosts it, made for
 Maria Martins's application to Grok for Builders. The application form asks only for a GitHub
 profile and "Links to your work", so this repo and its Vercel page are the link. The film runs
-apps first, then sites, then the Awwwards credit, and ends on graphic design: a 3D shot of
-Cristiano Ronaldo's jet that zooms to the CR7 mark Maria designed as the Museu CR7 branding.
+apps first (web, desktop, Android), then sites and shops (the Jocril shop among them), a game,
+the Awwwards awards and the year on GitHub, and ends on graphic design: a 3D shot of
+Cristiano Ronaldo's jet that zooms to the CR7 logo Maria designed for Museu CR7, and a
+pictogram of his celebration. The reviewers are developers: every chapter has to show what was
+built and on what, not only how it looks (Maria, 2026-12-05).
 
 ## Who It Serves
 
@@ -26,8 +29,9 @@ GitHub profile.
 ## Out Of Scope
 
 - Changing any showcased project. They are filmed as they are.
-- Voiceover, real client data on screen, press photos, Cristiano Ronaldo's likeness.
-- Claiming the jet's livery: it is "Carboneum" by Happy Design. Only the logo is Maria's.
+- Voiceover, real client data on screen, press photos, a photo or tracing of Cristiano Ronaldo. His name and an original pictogram of his celebration are in scope (Maria, 2026-12-05).
+- Claiming the jet's livery: it is "Carboneum" by Happy Design.
+- Claiming the CR7 brand: it is the museum's. Maria designed the logo and the brand image, and the film says exactly that.
 
 ## Principles
 
@@ -44,7 +48,7 @@ GitHub profile.
 | Clip | One project's standalone segment, rendered on its own |
 | Beat | A slot in the final sequence; a clip fills one beat |
 | Lower-third | The on-screen strip naming the project, its stack and one number |
-| The mark | The stencil "CR7" with the gold stroke on the 7, from the Museu CR7 branding |
+| The logo (the mark) | The stencil "CR7" with the gold stroke on the 7, which Maria designed for Museu CR7; on screen it is called the logo |
 | LX-GOL | The jet's registration; the reference airframe |
 
 ## Done Right
@@ -55,5 +59,5 @@ would be embarrassed to show.
 
 ## Open
 
-- [open] Music and sound: source and licence.
-- [open] Where Grok appears on screen beyond the fleet beat.
+- [closed 2026-12-04] Music and sound: the score is synthesised in code (`video/scripts/score.py`), so there is nothing to license. Maria has not heard it yet.
+- [open] Where Grok appears on screen beyond the opening line that names the fleet (Claude, Codex, Grok).

@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
-import { AbsoluteFill, Easing, Sequence, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, Freeze, interpolate, useCurrentFrame } from "remotion";
 import year from "../data/github-2026.json";
+import { BAR } from "../film/beats";
 import { COL, GUT, M, Rise, RunningHead, SheetRow, ToneProvider, WIPE, at, clamp, col, columnWipe, fig, outExpo, span, useT, type Tone } from "../swiss/system";
 import { F, H, W } from "../theme";
 
@@ -21,9 +22,14 @@ const LANGUAGES = [
   { name: "QML", share: 4, color: "#44a51c" },
 ];
 
-// ---- timing: where each page starts, in frames
-const P = { year: 0, rank: 212, growth: 296, four: 392 };
-export const GITHUB_YEAR_FRAMES = 516;
+// ---- timing: where each page starts, in frames, and how fast its own clock runs
+type Cut = { starts: [number, number, number, number]; rates: [number, number, number, number]; frames: number };
+const FULL: Cut = { starts: [0, 212, 296, 392], rates: [1, 1, 1, 1], frames: 516 };
+export const GITHUB_YEAR_FRAMES = FULL.frames;
+// The film's cut, five bars: two for the year, one for each of the other pages. The pages are
+// the same; their clocks run faster, so every move lands before its page leaves.
+const FILM: Cut = { starts: [0, 2 * BAR, 3 * BAR, 4 * BAR], rates: [1.3, 1, 1.25, 1.25], frames: 5 * BAR };
+export const GITHUB_YEAR_FILM_FRAMES = FILM.frames;
 
 const back = Easing.bezier(0.3, 1.5, 0.5, 1);
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -345,22 +351,22 @@ const CELL = 60;
 const COLS = W / CELL;
 const ROWS = H / CELL;
 const BREAK = { lag: 0.34, grow: 7 };
-const BREAK_AT = P.rank - Math.ceil((COLS + ROWS) * BREAK.lag) - BREAK.grow; // so the frame is fully covered when the rank page starts
 const noise = (n: number) => {
   const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
   return x - Math.floor(x);
 };
 
 /** A contribution graph the size of the frame fills in diagonally, then empties onto the next page. */
-const CellBreak = () => {
+const CellBreak = ({ at: turn }: { at: number }) => {
   const frame = useCurrentFrame();
-  if (frame < BREAK_AT || frame > P.rank + (COLS + ROWS) * BREAK.lag + BREAK.grow) return null;
+  const BREAK_AT = turn - Math.ceil((COLS + ROWS) * BREAK.lag) - BREAK.grow; // so the frame is fully covered when the next page starts
+  if (frame < BREAK_AT || frame > turn + (COLS + ROWS) * BREAK.lag + BREAK.grow) return null;
   const cells = [];
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
       const delay = (c + r) * BREAK.lag;
       const on = interpolate(frame, [BREAK_AT + delay, BREAK_AT + delay + BREAK.grow], [0, 1], { ...clamp, easing: outExpo });
-      const off = interpolate(frame, [P.rank + delay, P.rank + delay + BREAK.grow], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
+      const off = interpolate(frame, [turn + delay, turn + delay + BREAK.grow], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
       const size = on * (1 - off);
       if (size <= 0) continue;
       const full = on >= 1 && off <= 0;
@@ -376,13 +382,15 @@ const CellBreak = () => {
   );
 };
 
-export const GithubYear = () => {
+const Year = ({ cut }: { cut: Cut }) => {
   const frame = useCurrentFrame();
-  const pages: { from: number; to: number; body: ReactNode; wipe: boolean }[] = [
-    { from: P.year, to: P.rank, body: <PageYear />, wipe: false },
-    { from: P.rank, to: P.growth, body: <PageRank />, wipe: true },
-    { from: P.growth, to: P.four, body: <PageGrowth />, wipe: true },
-    { from: P.four, to: GITHUB_YEAR_FRAMES, body: <PageFour />, wipe: false },
+  const [year, rank, growthAt, four] = cut.starts;
+  const pages: { from: number; to: number; rate: number; body: ReactNode; wipe: boolean }[] = [
+    { from: year, to: rank, rate: cut.rates[0], body: <PageYear />, wipe: false },
+    { from: rank, to: growthAt, rate: cut.rates[1], body: <PageRank />, wipe: true },
+    { from: growthAt, to: four, rate: cut.rates[2], body: <PageGrowth />, wipe: true },
+    // the last page keeps its final state for as long as it is asked to
+    { from: four, to: Infinity, rate: cut.rates[3], body: <PageFour />, wipe: false },
   ];
   return (
     <ToneProvider value={TONE}>
@@ -393,14 +401,15 @@ export const GithubYear = () => {
         if (frame < page.from || frame >= until) return null;
         return (
           <AbsoluteFill key={page.from} style={{ clipPath: page.wipe && frame >= page.to ? columnWipe(frame, page.to) : undefined }}>
-            <Sequence from={page.from} layout="none">
-              {page.body}
-            </Sequence>
+            <Freeze frame={(frame - page.from) * page.rate}>{page.body}</Freeze>
           </AbsoluteFill>
         );
       })}
-      <CellBreak />
+      <CellBreak at={rank} />
     </AbsoluteFill>
     </ToneProvider>
   );
 };
+
+export const GithubYear = () => <Year cut={FULL} />;
+export const GithubYearFilm = () => <Year cut={FILM} />;

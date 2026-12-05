@@ -1,14 +1,14 @@
 // Photograph app screens for the film: one still per screen, at a multiple of 1920x1080.
 //
 // Usage:
-//   node scripts/capture-screens.mjs --base <url> --out <dir> [--scale 2] [--rename <map.json>]
+//   node scripts/capture-screens.mjs --base <url> --out <dir> [--scale 2] [--transform <module>]
 //        [--wait <ms>] name=path [name=path ...]
 //
-// --rename takes a JSON object of { "text as served": "text to show" }. It is applied to every
-// script the page loads, before it runs, so demo data can be shown without naming real companies
-// or people. The app's own files are never changed.
-import { mkdirSync, readFileSync } from "node:fs";
+// --transform names a module that rewrites the page's scripts before they run (scripts/demo/),
+// so demo data can be shown without naming real companies or people.
+import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { routeThrough } from "./demo/route.mjs";
 
 const flags = {};
 const screens = [];
@@ -21,19 +21,11 @@ const { base, out } = flags;
 if (!base || !out || !screens.length) throw new Error("--base, --out and at least one name=path are required");
 const scale = Number(flags.scale ?? 2);
 const wait = Number(flags.wait ?? 1200);
-const rename = flags.rename ? Object.entries(JSON.parse(readFileSync(flags.rename, "utf8"))) : [];
 mkdirSync(out, { recursive: true });
 
 const browser = await chromium.launch();
 const context = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: scale, locale: "pt-PT" });
-if (rename.length) {
-  await context.route(/\.(js|jsx)(\?.*)?$/, async (route) => {
-    const response = await route.fetch();
-    let body = await response.text();
-    for (const [from, to] of rename) body = body.split(from).join(to);
-    await route.fulfill({ response, body });
-  });
-}
+await routeThrough(context, flags.transform);
 for (const [name, path] of screens) {
   const page = await context.newPage();
   const errors = [];

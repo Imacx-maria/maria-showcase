@@ -1,0 +1,915 @@
+{
+  "site": "https://girly-things.com",
+  "measured": "2026-12-05",
+  "tool": {
+    "name": "Lighthouse",
+    "version": "13.7.0",
+    "chrome": "159.0.0.0",
+    "throttling": "simulate",
+    "mobileThrottling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "runsPerPage": 3,
+    "medianRule": "the run with the middle Performance score, ties broken by LCP; five runs when the scores disagree by more than 5 points",
+    "command": "npx lighthouse@13.7.0 <url> --only-categories=performance,accessibility,best-practices,seo [--preset=desktop] --chrome-flags=\"--headless=new\""
+  },
+  "units": {
+    "lcp": "ms",
+    "cls": "unitless",
+    "tbt": "ms",
+    "fcp": "ms",
+    "si": "ms",
+    "good": "the limit of Lighthouse's good range for the metric (scoringOptions.p10), same unit",
+    "bytes": "bytes over the network",
+    "requests": "network requests"
+  },
+  "pages": [
+    {
+      "path": "/",
+      "mobile": {
+        "runs": 3,
+        "extended": false,
+        "performanceSpread": 1,
+        "medianRun": 2,
+        "scores": {
+          "performance": {
+            "value": 95,
+            "runs": [
+              94,
+              95,
+              95
+            ]
+          },
+          "accessibility": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "best-practices": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "seo": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          }
+        },
+        "metrics": {
+          "lcp": {
+            "value": 2964,
+            "runs": [
+              2965,
+              2964,
+              2889
+            ],
+            "good": 2500
+          },
+          "cls": {
+            "value": 0,
+            "runs": [
+              0.0001,
+              0,
+              0
+            ],
+            "good": 0.1
+          },
+          "tbt": {
+            "value": 52,
+            "runs": [
+              85,
+              52,
+              49
+            ],
+            "good": 200
+          },
+          "fcp": {
+            "value": 1255,
+            "runs": [
+              1258,
+              1255,
+              1259
+            ],
+            "good": 1800
+          },
+          "si": {
+            "value": 1846,
+            "runs": [
+              1364,
+              1846,
+              1879
+            ],
+            "good": 3387
+          }
+        },
+        "bytes": {
+          "value": 483477,
+          "runs": [
+            483423,
+            483477,
+            483566
+          ]
+        },
+        "requests": {
+          "value": 40,
+          "runs": [
+            40,
+            40,
+            40
+          ]
+        },
+        "benchmarkIndex": [
+          1872,
+          2180.5,
+          2173.5
+        ],
+        "failedAudits": {
+          "performance": [],
+          "accessibility": [],
+          "best-practices": [],
+          "seo": []
+        }
+      },
+      "desktop": {
+        "runs": 3,
+        "extended": false,
+        "performanceSpread": 0,
+        "medianRun": 1,
+        "scores": {
+          "performance": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "accessibility": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "best-practices": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "seo": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          }
+        },
+        "metrics": {
+          "lcp": {
+            "value": 808,
+            "runs": [
+              808,
+              813,
+              791
+            ],
+            "good": 1200
+          },
+          "cls": {
+            "value": 0,
+            "runs": [
+              0,
+              0,
+              0
+            ],
+            "good": 0.1
+          },
+          "tbt": {
+            "value": 0,
+            "runs": [
+              0,
+              0,
+              0
+            ],
+            "good": 150
+          },
+          "fcp": {
+            "value": 340,
+            "runs": [
+              340,
+              337,
+              339
+            ],
+            "good": 934
+          },
+          "si": {
+            "value": 708,
+            "runs": [
+              708,
+              681,
+              374
+            ],
+            "good": 1311
+          }
+        },
+        "bytes": {
+          "value": 494717,
+          "runs": [
+            494717,
+            494531,
+            494600
+          ]
+        },
+        "requests": {
+          "value": 43,
+          "runs": [
+            43,
+            43,
+            43
+          ]
+        },
+        "benchmarkIndex": [
+          2175,
+          2202,
+          2215
+        ],
+        "failedAudits": {
+          "performance": [],
+          "accessibility": [],
+          "best-practices": [],
+          "seo": []
+        }
+      },
+      "html": {
+        "status": 200,
+        "title": "Agendas e planners personalizados | Girly Things",
+        "description": "Agendas personalizadas e planners financeiros em papel para organizares o teu tempo e dinheiro. Escolhe a capa, o interior e o nome que te acompanha.",
+        "canonical": "https://girly-things.com/",
+        "lang": "pt-PT",
+        "h1": [
+          "Agendas personalizadas e Planner FinanceiroUma vida mais levenão acontecepor acaso"
+        ],
+        "og": {
+          "title": "Agendas e planners personalizados | Girly Things",
+          "description": "Agendas personalizadas e planners financeiros em papel para organizares o teu tempo e dinheiro. Escolhe a capa, o interior e o nome que te acompanha.",
+          "image": "https://31bw9kle4hthflqw.public.blob.vercel-storage.com/v1-capa-elegant-stripes-espessa.webp",
+          "url": "https://girly-things.com/",
+          "type": null,
+          "site_name": "Girly Things",
+          "locale": "pt_PT"
+        },
+        "twitterCard": "summary_large_image",
+        "jsonLdTypes": [
+          "OnlineStore",
+          "WebSite"
+        ],
+        "images": {
+          "total": 15,
+          "withAlt": 15,
+          "withText": 15
+        }
+      }
+    },
+    {
+      "path": "/loja/",
+      "mobile": {
+        "runs": 3,
+        "extended": false,
+        "performanceSpread": 1,
+        "medianRun": 2,
+        "scores": {
+          "performance": {
+            "value": 93,
+            "runs": [
+              94,
+              93,
+              93
+            ]
+          },
+          "accessibility": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "best-practices": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "seo": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          }
+        },
+        "metrics": {
+          "lcp": {
+            "value": 3207,
+            "runs": [
+              2906,
+              3207,
+              3208
+            ],
+            "good": 2500
+          },
+          "cls": {
+            "value": 0,
+            "runs": [
+              0,
+              0,
+              0
+            ],
+            "good": 0.1
+          },
+          "tbt": {
+            "value": 72,
+            "runs": [
+              97,
+              72,
+              81
+            ],
+            "good": 200
+          },
+          "fcp": {
+            "value": 1107,
+            "runs": [
+              1106,
+              1107,
+              1108
+            ],
+            "good": 1800
+          },
+          "si": {
+            "value": 1794,
+            "runs": [
+              1106,
+              1794,
+              1341
+            ],
+            "good": 3387
+          }
+        },
+        "bytes": {
+          "value": 527624,
+          "runs": [
+            527625,
+            527624,
+            527568
+          ]
+        },
+        "requests": {
+          "value": 49,
+          "runs": [
+            49,
+            49,
+            49
+          ]
+        },
+        "benchmarkIndex": [
+          2190.5,
+          2208,
+          2219.5
+        ],
+        "failedAudits": {
+          "performance": [],
+          "accessibility": [],
+          "best-practices": [],
+          "seo": []
+        }
+      },
+      "desktop": {
+        "runs": 3,
+        "extended": false,
+        "performanceSpread": 0,
+        "medianRun": 1,
+        "scores": {
+          "performance": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "accessibility": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "best-practices": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "seo": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          }
+        },
+        "metrics": {
+          "lcp": {
+            "value": 752,
+            "runs": [
+              752,
+              759,
+              717
+            ],
+            "good": 1200
+          },
+          "cls": {
+            "value": 0,
+            "runs": [
+              0,
+              0,
+              0
+            ],
+            "good": 0.1
+          },
+          "tbt": {
+            "value": 0,
+            "runs": [
+              0,
+              0,
+              0
+            ],
+            "good": 150
+          },
+          "fcp": {
+            "value": 338,
+            "runs": [
+              338,
+              341,
+              336
+            ],
+            "good": 934
+          },
+          "si": {
+            "value": 482,
+            "runs": [
+              482,
+              550,
+              580
+            ],
+            "good": 1311
+          }
+        },
+        "bytes": {
+          "value": 584812,
+          "runs": [
+            584812,
+            584850,
+            584619
+          ]
+        },
+        "requests": {
+          "value": 50,
+          "runs": [
+            50,
+            50,
+            50
+          ]
+        },
+        "benchmarkIndex": [
+          2158,
+          2187.5,
+          2191
+        ],
+        "failedAudits": {
+          "performance": [],
+          "accessibility": [],
+          "best-practices": [],
+          "seo": []
+        }
+      },
+      "html": {
+        "status": 200,
+        "title": "Loja de agendas e planners personalizados | Girly Things",
+        "description": "Todas as agendas 2027 com o teu nome e o Planner Financeiro num só sítio. Escolhe a capa, o interior e o nome, e encomenda online.",
+        "canonical": "https://girly-things.com/loja/",
+        "lang": "pt-PT",
+        "h1": [
+          "Agendas personalizadas e Planner Financeiro"
+        ],
+        "og": {
+          "title": "Loja de agendas e planners personalizados | Girly Things",
+          "description": "Todas as agendas 2027 com o teu nome e o Planner Financeiro num só sítio. Escolhe a capa, o interior e o nome, e encomenda online.",
+          "image": "https://31bw9kle4hthflqw.public.blob.vercel-storage.com/v1-capa-elegant-stripes-espessa.webp",
+          "url": "https://girly-things.com/loja/",
+          "type": null,
+          "site_name": "Girly Things",
+          "locale": "pt_PT"
+        },
+        "twitterCard": "summary_large_image",
+        "jsonLdTypes": [],
+        "images": {
+          "total": 119,
+          "withAlt": 119,
+          "withText": 119
+        }
+      }
+    },
+    {
+      "path": "/produto/agenda-blooming-yellow/",
+      "mobile": {
+        "runs": 5,
+        "extended": true,
+        "performanceSpread": 6,
+        "medianRun": 3,
+        "scores": {
+          "performance": {
+            "value": 94,
+            "runs": [
+              93,
+              99,
+              94,
+              93,
+              95
+            ]
+          },
+          "accessibility": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100,
+              100,
+              100
+            ]
+          },
+          "best-practices": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100,
+              100,
+              100
+            ]
+          },
+          "seo": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100,
+              100,
+              100
+            ]
+          }
+        },
+        "metrics": {
+          "lcp": {
+            "value": 2965,
+            "runs": [
+              3258,
+              2059,
+              2965,
+              3190,
+              2973
+            ],
+            "good": 2500
+          },
+          "cls": {
+            "value": 0,
+            "runs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "good": 0.1
+          },
+          "tbt": {
+            "value": 79,
+            "runs": [
+              51,
+              75,
+              79,
+              52,
+              42
+            ],
+            "good": 200
+          },
+          "fcp": {
+            "value": 1105,
+            "runs": [
+              1097,
+              1106,
+              1105,
+              1106,
+              1110
+            ],
+            "good": 1800
+          },
+          "si": {
+            "value": 2096,
+            "runs": [
+              1222,
+              1300,
+              2096,
+              1130,
+              2058
+            ],
+            "good": 3387
+          }
+        },
+        "bytes": {
+          "value": 760324,
+          "runs": [
+            760316,
+            760320,
+            760324,
+            760293,
+            760338
+          ]
+        },
+        "requests": {
+          "value": 50,
+          "runs": [
+            50,
+            50,
+            50,
+            50,
+            50
+          ]
+        },
+        "benchmarkIndex": [
+          2105,
+          2208.5,
+          2228.5,
+          2210.5,
+          2215
+        ],
+        "failedAudits": {
+          "performance": [],
+          "accessibility": [],
+          "best-practices": [],
+          "seo": []
+        }
+      },
+      "desktop": {
+        "runs": 3,
+        "extended": false,
+        "performanceSpread": 0,
+        "medianRun": 1,
+        "scores": {
+          "performance": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "accessibility": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "best-practices": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "seo": {
+            "value": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          }
+        },
+        "metrics": {
+          "lcp": {
+            "value": 775,
+            "runs": [
+              775,
+              806,
+              761
+            ],
+            "good": 1200
+          },
+          "cls": {
+            "value": 0.0045,
+            "runs": [
+              0.0045,
+              0.0045,
+              0.0045
+            ],
+            "good": 0.1
+          },
+          "tbt": {
+            "value": 0,
+            "runs": [
+              0,
+              4,
+              1
+            ],
+            "good": 150
+          },
+          "fcp": {
+            "value": 338,
+            "runs": [
+              338,
+              341,
+              345
+            ],
+            "good": 934
+          },
+          "si": {
+            "value": 487,
+            "runs": [
+              487,
+              700,
+              486
+            ],
+            "good": 1311
+          }
+        },
+        "bytes": {
+          "value": 682819,
+          "runs": [
+            682819,
+            682762,
+            682732
+          ]
+        },
+        "requests": {
+          "value": 55,
+          "runs": [
+            55,
+            55,
+            55
+          ]
+        },
+        "benchmarkIndex": [
+          2247,
+          2003.5,
+          2243.5
+        ],
+        "failedAudits": {
+          "performance": [],
+          "accessibility": [],
+          "best-practices": [],
+          "seo": []
+        }
+      },
+      "html": {
+        "status": 200,
+        "title": "Agenda personalizada 2027 Blooming Yellow | Girly Things",
+        "description": "Agenda Blooming Yellow: uma agenda amarela com magnólia branca, «27» e o teu nome na capa. A5, interior diário ou semanal 2027, desde 42 €.",
+        "canonical": "https://girly-things.com/produto/agenda-blooming-yellow/",
+        "lang": "pt-PT",
+        "h1": [
+          "Agenda Blooming Yellow"
+        ],
+        "og": {
+          "title": "Agenda personalizada 2027 Blooming Yellow | Girly Things",
+          "description": "Agenda Blooming Yellow: uma agenda amarela com magnólia branca, «27» e o teu nome na capa. A5, interior diário ou semanal 2027, desde 42 €.",
+          "image": "https://31bw9kle4hthflqw.public.blob.vercel-storage.com/203d5c86-2d7d-4fbe-9402-569082fbcedf/agenda-girly-things-blooming-yellow-capa.webp",
+          "url": "https://girly-things.com/produto/agenda-blooming-yellow/",
+          "type": null,
+          "site_name": "Girly Things",
+          "locale": "pt_PT"
+        },
+        "twitterCard": "summary_large_image",
+        "jsonLdTypes": [
+          "Brand",
+          "BreadcrumbList",
+          "DefinedRegion",
+          "ListItem",
+          "MerchantReturnPolicy",
+          "MonetaryAmount",
+          "Offer",
+          "OfferShippingDetails",
+          "Product",
+          "QuantitativeValue",
+          "ShippingDeliveryTime"
+        ],
+        "images": {
+          "total": 28,
+          "withAlt": 28,
+          "withText": 28
+        }
+      }
+    }
+  ],
+  "seo": {
+    "method": "every URL of sitemap.xml opened with JavaScript off (Playwright), so the values are the server's HTML",
+    "robots": {
+      "status": 200,
+      "sitemapLine": "https://girly-things.com/sitemap.xml",
+      "userAgents": [
+        "*",
+        "Googlebot",
+        "OAI-SearchBot",
+        "ChatGPT-User",
+        "Claude-SearchBot",
+        "Claude-User",
+        "PerplexityBot",
+        "Perplexity-User",
+        "Google-Extended",
+        "GPTBot",
+        "ClaudeBot",
+        "CCBot",
+        "Bytespider"
+      ],
+      "disallowAll": [
+        "GPTBot",
+        "ClaudeBot",
+        "CCBot",
+        "Bytespider"
+      ]
+    },
+    "sitemap": {
+      "url": "https://girly-things.com/sitemap.xml",
+      "urls": 52
+    },
+    "pages": 52,
+    "status200": 52,
+    "withTitle": 52,
+    "uniqueTitles": 52,
+    "withDescription": 52,
+    "uniqueDescriptions": 52,
+    "canonicalToSelf": 52,
+    "withCanonical": 52,
+    "oneH1": 52,
+    "langs": [
+      "pt-PT"
+    ],
+    "withOpenGraph": 52,
+    "withJsonLd": 41,
+    "invalidJsonLdBlocks": 0,
+    "jsonLdTypes": {
+      "BreadcrumbList": 36,
+      "ListItem": 36,
+      "Brand": 27,
+      "DefinedRegion": 27,
+      "MerchantReturnPolicy": 27,
+      "MonetaryAmount": 27,
+      "Offer": 27,
+      "OfferShippingDetails": 27,
+      "Product": 27,
+      "QuantitativeValue": 27,
+      "ShippingDeliveryTime": 27,
+      "Article": 9,
+      "Organization": 9,
+      "Answer": 4,
+      "FAQPage": 4,
+      "Question": 4,
+      "OnlineStore": 1,
+      "WebSite": 1
+    },
+    "images": {
+      "total": 1116,
+      "withAlt": 1116,
+      "withText": 1116
+    }
+  }
+}

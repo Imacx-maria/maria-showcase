@@ -5,7 +5,7 @@ Read it before non-trivial work in this repo.
 
 ## Owner and machines
 - **Owner side:** personal, GitHub `Imacx-maria/maria-showcase`.
-- **Checks and CI run on:** no CI runner: the repo goes public at launch and self-hosted runners never serve public repos. `python scripts/verify.py` runs on the box you are on (built on gpu, `IMACX-GPU`). Machines and routes: Fleet `COMPUTERS.md` and `RUNNERS.md`, through `<ai-brain>/FLEET.md`.
+- **Checks and CI run on:** no CI runner: the repo goes public at launch and self-hosted runners never serve public repos. `python scripts/verify.py` runs on the box you are on. Machines and routes: Fleet `COMPUTERS.md` and `RUNNERS.md`, through `<ai-brain>/FLEET.md`.
 
 ## Source Boot
 

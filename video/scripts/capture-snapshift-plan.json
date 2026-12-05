@@ -1,0 +1,17 @@
+{
+  "note": "The take for the SnapShift chapter, in the game's default world. Frames count from the start of play; the film starts at `lead`. On the film's own frames the courier paints the banner on beat 1 (18), latches the bridge on beat 2 (36), hits the bellows on beat 3 (54), dives on the bar (72), lands on the half beat (81) and jumps the gap on beat 7 (126).",
+  "world": "commit",
+  "lead": 140,
+  "frames": 176,
+  "keys": [
+    [142, "down", "KeyD"], [142, "down", "KeyW"], [148, "up", "KeyW"], [152, "up", "KeyD"],
+    [158, "press", "KeyE"],
+    [160, "down", "KeyA"], [160, "down", "KeyW"], [168, "up", "KeyA"], [174, "up", "KeyW"],
+    [176, "press", "KeyE"],
+    [177, "down", "KeyD"], [177, "down", "KeyS"], [181, "up", "KeyS"],
+    [194, "up", "KeyD"], [194, "down", "KeyW"], [194, "down", "KeyA"], [211, "up", "KeyA"],
+    [212, "press", "ShiftLeft"],
+    [238, "down", "KeyA"], [240, "up", "KeyA"],
+    [266, "down", "Space"], [280, "up", "Space"]
+  ]
+}
