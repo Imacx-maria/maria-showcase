@@ -13,13 +13,12 @@ concepts: the film as a book, and a Swiss data piece for the GitHub numbers.
 
 - Repo/workspace: `D:\Projects\maria-showcase` (gpu, `IMACX-GPU`)
 - Branch: `claude/visual-system-first-look` (style frames, video package, book and GitHub pilots; waiting on Maria's eye); `main` holds the setup and the logo
-- Jet: model and closing shot under `3d/jet/`, built in its own thread on `claude/jet-model`
+- Jet: its own thread and worktree, branch `claude/jet-model`, writes only under `3d/jet/`
 - Deployment/proof URL: n/a (no Vercel page yet)
 
 ## Known Working Behavior
 
 - Blender 5.3.0 on gpu renders on the GPU: Cycles lists `AMD Radeon RX 7600 XT [HIP]` (`3d/jet/scripts/probe_devices.py`); no OptiX or CUDA device.
-- The jet exists as a scripted Blender 5.3 model with its closing shot (`3d/jet/README.md`): 270 frames, 1920x1080, 30 fps, about 23 s a frame on HIP. Preview `3d/jet/shot/jet-hero-preview.mp4`, contact sheet `3d/jet/shot/jet-hero-contact-sheet.jpg`. Local and git-ignored: the 16-bit frame sequence `3d/jet/frames/` and the photo comparison sheets `3d/jet/compare/`.
 - Visual system, first look: `brand/tokens.css` (Archivo and Space Mono, Maria's own pair from the IMACX site; ink `#0a0a0a`, paper `#f4f2ee`, the mark's gold; the stroke of the 7 at 25.1 degrees as the recurring shape and the cut between clips). Two style frames in `brand/styleframes/`.
 - The mark exists as vector in `assets/logo/` (three SVGs), checked against the source PNG: every inked pixel within one pixel (`assets/logo/README.md`).
 
@@ -32,10 +31,9 @@ concepts: the film as a book, and a Swiss data piece for the GitHub numbers.
 
 ## Known Broken Or Unproven Behavior
 
-- Two pilots only (book, GitHub year); no music or sound. Maria has seen book v1 and GitHub v1 and v2. She prefers the Swiss direction to the book and asked to iterate on it; v3 is that iteration and is not yet seen.
+- Two pilots only (book, GitHub year); no jet model yet; no music or sound. Maria has seen book v1 and GitHub v1 and v2. She prefers the Swiss direction to the book and asked to iterate on it; v3 is that iteration and is not yet seen.
 - The book pilot is a demo of the mechanism: Maria notes the IMACX site chapter is not done.
 - Page copy is placeholder where it is not a verified fact: "The system the factory runs on." (App page) and the folio numbers.
-- The jet shot has been checked as paused frames and frame-to-frame differences, not yet watched by Maria.
 - MUSEU in the lockup is the least certain part of the vector (two-pixel strokes in the source); Maria's eye decides.
 - Direction: Swiss (Maria, 2026-12-04). The look of v3 itself is not yet judged. `brand/tokens.css` and the style frames describe the rejected first look; they are not updated yet.
 
@@ -74,18 +72,11 @@ H.264, one composition driven by JSON props.
 
 Jet: Bombardier Global Express XRS, LX-GOL. Livery "Carboneum" by Happy Design. The mark sits
 port side, forward of the door: black stencil letters, gold stroke on the 7, no "MUSEU".
-Measured on the door close-up for the model: cap height 0.248 m, 71 mm ahead of the door
-outline, pinstripe pitch 0.13 m. The port-side photo of October 2026 shows the mark about
-0.26 m higher and smaller; the model follows the close-up and photo 09. The figure aft of
-the door is in the model as a plain dark figure with no number, and stays (Maria, 2026-12-05:
-it is the real livery and sets up the ending). Its outline is `_figure_outline()` in
-`3d/jet/jetlib/decals.py`, object `figure`. It is on screen, small, until the camera passes it
-at about 6 s, and out of frame for the last 3 s.
 
 ## Next Safe Action
 
 Maria judges GitHub year v3 (`video/out/github-year-v3.mp4`). Then carry the Swiss system (the
 12-column grid, the running head, big figures, rules, one accent) to the project chapters: App V2
 and IMACX Desk on demo data, the IMACX site, Girly Things, Aresta Online (Maria: can be shown).
-Whether the book survives as separators inside a Swiss film is Maria's call. The jet: Maria
-watches `3d/jet/shot/jet-hero-preview.mp4`.
+Whether the book survives as separators inside a Swiss film is Maria's call. The jet runs in its
+own thread.
