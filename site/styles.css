@@ -46,7 +46,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
 /* a sentence that will rise into view waits hidden (the class is set and lifted by the page's scripts);
    a line's mask is deepened by what its descenders need, and gives the same back, so nothing is cut or moved */
-.reveal-pending [data-split="heading"], .reveal-pending [data-count] { visibility: hidden; }
+@media screen { .reveal-pending [data-split="heading"], .reveal-pending [data-count] { visibility: hidden; } } /* never on paper */
 .split-line-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
 @media print { .split-line { transform: none !important; } } /* on paper, also the sentences nobody scrolled to yet */
 /* a rule that is drawn (the page's script sets the class and moves --drawn from 0% to 100%): under a section's
@@ -356,6 +356,7 @@ a:hover { color: var(--accent); }
 .mark__plate.is-live .mark__lockup { inset: 0; width: auto; background: var(--ink); clip-path: polygon(calc(var(--cut, 0) * 126.35%) 0, 100% 0, 100% 100%, calc(var(--cut, 0) * 126.35% - 26.35%) 100%); }
 .mark__plate.is-live .mark__svg { height: 100%; }
 .mark__play { margin-left: var(--space-4); }
+@media print { .mark__lockup, .mark__museu { opacity: 1 !important; visibility: visible !important; } .mark__museu > * { stroke-dashoffset: 0 !important; } } /* the whole lockup, wherever the plate was in its pass */
 .mark__text { grid-column: 9 / span 4; padding-bottom: calc(var(--type-meta-s) * var(--leading-meta) + var(--space-3)); }
 .mark__lead { font-size: var(--type-lead-s); font-weight: var(--weight-medium); letter-spacing: var(--track-lead); line-height: var(--leading-lead); }
 .mark__text p + p { margin-top: var(--space-6); max-width: 56ch; font-size: var(--type-body); letter-spacing: var(--track-body); line-height: var(--leading-body); color: var(--text-body); }

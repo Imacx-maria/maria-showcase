@@ -698,16 +698,17 @@
     // Fig. 04: the museum's lockup, then the same mark on the jet. While half of the plate is in view the
     // lockup stands where the mark sits in the clip's first frame, its word leaves, a cut along the slant of
     // the 7 uncovers the jet, the camera leaves it, and after a rest it starts again. The clip is fetched
-    // when the plate first comes near; if it cannot play, the plate goes back to its still.
+    // when the plate first comes near; if it cannot play, the plate goes back to its still. On paper it is
+    // that still too, for as long as the printing lasts.
     {
       const plate = document.querySelector(".mark__plate");
       const clip = plate.querySelector("video"), cover = plate.querySelector(".mark__lockup"), svg = cover.firstElementChild, art = svg.firstElementChild;
       const word = plate.querySelector(".mark__museu"), letters = [...word.children];
       const button = plate.querySelector(".mark__play");
       const signed = svg.getAttribute("viewBox");
-      let inView = false, playing = true, phase = "lockup";
+      let inView = false, playing = true, phase = "lockup", live = true;
       const run = () => {
-        const on = inView && playing && clip.readyState >= 2;
+        const on = live && inView && playing && clip.readyState >= 2;
         if (phase === "lockup") intro.paused(!on);
         else if (phase === "landed") outro.paused(!on);
         else if (on) clip.play();
@@ -727,30 +728,36 @@
         inView = entry.intersectionRatio >= 0.5;
         run();
       }, { threshold: [0, 0.5] });
+      // playing, the drawing takes the clip's frame and the mark its place in it; still, it signs the photograph
+      const dress = (on) => {
+        plate.classList.toggle("is-live", on);
+        svg.setAttribute("viewBox", on ? `0 0 ${clip.width} ${clip.height}` : signed);
+        if (on) art.setAttribute("transform", clip.dataset.markFit);
+        else art.removeAttribute("transform");
+      };
+      const rest = () => { live = false; run(); dress(false); };
+      const back = () => { live = true; dress(true); run(); };
       const still = () => {
+        removeEventListener("afterprint", back);
         near.disconnect();
+        rest();
         intro.kill();
         outro.kill();
-        clip.pause();
         gsap.set([cover, word, ...letters], { clearProps: "all" });
-        svg.setAttribute("viewBox", signed);
-        art.removeAttribute("transform");
-        plate.classList.remove("is-live");
         button.hidden = true;
       };
-      plate.classList.add("is-live");
-      svg.setAttribute("viewBox", `0 0 ${clip.width} ${clip.height}`); // the drawing takes the clip's frame, and the mark its place in it
       svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
-      art.setAttribute("transform", clip.dataset.markFit);
+      dress(true);
       for (const letter of letters) letter.style.strokeDasharray = letter.getTotalLength();
       // the clip is ready: at first, and again after each pass, when it has gone back to its first frame
       for (const ready of ["loadeddata", "seeked"]) clip.addEventListener(ready, run);
       clip.addEventListener("ended", () => { phase = "landed"; outro.pause(0); run(); });
-      clip.lastElementChild.addEventListener("error", still);
+      for (const failing of [clip, clip.lastElementChild]) failing.addEventListener("error", still); // no source plays, or the clip breaks off
       button.hidden = false;
       button.addEventListener("click", () => { playing = !playing; button.textContent = playing ? "Pause" : "Play"; run(); });
       near.observe(plate.firstElementChild);
-      addEventListener("beforeprint", still);
+      addEventListener("beforeprint", rest);
+      addEventListener("afterprint", back);
     }
   }
 </script>
