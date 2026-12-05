@@ -1,55 +1,26 @@
 // The scheme of Email Ops (Fig. 05 of the page), drawn twice from one description: wide for a desk,
 // narrow for a phone. site-system.mjs writes both drawings into site/index.html and the page shows
 // the one that fits. A part's data-id is what the page's script lights; an edge's data-edge is the
-// path the red square travels. The two figures typed here are checked against the page's own.
+// path the red square travels. The description (the parts, the figures, the wide drawing) is
+// src/data/email-ops-scheme.json, which the film's Email Ops chapter animates too
+// (src/clips/EmailOps.tsx); its figures are checked against the page's own.
+import { readFileSync } from "node:fs";
 
-export const schemeFacts = { "mail-day": "118", rules: "33" };
-
-const PARTS = {
-  mailbox: { meta: ["In · Gmail"], name: "Mailbox", sub: [`${schemeFacts["mail-day"]} messages a day,`, "in and out"] },
-  appv2: { meta: ["1.4 · Supabase"], name: "App V2", sub: ["the job's state"] },
-  read: { meta: ["01"], name: "Read", sub: ["every unread, one by one"] },
-  rebuild: { meta: ["02"], name: "Rebuild", sub: ["the whole case first"] },
-  propose: { meta: ["03"], name: "Propose", sub: ["a numbered list"] },
-  ticket: { meta: ["04"], name: "Ticket", words: ["Ledger", "Act", "Readback"] },
-  maria: { meta: ["Person"], name: "Maria", sub: ["decides, by number"] },
-  grok: { meta: ["Front door · a plan"], name: "Grok Bot", sub: ["chief of staff"], plan: true },
-  quote: { meta: ["1.2"], name: "Quote engine", sub: ["prices the job"] },
-  desk: { meta: ["1.3"], name: "Desk", sub: ["the task and its quote"] },
+const source = JSON.parse(readFileSync(new URL("../src/data/email-ops-scheme.json", import.meta.url), "utf8"));
+export const schemeFacts = source.facts;
+// {name} in a text of the description is one of its figures
+const fill = (value) => {
+  if (typeof value === "string") return value.replace(/\{([\w-]+)\}/g, (_, name) => schemeFacts[name]);
+  if (Array.isArray(value)) return value.map(fill);
+  return value && typeof value === "object" ? Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, fill(inner)])) : value;
 };
-const UNREAD = 14;
-const SQUARES = 40;
-const RULES = `${schemeFacts.rules} rules, each learned on a yes`;
+const PARTS = fill(source.parts);
+const UNREAD = source.unread;
+const SQUARES = source.squares;
+const RULES = fill(source.rules);
 
-// boxes are [x, y, width, height]; edges are corners, the arrowhead on the last; labels are
-// [edge, x, y, anchor, text, "ink"?]; text gives the baselines inside a box.
-const WIDE = {
-  key: "wide",
-  size: [1200, 676],
-  text: { pad: 16, meta: 26, name: 56, sub: (h) => (h < 100 ? 76 : 80), line: 18 },
-  frame: [290, 170, 500, 350],
-  notes: [[306, 198, "1.1 · Email Ops · the only writer", "ink"], [430, 506, `${RULES} · Stop wins`]],
-  boxes: {
-    mailbox: [40, 220, 180, 256], appv2: [560, 24, 220, 100],
-    read: [310, 220, 200, 104], rebuild: [570, 220, 200, 104], propose: [570, 372, 200, 104], ticket: [310, 372, 200, 104],
-    maria: [880, 220, 200, 104], grok: [880, 372, 200, 104], quote: [310, 576, 200, 88], desk: [570, 576, 200, 88],
-  },
-  squares: { at: [56, 350], cols: 8, pitch: 18, size: 10 },
-  words: [326, 390, 428],
-  edges: {
-    in: [[220, 272], [310, 272]], "read-rebuild": [[510, 272], [570, 272]], app: [[670, 124], [670, 220]],
-    "rebuild-propose": [[670, 324], [670, 372]], "propose-grok": [[770, 404], [880, 404]], "grok-maria": [[950, 372], [950, 324]],
-    "maria-grok": [[1010, 324], [1010, 372]], "grok-propose": [[880, 444], [770, 444]], "propose-ticket": [[570, 424], [510, 424]],
-    "ticket-mail": [[310, 424], [220, 424]], "ticket-quote": [[410, 476], [410, 576]], "quote-desk": [[510, 620], [570, 620]],
-  },
-  labels: [
-    ["in", 265, 260, "middle", "Unread"], ["app", 684, 156, "start", "Reads"],
-    ["propose-grok", 825, 394, "middle", "The list"], ["grok-propose", 825, 464, "middle", "Answer"],
-    ["maria-grok", 1024, 352, "start", "1 ok · 3 no · rest ok"],
-    ["ticket-mail", 40, 500, "start", "Label · archive · unsent draft"], ["ticket-mail", 40, 518, "start", "It never sends", "ink"],
-    ["ticket-quote", 424, 552, "start", "A brief, then it watches"],
-  ],
-};
+// text gives the baselines inside a box; the rest of the wide drawing is the description's.
+const WIDE = { key: "wide", text: { pad: 16, meta: 26, name: 56, sub: (h) => (h < 100 ? 76 : 80), line: 18 }, ...fill(source.wide) };
 
 // The same round turned a quarter: the mailbox and App V2 above Email Ops, the quote engine and
 // Desk under its left column, Grok Bot and Maria under its right. Long lines break in two.

@@ -1,21 +1,23 @@
-import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { Img, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
 import { PAGES } from "../film/pages";
 import { GUT, Ground, RunningHead, ToneProvider, at, clamp, col, inOut, label, span, useT, type Tone } from "../swiss/system";
-import { F, INKED, PAPER } from "../theme";
+import { F, H, INKED, PAPER, W } from "../theme";
+import { EMAIL_OPS_CORE, EmailOps } from "./EmailOps";
 
 // The film's first page. It plays right under the page's hero, which already says the name and
 // the claim, so it opens on the next thing the page says: the factory as one line, from an email
 // to an invoice (the page's Fig. 02), and it is whole on its first frame, because that frame is
 // also the poster. Over each of the four systems hangs a plate of that system at work, moving
-// from the start: Email Ops has no screen, so its plate is one round by number, answered as the
-// page's own example is; the other three are their own footage on invented names
+// from the start: Email Ops has no screen, so its plate is the film's own picture of it, the
+// Email Ops chapter cut to Email Ops itself, playing the two stretches of the round that pass
+// through it, with the answer typed under it as the page's own example is; the other three are
+// their own footage on invented names
 // (scripts/capture-desk-film.sh, scripts/capture-appv2.sh). A marker walks the line, one station
 // a beat, and the film then follows it in the same order.
 export const OPENING_LINE_FRAMES = 2 * BAR;
 const TONE: Tone = PAPER;
 
-const ROUND = ["Nutriva", "Moda Nova", "Maison Clair", "Sol Bronze", "Casal Verde"];
 const ANSWER = "1 ok · 3 no · the rest ok";
 /** A plate is a window on a take: the take's width in the frame, and where the window starts and ends over the two bars. */
 type Take = { src: string; frames: number; every: number; w: number; from: [number, number]; to: [number, number] };
@@ -33,6 +35,12 @@ const LINE = 800;
 const PLATE = { top: 392, h: LINE - 392 - 44 };
 const DOT = 28;
 const stationX = (i: number) => (i === 0 ? col(0) : i === 5 ? col(11) : col(0) + END + (i - 1) * (WIDE + GUT));
+// the Email Ops plate: the chapter's picture, as wide as the plate less a margin
+const CORE = EMAIL_OPS_CORE;
+const INSET = 14;
+const SMALL = (WIDE - 2 * INSET) / CORE.w;
+const [[FIRST, FIRST_END], [SECOND, SECOND_END]] = CORE.takes;
+const ANSWER_TOP = 265; // where the answer has stood in the plate since the first cut
 
 export const OpeningLine = () => {
   const frame = useCurrentFrame();
@@ -41,7 +49,8 @@ export const OpeningLine = () => {
   const walk = [1, 2, 3, 4, 5].reduce((x, i) => x + (stationX(i) - stationX(i - 1)) * t(i * BEAT - 10, i * BEAT, inOut), stationX(0));
   const reached = (i: number) => frame >= i * BEAT;
   const typed = Math.round(ANSWER.length * interpolate(frame, [BEAT - 4, 3 * BEAT - 6], [0, 1], clamp));
-  const refused = t(3 * BEAT - 4, 3 * BEAT + 10);
+  // the chapter's frame the plate shows: the first stretch of the round, then the second, held on its last frame
+  const round = frame < FIRST_END - FIRST ? FIRST + frame : Math.min(SECOND_END, SECOND + frame - (FIRST_END - FIRST));
   const station = (i: number, no: string, name: string, does: string, mine: boolean) => (
     <div key={no} style={at(stationX(i), LINE - DOT / 2 + 1, mine ? WIDE : span(1))}>
       <i style={{ display: "block", width: DOT, height: DOT, boxSizing: "border-box", background: mine ? TONE.text : TONE.bg, border: `2px solid ${TONE.text}` }} />
@@ -78,20 +87,22 @@ export const OpeningLine = () => {
                 {take ? (
                   <Img src={staticFile(`captures/${take.src}/f${String(Math.min(take.frames - 1, Math.floor(frame / take.every))).padStart(5, "0")}.jpg`)} style={{ position: "absolute", left: pan[0], top: pan[1], width: take.w }} />
                 ) : (
-                  <div style={{ padding: "24px 26px", color: INKED.text }}>
-                    <div style={{ ...label(18), color: INKED.mute }}>It proposes, by number</div>
-                    {ROUND.map((sender, k) => (
-                      <div key={sender} style={{ marginTop: 15, font: `400 24px/1 ${F.display}`, whiteSpace: "nowrap", opacity: k === 2 ? 1 - 0.6 * refused : 1 }}>
-                        <span style={{ ...label(24), color: INKED.accent, marginRight: 16 }}>{k + 1}</span>
-                        {sender}
+                  <>
+                    <div style={{ ...at(INSET, INSET, CORE.w * SMALL), height: CORE.h * SMALL, overflow: "hidden" }}>
+                      <div style={{ ...at(-CORE.x * SMALL, -CORE.y * SMALL, W), height: H, transform: `scale(${SMALL})`, transformOrigin: "0 0" }}>
+                        <Sequence from={frame - round} layout="none">
+                          <EmailOps />
+                        </Sequence>
                       </div>
-                    ))}
-                    <div style={{ ...label(18), marginTop: 30, color: INKED.mute }}>I answer</div>
-                    <div style={{ marginTop: 10, font: `700 27px/1 ${F.display}`, letterSpacing: "-0.01em", whiteSpace: "nowrap" }}>
-                      {ANSWER.slice(0, typed)}
-                      <span style={{ display: "inline-block", width: 3, height: 26, marginLeft: 3, verticalAlign: "-4px", background: INKED.accent }} />
                     </div>
-                  </div>
+                    <div style={{ ...at(INSET + 12, ANSWER_TOP), color: INKED.text }}>
+                      <div style={{ ...label(18), color: INKED.mute }}>I answer</div>
+                      <div style={{ marginTop: 10, font: `700 27px/1 ${F.display}`, letterSpacing: "-0.01em", whiteSpace: "nowrap" }}>
+                        {ANSWER.slice(0, typed)}
+                        <span style={{ display: "inline-block", width: 3, height: 26, marginLeft: 3, verticalAlign: "-4px", background: INKED.accent }} />
+                      </div>
+                    </div>
+                  </>
                 )}
               </div>
               {station(i + 1, s.no, s.name, s.does, true)}
