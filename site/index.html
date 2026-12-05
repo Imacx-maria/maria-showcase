@@ -43,13 +43,13 @@
     <h1 class="hero__name">Maria<br>Martins</h1>
     <dl class="ds-stats ds-stats--rows hero__stats">
       <div><dt>In daily use since</dt><dd class="numeral">13 July 2026</dd></div>
-      <div><dt>People who have worked in it</dt><dd class="numeral">12</dd></div>
+      <div><dt>People at the factory</dt><dd class="numeral">39</dd></div>
+      <div><dt>People who enter the work</dt><dd class="numeral">12</dd></div>
       <div><dt>Actions they logged</dt><dd class="numeral">53,642</dd></div>
-      <div><dt>First commit</dt><dd class="numeral">11 June 2026</dd></div>
     </dl>
     <div class="hero__text">
       <p class="hero__claim">A print factory runs on software I built.</p>
-      <p class="hero__sub">I am not a developer by trade. I design the product, decide how it is built, and direct a fleet of coding agents that builds it with me: Claude, Codex, Grok.</p>
+      <p class="hero__sub">I am not a developer by trade. I was a designer, then a web designer. Now I build software. I design the product, decide how it is built, and direct a fleet of coding agents that builds it with me: Claude, Codex, Grok.</p>
     </div>
     <div class="hero__actions">
       <a class="ds-btn ds-btn--solid" href="#sect-01"><span>See the factory</span><span class="arrow">→</span></a>
@@ -57,6 +57,12 @@
       <a class="ds-btn ds-btn--outline" href="https://github.com/Imacx-maria/maria-showcase"><span>Read the source</span><span class="arrow">→</span></a>
     </div>
   </div>
+
+  <ol class="crafts" aria-label="Three crafts, in order">
+    <li class="ds-row crafts__row"><span class="crafts__craft"><span class="numeral">01</span>Designer</span><p>The CR7 logo, for the museum of Cristiano Ronaldo. It flies on his jet.</p><a class="crafts__link" href="#logo">The logo <span class="arrow">→</span></a></li>
+    <li class="ds-row crafts__row"><span class="crafts__craft"><span class="numeral">02</span>Web designer</span><p>Awwwards Site of the Day and Developer Award, in a team of six.</p><a class="crafts__link" href="#flow-party">The awards <span class="arrow">→</span></a></li>
+    <li class="ds-row crafts__row crafts__row--now"><span class="crafts__craft"><span class="numeral">03</span>Developer</span><p>Four systems on one factory's line, from an email to an invoice.</p><a class="crafts__link" href="#sect-01">The factory <span class="arrow">→</span></a></li>
+  </ol>
 </div>
 
 <section id="sect-01">
@@ -164,10 +170,12 @@
       <div class="ds-row ds-principle__body">
         <div class="ds-principle__text">
           <p>Where the job lives after the quote: production, design rounds, pallets, deliveries, billing. Each person sees what their role allows.</p>
+          <p>Twelve people enter the work. The rest of the factory reads it on a shared login.</p>
         </div>
         <dl class="ds-sheet">
-          <div><dt>People using it each month</dt><dd class="numeral">8 to 11</dd></div>
+          <div><dt>People entering work each month</dt><dd class="numeral">8 to 11</dd></div>
           <div><dt>Days with work logged in it</dt><dd class="numeral">110</dd></div>
+          <div><dt>First commit</dt><dd class="numeral">11 June 2026</dd></div>
           <div><dt>Row-level-security policies</dt><dd class="numeral">235</dd></div>
           <div><dt>Unit tests</dt><dd class="numeral">3,663</dd></div>
           <div><dt>End-to-end tests</dt><dd class="numeral">149</dd></div>
@@ -235,7 +243,7 @@
       <span>No.</span><span>What I learned</span><span>What happened</span><span>State</span>
     </div>
     <ol class="notes">
-      <li class="ds-row note"><span class="note__no numeral">01</span><h3>What an agent says it did is not a log.</h3><p>I compared the cloud bots' own account of their work with the mailbox, message by message. Three labels they reported were not there. Two threads they reported archived were still in the inbox. Now a bot names the effect and one local runtime applies it, with a ledger line and a readback.</p><span class="note__state">Changed</span></li>
+      <li class="ds-row note"><span class="note__no numeral">01</span><h3>What an agent says it did is not a log.</h3><p>I compared what Grok Bot, my chief of staff, said it had done with the mailbox, message by message. Three labels it reported were not there. Two threads it reported archived were still in the inbox. Now a bot names the effect and one local runtime applies it, with a ledger line and a readback.</p><span class="note__state">Changed</span></li>
       <li class="ds-row note"><span class="note__no numeral">02</span><h3>A search count is not a count.</h3><p>After 71 changes in one batch, the mailbox search answered 0 for a label that 13 messages carried. Search lags. Reading the message is always right. Eligibility is now computed from the messages, never from a search.</p><span class="note__state">Changed</span></li>
       <li class="ds-row note"><span class="note__no numeral">03</span><h3>The agent made its own noise.</h3><p>It labelled three requests "to quote" hours after I had already sent the quote. Now it reads what was sent before it proposes anything.</p><span class="note__state">Changed</span></li>
       <li class="ds-row note"><span class="note__no numeral">04</span><h3>The clock measured the wrong silence.</h3><p>A client portal's deadline passed. The timers measured how long we had been silent, and nothing read the date the client had set.</p><span class="note__state note__state--open">Still open</span></li>
@@ -273,10 +281,10 @@
       <div class="ds-row also__row"><h3>IMACX site</h3><span class="also__kind">HTML · CSS · GSAP · Lenis</span><p>Scrolling builds a cardboard racing car from 102 parts.</p><span class="also__link"><a href="https://www.imacx.pt/en/">imacx.pt <span class="arrow">→</span></a></span></div>
       <div class="ds-row also__row"><h3>Hermes</h3><span class="also__kind">Android · Kotlin · WebRTC</span><p>An Android messenger for my own agents, with live voice. The agent at the other end runs all day on the hub.</p><span class="also__link"></span></div>
       <div class="ds-row also__row"><h3>SnapShift</h3><span class="also__kind">Three.js · TypeScript · Blender</span><p>A browser game that teaches Git by playing it.</p><span class="also__link"><a href="https://snapshift-ecru.vercel.app">Play <span class="arrow">→</span></a></span></div>
-      <div class="ds-row also__row"><h3>Flow Party</h3><span class="also__kind">Webflow · A team of six</span><p>Awwwards Site of the Day and Developer Award, in a team of six.</p><span class="also__link"><a href="https://www.awwwards.com/sites/flow-party">Awwwards <span class="arrow">→</span></a></span></div>
+      <div class="ds-row also__row" id="flow-party"><h3>Flow Party</h3><span class="also__kind">Webflow · A team of six</span><p>Awwwards Site of the Day and Developer Award, in a team of six.</p><span class="also__link"><a href="https://www.awwwards.com/sites/flow-party">Awwwards <span class="arrow">→</span></a></span></div>
     </div>
 
-    <div class="ds-row mark">
+    <div class="ds-row mark" id="logo">
       <figure class="ds-plate mark__plate">
         <div class="ds-plate__ground"><img src="media/cr7-mark.svg" alt="The CR7 logo: stencil letters C, R and 7, with a gold stroke on the 7" width="1700" height="1000"></div>
         <figcaption class="ds-plate__caption ds-meta ds-meta--sm">
@@ -296,11 +304,12 @@
   <div class="ds-page">
     <div class="ds-row ds-section-head">
       <div class="ds-section-head__no numeral">05</div>
-      <div class="ds-section-head__tag">Plan / Not built yet</div>
+      <div class="ds-section-head__tag">Why / What comes next</div>
       <h2>Next, with Grok.</h2>
     </div>
 
     <div class="plan">
+      <div class="ds-row plan__row"><span class="plan__when ds-meta ds-meta--ink">Why</span><p>I took design as far as the CR7 logo, and web design as far as Awwwards. I want to take development as far. That is why I am applying.</p></div>
       <div class="ds-row plan__row"><span class="plan__when ds-meta ds-meta--ink">Today</span><p>Grok Bot was the front door of Email Ops: a chief of staff I talked to, in front of bots for mail, quotes and the desk app. Grok Build is one of my coding lanes.</p></div>
       <div class="ds-row plan__row"><span class="plan__when ds-meta ds-meta--ink">Next<span class="plan__tag">A plan</span></span><p>Email Ops goes back to Grok Bot as its front door, with the pipeline underneath as the only writer.</p></div>
       <div class="ds-row plan__row"><span class="plan__when ds-meta ds-meta--ink">What I would send back</span><p>Notes like the four above, with the evidence.</p></div>

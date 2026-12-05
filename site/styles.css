@@ -97,6 +97,15 @@ a:hover { color: var(--accent); }
 .hero__sub { margin-top: var(--space-8); max-width: 44ch; font-size: var(--type-lead); font-weight: var(--weight-medium); letter-spacing: var(--track-lead); line-height: var(--leading-lead); text-wrap: pretty; }
 .hero__actions { grid-column: 10 / span 3; align-self: start; margin-top: var(--space-14); display: flex; flex-direction: column; gap: var(--space-3); }
 
+/* ---- three crafts under the hero: one line each, the present one marked, each linked to its proof */
+.crafts { margin: var(--space-20) 0 0; padding: 0; list-style: none; border-top: var(--border-hair) solid var(--rule); }
+.crafts__row { align-items: baseline; padding: var(--space-5) 0; border-bottom: var(--border-hair) solid var(--rule-hairline); }
+.crafts__craft { grid-column: 1 / span 3; display: flex; gap: var(--space-4); font-family: var(--font-mono); font-size: var(--type-meta); letter-spacing: var(--track-meta-wide); text-transform: uppercase; }
+.crafts__craft .numeral { color: var(--text-muted); }
+.crafts__row--now .crafts__craft .numeral { color: var(--accent); }
+.crafts__row p { grid-column: 4 / span 6; font-size: var(--type-lead); font-weight: var(--weight-medium); letter-spacing: var(--track-lead); line-height: var(--leading-lead); }
+.crafts__link { grid-column: 10 / span 3; justify-self: end; font-family: var(--font-mono); font-size: var(--type-meta); letter-spacing: var(--track-meta-wide); line-height: var(--space-6); text-transform: uppercase; white-space: nowrap; cursor: default; }
+
 /* ---- SectionHeader: vermillion numeral, mono tag, a title that is a sentence */
 .ds-section-head { padding: var(--gap-section) 0 var(--space-8); align-items: baseline; border-bottom: var(--border-hair) solid var(--rule); }
 .ds-section-head__no { grid-column: 1 / span 2; font-size: var(--type-numeral-xl); font-weight: var(--weight-bold); letter-spacing: var(--track-display); line-height: var(--leading-display); color: var(--accent); }
@@ -279,6 +288,12 @@ a:hover { color: var(--accent); }
   .hero__text { margin-top: var(--space-9); }
   .hero__sub { margin-top: var(--space-6); font-size: var(--type-lead-s); }
   .hero__actions { margin-top: var(--space-8); }
+
+  .crafts { margin-top: var(--space-12); }
+  .crafts__row { row-gap: var(--space-1); padding: var(--space-4) 0; }
+  .crafts__craft, .crafts__row p, .crafts__link { grid-column: 1 / -1; }
+  .crafts__row p { font-size: var(--type-lead-s); }
+  .crafts__link { justify-self: start; }
 
   .ds-section-head { padding-top: var(--space-18); row-gap: var(--space-6); }
   .ds-section-head__no { grid-column: 1 / span 4; font-size: 64px; }
