@@ -20,12 +20,9 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.mjs">
 <script>
   // The sentences that rise into view and the figures that count wait hidden for their libraries: only
-  // with JavaScript, only when motion is welcome, and for three seconds at most. After that they show as
-  // they are and stay still.
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.documentElement.classList.add("reveal-pending");
-    setTimeout(() => document.documentElement.classList.remove("reveal-pending"), 3000);
-  }
+  // with JavaScript, and for three seconds at most. After that they show as they are and stay still.
+  document.documentElement.classList.add("reveal-pending");
+  setTimeout(() => document.documentElement.classList.remove("reveal-pending"), 3000);
 </script>
 </head>
 <body>
@@ -66,7 +63,25 @@
       <a class="ds-btn ds-btn--outline" href="#film"><span>Watch the film</span><span class="arrow">→</span></a>
     </div>
   </div>
+</div>
 
+<figure class="film" id="film">
+  <div class="film__band">
+    <div class="ds-page">
+      <video controls muted loop playsinline preload="metadata" poster="media/poster.jpg">
+        <source src="media/film.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+  <figcaption class="ds-page">
+    <div class="ds-plate__caption ds-meta ds-meta--sm">
+      <span><span class="accent">Fig. 01</span>&nbsp;&nbsp;The film · 1 min 48 s · It starts muted; the score is in the player</span>
+      <span>1920 × 1080 · 30 fps</span>
+    </div>
+  </figcaption>
+</figure>
+
+<div class="ds-page">
   <ol class="crafts" aria-label="Three crafts, in order">
     <li class="ds-row crafts__row"><span class="crafts__craft"><span class="numeral">01</span>Designer</span><p>The CR7 logo, for the museum of Cristiano Ronaldo. It flies on his jet.</p><a class="crafts__link" href="#logo">The logo <span class="arrow">→</span></a></li>
     <li class="ds-row crafts__row"><span class="crafts__craft"><span class="numeral">02</span>Web designer</span><p>Awwwards Site of the Day and Developer Award, in a team of six.</p><a class="crafts__link" href="#flow-party">The awards <span class="arrow">→</span></a></li>
@@ -97,7 +112,7 @@
         <li class="line__end"><span class="line__no">Out</span><b>Invoice</b><span class="line__what">The job is billed</span></li>
       </ol>
       <figcaption class="ds-plate__caption ds-meta ds-meta--sm">
-        <span><span class="accent">Fig. 01</span>&nbsp;&nbsp;The line, from request to invoice</span>
+        <span><span class="accent">Fig. 02</span>&nbsp;&nbsp;The line, from request to invoice</span>
         <span>Filled: the four systems I built</span>
       </figcaption>
     </figure>
@@ -231,7 +246,7 @@
       <div class="chart__plot" role="img" aria-label="Contributions per week in 2026, from 1 January to 4 December: 7,039 in all, with a peak of 1,188 in the week of 5 November."><i style="--v:0.0000"></i><i style="--v:0.0210"></i><i style="--v:0.0000"></i><i style="--v:0.0000"></i><i style="--v:0.0000"></i><i style="--v:0.0000"></i><i style="--v:0.0000"></i><i style="--v:0.0000"></i><i style="--v:0.0000"></i><i style="--v:0.0008"></i><i style="--v:0.0000"></i><i style="--v:0.0008"></i><i style="--v:0.0000"></i><i style="--v:0.0000"></i><i style="--v:0.0000"></i><i style="--v:0.0152"></i><i style="--v:0.0093"></i><i style="--v:0.0463"></i><i style="--v:0.0345"></i><i style="--v:0.0025"></i><i style="--v:0.0042"></i><i style="--v:0.0025"></i><i style="--v:0.0017"></i><i style="--v:0.0093"></i><i style="--v:0.0278"></i><i style="--v:0.0396"></i><i style="--v:0.0303"></i><i style="--v:0.0547"></i><i style="--v:0.0657"></i><i style="--v:0.0522"></i><i style="--v:0.0093"></i><i style="--v:0.0244"></i><i style="--v:0.0152"></i><i style="--v:0.2559"></i><i style="--v:0.1212"></i><i style="--v:0.0749"></i><i style="--v:0.2424"></i><i style="--v:0.1423"></i><i style="--v:0.1128"></i><i style="--v:0.1086"></i><i style="--v:0.0766"></i><i class="is-streak" style="--v:0.2525"></i><i class="is-streak" style="--v:0.7896"></i><i class="is-streak" style="--v:0.6322"></i><i class="is-streak" style="--v:1.0000"></i><i class="is-streak" style="--v:0.4242"></i><i class="is-streak" style="--v:0.4806"></i><i class="is-streak" style="--v:0.4731"></i><i class="is-streak" style="--v:0.2710"></i></div>
       <div class="chart__months" aria-hidden="true"><span style="flex:31">J</span><span style="flex:28">F</span><span style="flex:31">M</span><span style="flex:30">A</span><span style="flex:31">M</span><span style="flex:30">J</span><span style="flex:31">J</span><span style="flex:31">A</span><span style="flex:30">S</span><span style="flex:31">O</span><span style="flex:30">N</span><span style="flex:4">D</span><b style="flex:5"></b></div>
       <figcaption class="chart__caption ds-meta ds-meta--sm">
-        <span><span class="accent">Fig. 02</span>&nbsp;&nbsp;Contributions per week, 1 January to 4 December</span>
+        <span><span class="accent">Fig. 03</span>&nbsp;&nbsp;Contributions per week, 1 January to 4 December</span>
         <span>Peak 1,188, week of 5 November</span>
       </figcaption>
       <!-- year-chart:end -->
@@ -267,23 +282,6 @@
       <div class="ds-section-head__tag">Range / Also made</div>
       <h2 data-split="heading">Three shops, a site, an app, a game, two awards and a logo.</h2>
     </div>
-  </div>
-  <figure class="film" id="film">
-    <div class="film__band">
-      <div class="ds-page">
-        <video controls muted loop playsinline preload="metadata" poster="media/poster.jpg">
-          <source src="media/film.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div>
-    <figcaption class="ds-page">
-      <div class="ds-plate__caption ds-meta ds-meta--sm">
-        <span><span class="accent">Fig. 03</span>&nbsp;&nbsp;The film · 1 min 48 s · It starts muted; the score is in the player</span>
-        <span>1920 × 1080 · 30 fps</span>
-      </div>
-    </figcaption>
-  </figure>
-  <div class="ds-page">
     <div class="also">
       <div class="ds-row also__row"><h3>The film</h3><span class="also__kind">Remotion 4 · React 19 · Blender</span><p>Nine of these projects in 1 min 48 s, rendered from code: the pages are React components, the jet is a Blender model, the score is synthesised.</p><span class="also__link"><a href="https://github.com/Imacx-maria/maria-showcase">Source <span class="arrow">→</span></a></span></div>
       <div class="ds-row also__row"><h3>Three shops, one stack</h3><span class="also__kind">Next.js 16 · Payload · Postgres</span><p>Jocril, live, 346 product pages. Girly Things, live, Lighthouse on mobile 95 / 100 / 100 / 100. Aresta, not launched, 12,356 products.</p><span class="also__link"><a href="https://loja.jocril.pt">Jocril <span class="arrow">→</span></a><a href="https://girly-things.com">Girly Things <span class="arrow">→</span></a></span></div>
@@ -295,10 +293,18 @@
 
     <div class="ds-row mark" id="logo">
       <figure class="ds-plate mark__plate">
-        <div class="ds-plate__ground"><img src="media/cr7-mark.svg" alt="The CR7 logo: stencil letters C, R and 7, with a gold stroke on the 7" width="1700" height="1000"></div>
+        <div class="ds-plate__ground" role="img" aria-label="The Museu CR7 lockup: stencil letters C, R and 7, a gold stroke on the 7, and the word Museu along the stroke. Then the same mark without the word, painted on a jet, forward of its door.">
+          <img class="mark__still" src="media/cr7-jet.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          <video class="mark__flight" muted playsinline preload="none" width="1280" height="720" data-mark-fit="matrix(2.8291 0.0025 -0.0225 2.815 22.43 -254.33)"><source src="media/cr7-jet.mp4" type="video/mp4"></video>
+          <div class="mark__lockup">
+      <!-- lockup:begin (generated by video/scripts/site-system.mjs) -->
+      <svg class="mark__svg" viewBox="23.29 125 360.71 188.27"><g class="mark__art"><path fill="#ffffff" d="M89.71 135.05 A60.07 64.16 0 0 0 89.71 262.81 L89.71 243.49 A40.9 44.99 0 0 1 89.71 154.37 Z M97.26 134.8 A60.07 64.16 0 0 1 143.91 161.14 L127.8 171.53 A40.9 44.99 0 0 0 97.26 153.99 Z M97.26 263.06 A60.07 64.16 0 0 0 143.91 236.72 L127.8 226.33 A40.9 44.99 0 0 1 97.26 243.87 Z M151.47 137 H169.67 V261 H151.47 Z M179.53 137 H201.84 A37.08 37.96 0 0 1 210.98 211.76 L243.74 261 H220.17 L188.19 212.93 H179.53 V194.73 H201.84 A16.93 19.76 0 0 0 201.84 155.2 H179.53 Z M244.94 137 H305.47 L296.95 155.2 H244.94 Z"/><path fill="#867747" d="M316.47 137 H335.01 L258.04 301.27 H239.49 Z"/><g class="mark__museu" transform="rotate(-64.89 330.5 200.5)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M271.56 211.67 V189.77 L281.1 201.68 L290.27 189.77 V211.67"/><path d="M300.85 189.77 V202.65 A8.98 9.45 0 0 0 318.8 202.65 V189.77"/><path d="M342.96 191.07 C339.59 190.48 335.16 188.32 332.84 189.3 C330.52 190.28 327.33 194.67 329.02 196.95 C330.71 199.24 340.68 200.91 342.99 203.01 C345.29 205.11 344.07 208.05 342.86 209.57 C341.66 211.09 338.3 212.19 335.77 212.15 C333.24 212.11 330.37 210.26 327.67 209.32"/><path d="M364.45 189.77 H352.23 V211.67 H364.29 M352.23 200.9 H363.04"/><path d="M372.9 189.77 V202.65 A8.98 9.45 0 0 0 390.85 202.65 V189.77"/></g></g></svg>
+      <!-- lockup:end -->
+      </div>
+        </div>
         <figcaption class="ds-plate__caption ds-meta ds-meta--sm">
-          <span><span class="accent">Fig. 04</span>&nbsp;&nbsp;The CR7 logo · Museu CR7</span>
-          <span>Logo and brand image: Maria Martins</span>
+          <span><span class="accent">Fig. 04</span>&nbsp;&nbsp;Made for Museu CR7. On the jet, the same mark, without "Museu"<button type="button" class="scheme__play mark__play" hidden>Pause</button></span>
+          <span>Logo and brand image: Maria Martins · The aircraft is a model</span>
         </figcaption>
       </figure>
       <div class="mark__text">
@@ -455,18 +461,15 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js"></script>
 <script>
-  // The film plays, muted, while half of it shows under the topbar, unless the viewer has asked for less motion.
+  // The film plays, muted, while half of it shows under the topbar.
   const film = document.querySelector(".film video");
-  const calm = matchMedia("(prefers-reduced-motion: reduce)");
   new IntersectionObserver(([entry]) => {
     if (entry.intersectionRatio < 0.5) film.pause();
-    else if (!calm.matches) film.play().catch(() => {});
+    else film.play().catch(() => {});
   }, { rootMargin: "-48px 0px 0px 0px", threshold: 0.5 }).observe(film);
-  calm.addEventListener("change", () => calm.matches && film.pause());
 
-  // The scheme plays one round of Email Ops, a step at a time, while the middle of its drawing shows under
-  // the topbar. A step can be picked by hand, which stops it. With less motion asked for it waits for Play, and
-  // then changes step without moving anything.
+  // The scheme plays one round of Email Ops, a step at a time, while any of its figure shows under the
+  // topbar: the drawing, or the list of steps after it. A step can be picked by hand, which stops it.
   (() => {
     const fig = document.getElementById("scheme");
     const drawings = [...fig.querySelectorAll("svg")];
@@ -486,7 +489,13 @@
     ];
     const MIN = 1350, HOLD = 750, SPEED = 0.5; // a step lasts at least MIN ms, then rests HOLD ms; the square moves SPEED units a ms. A round: about 15 s
     const pad = (n) => String(n).padStart(2, "0");
-    let step = 1, playing = !calm.matches, visible = false, timer = 0, raf = 0;
+    let step = 1, playing = true, visible = false, timer = 0, raf = 0;
+    // The words of the step being played stand under the drawing, where the eye is, and hold to the window's
+    // bottom edge while the drawing is taller than what shows of it. The list of steps says them to a reader.
+    const now = fig.querySelector(".scheme__plate").appendChild(document.createElement("div"));
+    now.className = "scheme__now";
+    now.setAttribute("aria-hidden", "true");
+    for (const item of steps) now.appendChild(document.createElement("p")).innerHTML = `${item.firstElementChild.innerHTML}<span>${item.lastElementChild.innerHTML}</span>`;
 
     function halt() {
       cancelAnimationFrame(raf);
@@ -529,13 +538,10 @@
         if (i === n - 1) item.firstElementChild.setAttribute("aria-current", "step");
         else item.firstElementChild.removeAttribute("aria-current");
       });
+      [...now.children].forEach((line, i) => line.classList.toggle("is-on", i === n - 1));
       count.textContent = `${pad(n)} / ${pad(steps.length)}`;
       if (!advance || !playing || !visible) return;
       const next = () => { timer = setTimeout(() => show(n % steps.length + 1, true), HOLD); };
-      if (calm.matches) {
-        timer = setTimeout(next, min);
-        return;
-      }
       void fig.offsetWidth; // so the step's own animations start again
       fig.classList.add("is-moving");
       travel(route, min, next);
@@ -551,14 +557,12 @@
     fig.querySelector(".scheme__ctl").hidden = false;
     play.addEventListener("click", () => setPlaying(!playing));
     steps.forEach((item, i) => item.firstElementChild.addEventListener("click", () => { setPlaying(false); show(i + 1, false); }));
-    calm.addEventListener("change", () => setPlaying(!calm.matches && playing));
     document.addEventListener("visibilitychange", () => (document.hidden ? halt() : show(step, true)));
-    const middle = fig.querySelector(".scheme__plate").appendChild(document.createElement("i")); // a line across the drawing's middle
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) show(step, true);
       else halt();
-    }, { rootMargin: "-48px 0px 0px 0px" }).observe(middle);
+    }, { rootMargin: "-48px 0px 0px 0px" }).observe(fig);
     play.textContent = playing ? "Pause" : "Play";
     show(1, false);
   })();
@@ -587,20 +591,18 @@
   for (const section of document.querySelectorAll("main section[id]")) watch.observe(section);
 </script>
 <script type="module">
-  // Motion, when its libraries arrived and less motion was not asked for. Lenis eases the wheel's scroll,
-  // the display sentences rise out of a mask, line by line, as they come into view, and the counts, the
-  // chart and the rules play once on sight. This runs after the libraries whether they loaded or not;
-  // without them the page stays as it is.
+  // Motion, when its libraries arrived. Lenis eases the wheel's scroll,
+  // the display sentences rise out of a mask, line by line, as they come into view, the counts, the chart
+  // and the rules play once on sight, and Fig. 04 turns the museum's lockup into the mark on the jet. This
+  // runs after the libraries whether they loaded or not; without them the page stays as it is.
   // Lenis comes as a module: its script build keeps its parts in global variables (t, i, e, s), and
   // GSAP registers SplitText under the global name e.
   const root = document.documentElement;
-  const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const show = () => root.classList.remove("reveal-pending");
-  const Lenis = calm.matches ? null : (await import("https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.mjs").catch(() => null))?.default;
-  if (calm.matches || !window.gsap || !window.ScrollTrigger) show();
+  const Lenis = (await import("https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.mjs").catch(() => null))?.default;
+  if (!window.gsap || !window.ScrollTrigger) show();
   else {
     gsap.registerPlugin(ScrollTrigger);
-    const undo = [];
 
     if (Lenis) {
       const lenis = new Lenis();
@@ -608,7 +610,6 @@
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(tick);
       gsap.ticker.lagSmoothing(0);
-      undo.push(() => (gsap.ticker.remove(tick), lenis.destroy()));
       // A clicked link to a place on the page is scrolled to by Lenis, to under the topbar. One followed
       // from the keyboard jumps, as the browser does it, so that Tab goes on from where it landed.
       addEventListener("click", (event) => {
@@ -624,12 +625,12 @@
 
     const SPLIT = { lines: { duration: 0.8, stagger: 0.08 }, words: { duration: 0.6, stagger: 0.06 }, chars: { duration: 0.4, stagger: 0.01 } };
     document.fonts.ready.then(() => {
-      if (calm.matches || !root.classList.contains("reveal-pending")) return show(); // too late: everything shows already
+      if (!root.classList.contains("reveal-pending")) return; // too late: everything shows already
       show();
       if (window.SplitText) gsap.registerPlugin(SplitText);
       for (const heading of window.SplitText ? document.querySelectorAll('[data-split="heading"]') : []) {
         const type = heading.dataset.splitReveal || "lines";
-        const split = SplitText.create(heading, {
+        SplitText.create(heading, {
           type: type === "lines" ? "lines" : type === "words" ? "lines, words" : "lines, words, chars",
           mask: "lines",
           autoSplit: true,
@@ -651,11 +652,10 @@
             },
           }),
         });
-        undo.push(() => split.revert());
       }
 
       // What plays once, when it comes into view: each is a paused tween, started on sight, and ended at
-      // once for paper or when less motion is asked for.
+      // once for paper.
       const sight = new Map();
       const watcher = (options) => new IntersectionObserver((entries, self) => {
         for (const entry of entries) if (entry.isIntersecting) { self.unobserve(entry.target); sight.get(entry.target).play(); }
@@ -664,7 +664,6 @@
       const whole = watcher({ threshold: 1 }); // as soon as all of it shows: a count must not stand at 0 in view
       const onSight = (target, tween, by = seen) => { sight.set(target, tween); by.observe(target); };
       const finish = () => { for (const tween of sight.values()) tween.progress(1); };
-      undo.push(finish);
       addEventListener("beforeprint", finish);
 
       // A count climbs to the figure printed in the page, which is put back as it was. A reader hears the figure.
@@ -688,7 +687,7 @@
         head.classList.add("is-drawn");
         onSight(head.querySelector("h2"), gsap.fromTo(head, { "--drawn": "0%" }, { "--drawn": "100%", duration: 1.2, ease: "expo.out", paused: true }));
       }
-      // Fig. 01: the line is drawn from the email to the invoice, and each station arrives as it passes.
+      // Fig. 02: the line is drawn from the email to the invoice, and each station arrives as it passes.
       const track = document.querySelector(".line__track");
       track.classList.add("is-drawn");
       onSight(track, gsap.timeline({ paused: true, onComplete: () => track.classList.remove("is-drawn") })
@@ -696,10 +695,62 @@
         .from(track.children, { autoAlpha: 0, y: 12, duration: 0.6, ease: "expo.out", stagger: 0.09, clearProps: "all" }, 0.05));
     });
 
-    // Less motion asked for while the page is open: the scroll goes back to the browser's and everything stands.
-    calm.addEventListener("change", () => {
-      while (calm.matches && undo.length) undo.pop()();
-    });
+    // Fig. 04: the museum's lockup, then the same mark on the jet. While half of the plate is in view the
+    // lockup stands where the mark sits in the clip's first frame, its word leaves, a cut along the slant of
+    // the 7 uncovers the jet, the camera leaves it, and after a rest it starts again. The clip is fetched
+    // when the plate first comes near; if it cannot play, the plate goes back to its still.
+    {
+      const plate = document.querySelector(".mark__plate");
+      const clip = plate.querySelector("video"), cover = plate.querySelector(".mark__lockup"), svg = cover.firstElementChild, art = svg.firstElementChild;
+      const word = plate.querySelector(".mark__museu"), letters = [...word.children];
+      const button = plate.querySelector(".mark__play");
+      const signed = svg.getAttribute("viewBox");
+      let inView = false, playing = true, phase = "lockup";
+      const run = () => {
+        const on = inView && playing && clip.readyState >= 2;
+        if (phase === "lockup") intro.paused(!on);
+        else if (phase === "landed") outro.paused(!on);
+        else if (on) clip.play();
+        else clip.pause();
+      };
+      const intro = gsap.timeline({ paused: true, onComplete: () => { phase = "flight"; run(); } })
+        .to(letters, { strokeDashoffset: (i, letter) => letter.getTotalLength(), duration: 0.45, ease: "expo.in", stagger: { each: 0.07, from: "end" } }, 1.5)
+        .set(word, { autoAlpha: 0 })
+        .to(cover, { "--cut": 1, duration: 1.1, ease: "expo.inOut" }, "+=0.4");
+      const outro = gsap.timeline({ paused: true, onComplete: () => { clip.currentTime = 0; phase = "lockup"; intro.pause(0); run(); } })
+        .set(cover, { "--cut": 0, autoAlpha: 0 }, 2.4)
+        .set(word, { autoAlpha: 1 }, 2.4)
+        .set(letters, { strokeDashoffset: 0 }, 2.4)
+        .to(cover, { autoAlpha: 1, duration: 0.7, ease: "expo.out" }, 2.4);
+      const near = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting && clip.preload === "none") { clip.preload = "auto"; clip.load(); }
+        inView = entry.intersectionRatio >= 0.5;
+        run();
+      }, { threshold: [0, 0.5] });
+      const still = () => {
+        near.disconnect();
+        intro.kill();
+        outro.kill();
+        clip.pause();
+        gsap.set([cover, word, ...letters], { clearProps: "all" });
+        svg.setAttribute("viewBox", signed);
+        art.removeAttribute("transform");
+        plate.classList.remove("is-live");
+        button.hidden = true;
+      };
+      plate.classList.add("is-live");
+      svg.setAttribute("viewBox", `0 0 ${clip.width} ${clip.height}`); // the drawing takes the clip's frame, and the mark its place in it
+      svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+      art.setAttribute("transform", clip.dataset.markFit);
+      for (const letter of letters) letter.style.strokeDasharray = letter.getTotalLength();
+      clip.addEventListener("loadeddata", run);
+      clip.addEventListener("ended", () => { phase = "landed"; outro.pause(0); run(); });
+      clip.lastElementChild.addEventListener("error", still);
+      button.hidden = false;
+      button.addEventListener("click", () => { playing = !playing; button.textContent = playing ? "Pause" : "Play"; run(); });
+      near.observe(plate.firstElementChild);
+      addEventListener("beforeprint", still);
+    }
   }
 </script>
 </body>

@@ -24,16 +24,10 @@
 @media (max-width: 900px) {
   :root { --margin: 24px; --col-gap: 16px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  :root { --dur-fast: 0s; --dur-slow: 0s; }
-}
 
 /* ---- element defaults */
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--topbar-h); }
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--topbar-h); scroll-behavior: smooth; }
 /* with Lenis running, Lenis scrolls: the browser's own smooth scroll would act a second time.
    The four rules after it are Lenis's own stylesheet (lenis@1.2.3/dist/lenis.css), kept here so that
    the first paint never waits for another server */
@@ -48,7 +42,7 @@ html.lenis, html.lenis body { height: auto; }
 .split-line-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
 @media print { .split-line { transform: none !important; } } /* on paper, also the sentences nobody scrolled to yet */
 /* a rule that is drawn (the page's script sets the class and moves --drawn from 0% to 100%): under a section's
-   title it is painted over its own border, now transparent; Fig. 01's line is uncovered with its stations */
+   title it is painted over its own border, now transparent; Fig. 02's line is uncovered with its stations */
 .ds-section-head.is-drawn { border-bottom-color: transparent; background: linear-gradient(var(--rule), var(--rule)) left bottom / var(--drawn, 100%) var(--border-hair) no-repeat border-box; }
 .line__track.is-drawn { clip-path: inset(-12px calc(100% - var(--drawn, 100%)) -12px -12px); }
 html, body { margin: 0; padding: 0; background: var(--surface-page); color: var(--text-primary); font-family: var(--font-sans); font-feature-settings: "ss01", "cv11"; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
@@ -135,7 +129,7 @@ a:hover { color: var(--accent); }
 .ds-plate__caption { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-6); padding-top: var(--space-3); }
 .ds-plate__caption > :last-child { text-align: right; }
 
-/* ---- the film: one plate bled to the edges of the window, the picture on the twelve columns */
+/* ---- the film, right under the hero: one plate bled to the edges of the window, the picture on the twelve columns */
 .film { margin-top: var(--gap-block); }
 .film__band { background: var(--surface-raised); }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--ink); }
@@ -247,7 +241,7 @@ a:hover { color: var(--accent); }
 .note__state { grid-column: 11 / span 2; justify-self: end; font-family: var(--font-mono); font-size: var(--type-meta); letter-spacing: var(--track-meta-wide); text-transform: uppercase; color: var(--text-muted); }
 .note__state--open { padding: var(--space-1) var(--space-2); color: var(--paper); background: var(--accent); }
 
-/* ---- 04, also made: the film's plate, then one line a project */
+/* ---- 04, also made: one line a project */
 .also { margin-top: var(--gap-block); border-top: var(--border-hair) solid var(--rule); }
 .also__row { align-items: baseline; padding: var(--space-5) 0; border-bottom: var(--border-hair) solid var(--rule-hairline); }
 .also__row h3 { grid-column: 1 / span 3; font-size: var(--type-lead); font-weight: var(--weight-semibold); letter-spacing: var(--track-lead); line-height: 1.15; }
@@ -273,8 +267,7 @@ a:hover { color: var(--accent); }
 .scheme__count { color: var(--text-primary); }
 .scheme__play { min-width: 5ch; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; text-decoration: underline; text-underline-offset: 4px; color: var(--text-primary); cursor: default; transition: var(--transition-color); }
 .scheme__play:hover { color: var(--accent); }
-.scheme__plate { position: relative; padding: var(--space-8) var(--space-6); background: var(--surface-raised); }
-.scheme__plate > i { position: absolute; top: 50%; left: 0; right: 0; height: 0; }
+.scheme__plate { --plate-x: var(--space-6); padding: var(--space-8) var(--plate-x); background: var(--surface-raised); }
 .scheme__svg { display: block; width: 100%; height: auto; font-family: var(--font-sans); --sc-ink: var(--ink); --sc-body: var(--ink-2); --sc-plan: var(--accent); --sc-plan-text: var(--accent-2); --sc-lbl: var(--mute); }
 .scheme__svg--narrow { display: none; max-width: 420px; margin: 0 auto; }
 .sc-frame { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
@@ -320,6 +313,17 @@ a:hover { color: var(--accent); }
 .scheme.is-live .scheme__step.is-on::before { background: var(--accent); }
 .scheme.is-live .scheme__step.is-on .numeral { color: var(--accent-2); }
 
+/* the words of the step being played, under the drawing; they hold to the window's bottom edge while the
+   plate is taller than what shows of it. All seven share one cell, so the plate keeps its height */
+.scheme__now { position: sticky; bottom: 0; display: grid; margin: var(--space-6) calc(-1 * var(--plate-x)) calc(-1 * var(--space-8)); padding: var(--space-4) var(--plate-x); border-top: var(--border-hair) solid var(--rule); background: var(--surface-raised); }
+.scheme__now p { grid-area: 1 / 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-6); visibility: hidden; opacity: 0; }
+.scheme__now p.is-on { visibility: visible; opacity: 1; transition: opacity var(--dur-slow) var(--ease); }
+.scheme__now .numeral { font-family: var(--font-mono); font-size: var(--type-meta); letter-spacing: var(--track-meta-wide); color: var(--accent-2); }
+.scheme__now b { font-size: var(--type-body-l); font-weight: var(--weight-semibold); letter-spacing: var(--track-lead); line-height: 1.2; }
+.scheme__now p > span:last-child { flex: 1 1 32ch; font-size: var(--type-body); letter-spacing: var(--track-body); line-height: var(--leading-body); color: var(--text-body); }
+.scheme__now code { font-family: var(--font-mono); font-size: 0.86em; letter-spacing: 0; }
+@media print { .scheme__now { display: none; } }
+
 .scheme__legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-12); margin-top: var(--space-8); padding-top: var(--space-3); border-top: var(--border-hair) solid var(--rule-hairline); }
 .scheme__key { display: inline-block; width: 20px; height: 10px; margin-right: var(--space-2); border: var(--border-hair) solid var(--ink); background: var(--paper); }
 .scheme__key--plan { border: var(--border-hair) dashed var(--accent); }
@@ -328,8 +332,18 @@ a:hover { color: var(--accent); }
 /* ---- the logo: a plate on seven columns, an empty column, the text on four */
 .mark { margin-top: var(--space-18); align-items: end; }
 .mark__plate { grid-column: 1 / span 7; }
-.mark__plate .ds-plate__ground { display: grid; place-items: center; aspect-ratio: 3 / 2; }
-.mark__plate img { display: block; width: 58%; height: auto; }
+/* Fig. 04. At rest: a still of the jet, signed with the museum's lockup. Playing (.is-live, set by the page's
+   script): the lockup fills the plate, its mark where the mark sits in the clip's first frame; its word leaves,
+   and a cut along the slant of the 7 (--cut, 0 to 1) uncovers the jet */
+.mark__plate .ds-plate__ground { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); }
+.mark__still, .mark__flight { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mark__flight, .mark__plate.is-live .mark__still { display: none; }
+.mark__plate.is-live .mark__flight { display: block; }
+.mark__lockup { position: absolute; left: 5%; bottom: 8%; width: 22%; }
+.mark__svg { display: block; width: 100%; height: auto; }
+.mark__plate.is-live .mark__lockup { inset: 0; width: auto; background: var(--ink); clip-path: polygon(calc(var(--cut, 0) * 126.35%) 0, 100% 0, 100% 100%, calc(var(--cut, 0) * 126.35% - 26.35%) 100%); }
+.mark__plate.is-live .mark__svg { height: 100%; }
+.mark__play { margin-left: var(--space-4); }
 .mark__text { grid-column: 9 / span 4; padding-bottom: calc(var(--type-meta-s) * var(--leading-meta) + var(--space-3)); }
 .mark__lead { font-size: var(--type-lead-s); font-weight: var(--weight-medium); letter-spacing: var(--track-lead); line-height: var(--leading-lead); }
 .mark__text p + p { margin-top: var(--space-6); max-width: 56ch; font-size: var(--type-body); letter-spacing: var(--track-body); line-height: var(--leading-body); color: var(--text-body); }
@@ -470,12 +484,13 @@ a:hover { color: var(--accent); }
   .scheme { align-items: start; }
   .scheme__svg--wide { display: none; }
   .scheme__svg--narrow { display: block; }
-  .scheme__plate { grid-column: 1 / span 6; padding: var(--space-8) var(--space-4); }
+  .scheme__plate { grid-column: 1 / span 6; --plate-x: var(--space-4); }
+  .scheme__now p > span:last-child { flex-basis: 100%; }
   .scheme__steps { grid-column: 7 / -1; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-6); margin-top: var(--space-8); }
 }
 @media (max-width: 760px) {
   .scheme { margin-top: var(--space-12); }
-  .scheme__plate { grid-column: 1 / -1; margin: 0 calc(-1 * var(--margin)); padding: var(--space-8) var(--margin); }
+  .scheme__plate { grid-column: 1 / -1; margin: 0 calc(-1 * var(--margin)); --plate-x: var(--margin); }
   .scheme__steps { grid-column: 1 / -1; margin-top: var(--space-9); }
   .scheme + .plan { margin-top: var(--space-12); }
 }
