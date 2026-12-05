@@ -46,7 +46,7 @@ const BANDS: Band[] = [
   {
     no: "03",
     name: "Hermes",
-    does: "A private messenger for her own bots",
+    does: "A private messenger for my own agents",
     word: "Android",
     bearing: 0.012,
     tone: INKED,

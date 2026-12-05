@@ -133,7 +133,7 @@ export const Hermes = () => {
 
         {/* the facts, on the axis */}
         <div style={at(col(6), AXIS, span(6))}>
-          <SheetRow first from={FACTS + 4} item="Talks to" value={<span style={{ color: MID }}>Her own bots, one at a time or in group rooms</span>} labelWidth={span(1) + GUT} />
+          <SheetRow first from={FACTS + 4} item="Talks to" value={<span style={{ color: MID }}>My own agents, one at a time or in group rooms</span>} labelWidth={span(1) + GUT} />
           <SheetRow from={FACTS + 10} item="Stack" value={<span style={{ color: MID }}>Kotlin, Jetpack Compose without Material, WebRTC for live voice</span>} labelWidth={span(1) + GUT} />
           <SheetRow from={BUILT} item="Built" value={`${Math.round(COMMITS * t(BUILT, BUILT + 26, outExpo))} commits across ${DAYS} days, ${TESTS} unit tests, ${KOTLIN.toLocaleString("en-US")} lines of Kotlin`} labelWidth={span(1) + GUT} hot />
         </div>
