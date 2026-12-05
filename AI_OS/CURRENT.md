@@ -12,11 +12,20 @@ login. On 2026-12-05 Maria asked for her Claude Design system "Anatomy of Less" 
 the public, make the repo public, publish the profile README, send the application
 (https://grok.com/builders?apply=true: GitHub profile and "Links to your work").
 
+Page V2 (branch `claude/page-v2`, not merged, not production): on 2026-12-05 Maria said in her
+content thread "I would start by enhancing the site content, maybe do a V2 with the restructure.
+Video only when we are satisfied." V2 keeps the design system and changes structure and copy: one
+claim in the hero ("A print factory runs on software I built."), then 01 the factory as one line
+(Email Ops, Quote engine, Desk, App V2), 02 how it is built, 03 field notes, 04 also made (the
+film's player moved here), 05 next with Grok. V1 stays on `main` and in production so she can
+compare. The film, the score and `cut.json` are untouched until she is satisfied with the page.
+
 ## Active Branch / Deployment / Workspace
 
 - Repo: GitHub `Imacx-maria/maria-showcase`, private until launch
 - The film: `video/out/film-v4.mp4` (local, git-ignored): the second pass with the jet's corrected frames (main gear fixed, painted figure kept). The page is deployed from it. Render: `npx remotion render src/index.ts Film out/film.mp4` in `video/`
 - The page: https://maria-showcase-opal.vercel.app, Vercel project `maria-showcase`, team `maria-martins-projects`. Every deployment asks for a Vercel login (`ssoProtection: all`) until Maria opens it: Project Settings, Deployment Protection, Vercel Authentication off
+- Page V2, preview only: https://maria-showcase-ib27wsavd-maria-martins-projects.vercel.app (behind the same Vercel login). Made with `npx vercel deploy --yes` (no `--prod`) from a copy of `site/` on the branch. A new preview gets a new address
 - Deploying the page: from a box where the Vercel CLI is logged in to that team. `bash video/scripts/site-media.sh out/film.mp4` builds `site/media/film.mp4` (git-ignored) and the poster; then `npx vercel deploy --prod --yes --scope maria-martins-projects` in `site/`
 - Jet: model and closing shot under `3d/jet/` (`3d/jet/README.md`), built in its own thread on `claude/jet-model`; frames land in `3d/jet/frames/` (git-ignored), and `bash video/scripts/jet-frames.sh` turns them into the film's footage
 
@@ -110,8 +119,12 @@ object `figure`. It is on screen, small, until the camera passes it at about 6 s
 
 ## Next Safe Action
 
-Maria opens the page (logged in to Vercel) and says what to change in its new system. Then the
-film moves to the same system ("Anatomy of Less"), which she asked for after the page. She also
+Maria compares V1 (production) with V2 (the preview above) and says which goes on, and what to
+change. Hers to decide in V2: the line "I am not a developer by trade."; whether the 12 people
+count her; whether field note 01 names Grok Bot; the film moved down to "Also made". If V2 wins,
+`claude/page-v2` goes through review and a pull request like any change. The film is recut and
+moved to "Anatomy of Less" only after the page is settled. Every V2 figure and the command that
+counted it: `video/scripts/demo/local/page-v2-facts.md` (local, git-ignored). She also
 watches `video/out/film-v4.mp4`. Launch, in order, when she is happy, each step only after the one before it is done: the
 history decision above, carried out and checked as written there (deciding is not enough);
 Vercel Authentication off; repo public
