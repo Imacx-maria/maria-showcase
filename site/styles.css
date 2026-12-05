@@ -44,9 +44,13 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
 /* a sentence that will rise into view waits hidden (the class is set and lifted by the page's scripts);
    a line's mask is deepened by what its descenders need, and gives the same back, so nothing is cut or moved */
-.reveal-pending [data-split="heading"] { visibility: hidden; }
+.reveal-pending [data-split="heading"], .reveal-pending [data-count] { visibility: hidden; }
 .split-line-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
 @media print { .split-line { transform: none !important; } } /* on paper, also the sentences nobody scrolled to yet */
+/* a rule that is drawn (the page's script sets the class and moves --drawn from 0% to 100%): under a section's
+   title it is painted over its own border, now transparent; Fig. 01's line is uncovered with its stations */
+.ds-section-head.is-drawn { border-bottom-color: transparent; background: linear-gradient(var(--rule), var(--rule)) left bottom / var(--drawn, 100%) var(--border-hair) no-repeat border-box; }
+.line__track.is-drawn { clip-path: inset(-12px calc(100% - var(--drawn, 100%)) -12px -12px); }
 html, body { margin: 0; padding: 0; background: var(--surface-page); color: var(--text-primary); font-family: var(--font-sans); font-feature-settings: "ss01", "cv11"; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 h1, h2, h3, p, dl, dd, figure { margin: 0; }
 a { color: var(--text-primary); text-decoration: none; transition: var(--transition-color); }
@@ -222,7 +226,7 @@ a:hover { color: var(--accent); }
 .chart__label .ds-meta { max-width: 34ch; padding-bottom: calc(var(--type-meta-s) * var(--leading-meta) * 2 + var(--space-5)); }
 .chart { grid-column: 6 / span 7; margin-top: var(--space-24); }
 .chart__plot { display: flex; align-items: flex-end; height: 240px; border-bottom: var(--border-hair) solid var(--rule); }
-.chart__plot i { flex: 1; height: calc(var(--v) * 100%); min-height: 0; background: var(--ink); background-clip: padding-box; border-right: 4px solid transparent; }
+.chart__plot i { flex: 1; height: calc(var(--v) * 100%); min-height: 0; background: var(--ink); background-clip: padding-box; border-right: 4px solid transparent; transform-origin: 50% 100%; }
 .chart__plot i:not([style*="--v:0.0000"]) { min-height: 1px; }
 .chart__plot i.is-streak { background-color: var(--accent); }
 .chart__months { display: flex; padding-top: var(--space-2); font-family: var(--font-mono); font-size: var(--type-meta-s); letter-spacing: var(--track-meta-wide); line-height: var(--leading-meta); color: var(--text-muted); }
@@ -296,9 +300,9 @@ a:hover { color: var(--accent); }
 .scheme.is-live .is-on { --sc-lbl: var(--ink); }
 .scheme.is-live[data-step="6"] .sc-word, .scheme.is-live[data-step="7"] .sc-word { fill: var(--ink); }
 .scheme.is-live[data-step="6"] .sc-sq--unread:first-child, .scheme.is-live[data-step="7"] .sc-sq--unread:first-child { fill: none; stroke: var(--mute); }
-.scheme.is-moving[data-step="1"] .sc-sq--unread { animation: sc-arrive 0.25s both; animation-delay: calc(var(--i) * 110ms); }
-.scheme.is-moving[data-step="6"] .sc-word { animation: sc-word 0.2s both; animation-delay: calc(700ms + var(--w) * 700ms); }
-.scheme.is-moving[data-step="6"] .sc-sq--unread:first-child { animation: sc-done 0.2s both; animation-delay: 2300ms; }
+.scheme.is-moving[data-step="1"] .sc-sq--unread { animation: sc-arrive 0.25s both; animation-delay: calc(var(--i) * 50ms); }
+.scheme.is-moving[data-step="6"] .sc-word { animation: sc-word 0.2s both; animation-delay: calc(250ms + var(--w) * 350ms); }
+.scheme.is-moving[data-step="6"] .sc-sq--unread:first-child { animation: sc-done 0.2s both; animation-delay: 1200ms; }
 @keyframes sc-arrive { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sc-word { from { fill: var(--mute); } to { fill: var(--ink); } }
 @keyframes sc-done { from { fill: var(--ink); stroke: var(--ink); } to { fill: none; stroke: var(--mute); } }
@@ -385,6 +389,7 @@ a:hover { color: var(--accent); }
   .line { margin-top: var(--space-12); }
   .line__track { border-top: 0; border-left: var(--border-hair) solid var(--rule); row-gap: var(--space-6); padding-bottom: var(--space-4); }
   .line__track::after { right: auto; left: -5.5px; top: auto; bottom: 0; transform: rotate(135deg); }
+  .line__track.is-drawn { clip-path: inset(-12px -12px calc(100% - var(--drawn, 100%)) -12px); }
   .line__track li { grid-column: 1 / -1; display: grid; grid-template-columns: 5ch 1fr; column-gap: var(--space-3); row-gap: 0; align-items: baseline; padding: 0 0 0 var(--space-6); }
   .line__track li::before { left: -6px; top: 4px; }
   .line__track b { font-size: var(--type-lead-s); }

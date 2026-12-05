@@ -19,8 +19,9 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.mjs">
 <script>
-  // The sentences that rise into view wait hidden for their libraries: only with JavaScript, only when
-  // motion is welcome, and for three seconds at most. After that they show as they are and stay still.
+  // The sentences that rise into view and the figures that count wait hidden for their libraries: only
+  // with JavaScript, only when motion is welcome, and for three seconds at most. After that they show as
+  // they are and stay still.
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.documentElement.classList.add("reveal-pending");
     setTimeout(() => document.documentElement.classList.remove("reveal-pending"), 3000);
@@ -52,9 +53,9 @@
     <h1 class="hero__name">Maria<br>Martins</h1>
     <dl class="ds-stats ds-stats--rows hero__stats">
       <div><dt>In daily use since</dt><dd class="numeral">13 July 2026</dd></div>
-      <div><dt>People at the factory</dt><dd class="numeral">39</dd></div>
-      <div><dt>People who enter the work</dt><dd class="numeral">12</dd></div>
-      <div><dt>Actions they logged</dt><dd class="numeral">53,642</dd></div>
+      <div><dt>People at the factory</dt><dd class="numeral" data-count>39</dd></div>
+      <div><dt>People who enter the work</dt><dd class="numeral" data-count>12</dd></div>
+      <div><dt>Actions they logged</dt><dd class="numeral" data-count>53,642</dd></div>
     </dl>
     <div class="hero__text">
       <p class="hero__claim" data-split="heading">A print factory runs on software I built.</p>
@@ -63,7 +64,6 @@
     <div class="hero__actions">
       <a class="ds-btn ds-btn--solid" href="#sect-01"><span>See the factory</span><span class="arrow">→</span></a>
       <a class="ds-btn ds-btn--outline" href="#film"><span>Watch the film</span><span class="arrow">→</span></a>
-      <a class="ds-btn ds-btn--outline" href="https://github.com/Imacx-maria/maria-showcase"><span>Read the source</span><span class="arrow">→</span></a>
     </div>
   </div>
 
@@ -119,10 +119,10 @@
           <p>I built it in the two weeks I covered a colleague's desk. My colleague uses it now.</p>
         </div>
         <dl class="ds-sheet">
-          <div><dt>Messages a day, in and out</dt><dd class="numeral" data-fact="mail-day">118</dd></div>
-          <div><dt>Actions executed on approval</dt><dd class="numeral">326</dd></div>
-          <div><dt>Rules learned from corrections</dt><dd class="numeral" data-fact="rules">33</dd></div>
-          <div><dt>Unit tests</dt><dd class="numeral">983</dd></div>
+          <div><dt>Messages a day, in and out</dt><dd class="numeral" data-count data-fact="mail-day">118</dd></div>
+          <div><dt>Actions executed on approval</dt><dd class="numeral" data-count>326</dd></div>
+          <div><dt>Rules learned from corrections</dt><dd class="numeral" data-count data-fact="rules">33</dd></div>
+          <div><dt>Unit tests</dt><dd class="numeral" data-count>983</dd></div>
         </dl>
         <svg class="ds-mark" viewBox="0 0 100 100" aria-hidden="true"><path class="i" stroke-width="0.6" d="M2 60V90M6.17 80V90M10.34 70V90M14.51 80V90M18.68 60V90M22.85 80V90M27.02 70V90M31.19 80V90M35.36 60V90M39.53 80V90M43.7 70V90M47.87 80V90M56.21 80V90M60.38 70V90M64.55 80V90M68.72 60V90M72.89 80V90M77.06 70V90M81.23 80V90M85.4 60V90M89.57 80V90M93.74 70V90M97.91 80V90"/><line class="a" x1="52.04" y1="60" x2="52.04" y2="90" stroke-width="1.4"/><line class="i" x1="0" y1="90" x2="100" y2="90" stroke-width="0.4"/></svg>
       </div>
@@ -140,9 +140,9 @@
           <p>It reads what the client wrote and the files they sent, works out how the thing is physically built, and prices every layer from live data. When a material or a price is missing, it asks. It never invents one.</p>
         </div>
         <dl class="ds-sheet">
-          <div><dt>Quotes made with it</dt><dd class="numeral">90</dd></div>
-          <div><dt>Versions of those quotes</dt><dd class="numeral">175</dd></div>
-          <div><dt>Commits since 21 August</dt><dd class="numeral">349</dd></div>
+          <div><dt>Quotes made with it</dt><dd class="numeral" data-count>90</dd></div>
+          <div><dt>Versions of those quotes</dt><dd class="numeral" data-count>175</dd></div>
+          <div><dt>Commits since 21 August</dt><dd class="numeral" data-count>349</dd></div>
         </dl>
         <svg class="ds-mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="if" x="10" y="10" width="80" height="6"/><rect class="if" x="10" y="20" width="73" height="6"/><rect class="af" x="10" y="30" width="66" height="6"/><rect class="if" x="10" y="40" width="59" height="6"/><rect class="if" x="10" y="50" width="52" height="6"/><rect class="if" x="10" y="60" width="45" height="6"/><rect class="if" x="10" y="70" width="38" height="6"/><rect class="if" x="10" y="80" width="31" height="6"/></svg>
       </div>
@@ -160,10 +160,10 @@
           <p>The sales desk. An email request becomes a task, then a quote. It works with no connection, on a local database, and syncs when the connection is back.</p>
         </div>
         <dl class="ds-sheet">
-          <div><dt>Tasks</dt><dd class="numeral">191</dd></div>
-          <div><dt>Tasks tied to the email they came from</dt><dd class="numeral">185</dd></div>
-          <div><dt>Rust commands behind the interface</dt><dd class="numeral">232</dd></div>
-          <div><dt>Commits since August</dt><dd class="numeral">949</dd></div>
+          <div><dt>Tasks</dt><dd class="numeral" data-count>191</dd></div>
+          <div><dt>Tasks tied to the email they came from</dt><dd class="numeral" data-count>185</dd></div>
+          <div><dt>Rust commands behind the interface</dt><dd class="numeral" data-count>232</dd></div>
+          <div><dt>Commits since August</dt><dd class="numeral" data-count>949</dd></div>
         </dl>
         <svg class="ds-mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="if" x="20" y="10" width="60" height="14"/><rect class="if" x="20" y="28" width="60" height="14"/><rect class="af" x="20" y="46" width="60" height="14"/><rect class="if" x="20" y="64" width="60" height="14"/><rect class="if" x="20" y="82" width="60" height="6"/></svg>
       </div>
@@ -183,11 +183,11 @@
         </div>
         <dl class="ds-sheet">
           <div><dt>People entering work each month</dt><dd class="numeral">8 to 11</dd></div>
-          <div><dt>Days with work logged in it</dt><dd class="numeral">110</dd></div>
+          <div><dt>Days with work logged in it</dt><dd class="numeral" data-count>110</dd></div>
           <div><dt>First commit</dt><dd class="numeral">11 June 2026</dd></div>
-          <div><dt>Row-level-security policies</dt><dd class="numeral">235</dd></div>
-          <div><dt>Unit tests</dt><dd class="numeral">3,663</dd></div>
-          <div><dt>End-to-end tests</dt><dd class="numeral">149</dd></div>
+          <div><dt>Row-level-security policies</dt><dd class="numeral" data-count>235</dd></div>
+          <div><dt>Unit tests</dt><dd class="numeral" data-count>3,663</dd></div>
+          <div><dt>End-to-end tests</dt><dd class="numeral" data-count>149</dd></div>
         </dl>
         <svg class="ds-mark" viewBox="0 0 100 100" aria-hidden="true"><line class="i" x1="18" y1="8" x2="18" y2="92" stroke-width="1"/><line class="i" x1="50" y1="8" x2="50" y2="92" stroke-width="1"/><line class="i" x1="82" y1="8" x2="82" y2="92" stroke-width="1"/><rect class="if" x="18" y="24" width="32" height="2.5"/><rect class="if" x="50" y="42" width="32" height="2.5"/><rect class="if" x="18" y="60" width="64" height="2.5"/><rect class="if" x="50" y="78" width="32" height="2.5"/><rect class="af" x="54" y="29" width="24" height="10"/></svg>
       </div>
@@ -215,10 +215,10 @@
     </div>
 
     <div class="ds-row figures">
-      <div class="figure"><b class="numeral">4</b><span class="ds-meta ds-meta--ink">Computers</span><p>On one private network, with a phone and a tablet as clients.</p></div>
-      <div class="figure"><b class="numeral">12</b><span class="ds-meta ds-meta--ink">Scheduled jobs</span><p>On one hub that is always on.</p></div>
-      <div class="figure"><b class="numeral">2</b><span class="ds-meta ds-meta--ink">Build machines</span><p>My own. Pull requests are checked on them.</p></div>
-      <div class="figure"><b class="numeral" data-fact="total">7,039</b><span class="ds-meta ds-meta--ink">Contributions on GitHub</span><p>In 2026, on <span class="numeral" data-fact="active">184</span> days of <span class="numeral" data-fact="days">338</span>.</p></div>
+      <div class="figure"><b class="numeral" data-count>4</b><span class="ds-meta ds-meta--ink">Computers</span><p>On one private network, with a phone and a tablet as clients.</p></div>
+      <div class="figure"><b class="numeral" data-count>12</b><span class="ds-meta ds-meta--ink">Scheduled jobs</span><p>On one hub that is always on.</p></div>
+      <div class="figure"><b class="numeral" data-count>2</b><span class="ds-meta ds-meta--ink">Build machines</span><p>My own. Pull requests are checked on them.</p></div>
+      <div class="figure"><b class="numeral" data-count data-fact="total">7,039</b><span class="ds-meta ds-meta--ink">Contributions on GitHub</span><p>In 2026, on <span class="numeral" data-fact="active">184</span> days of <span class="numeral" data-fact="days">338</span>.</p></div>
     </div>
 
     <div class="ds-row">
@@ -481,10 +481,10 @@
       { on: ["read", "read-rebuild", "rebuild", "app", "appv2"], route: ["read-rebuild", "app"] },
       { on: ["rebuild", "rebuild-propose", "propose", "propose-grok", "grok", "grok-maria", "maria"], route: ["rebuild-propose", "propose-grok", "grok-maria"] },
       { on: ["maria", "maria-grok", "grok", "grok-propose", "propose", "propose-ticket", "ticket"], route: ["maria-grok", "grok-propose", "propose-ticket"] },
-      { on: ["ticket", "ticket-mail", "mailbox"], route: ["ticket-mail"], min: 3600 },
+      { on: ["ticket", "ticket-mail", "mailbox"], route: ["ticket-mail"], min: 1500 },
       { on: ["ticket", "ticket-quote", "quote", "quote-desk", "desk"], route: ["ticket-quote", "quote-desk"] },
     ];
-    const MIN = 3300, HOLD = 1900, SPEED = 0.24; // a step lasts at least MIN ms, then rests HOLD ms; the square moves SPEED units a ms
+    const MIN = 1350, HOLD = 750, SPEED = 0.5; // a step lasts at least MIN ms, then rests HOLD ms; the square moves SPEED units a ms. A round: about 15 s
     const pad = (n) => String(n).padStart(2, "0");
     let step = 1, playing = !calm.matches, visible = false, timer = 0, raf = 0;
 
@@ -498,7 +498,7 @@
       const svg = drawings.find((drawing) => drawing.getClientRects().length); // the drawing this width shows
       const token = svg.querySelector(".sc-token");
       const legs = route.map((id) => { const path = svg.querySelector(`[data-edge="${id}"]`); return { path, length: path.getTotalLength() }; });
-      const times = legs.map((leg) => Math.max(420, leg.length / SPEED));
+      const times = legs.map((leg) => Math.max(240, leg.length / SPEED));
       const total = times.reduce((a, b) => a + b, 0);
       const start = performance.now();
       const frame = (now) => {
@@ -588,8 +588,9 @@
 </script>
 <script type="module">
   // Motion, when its libraries arrived and less motion was not asked for. Lenis eases the wheel's scroll,
-  // and the display sentences rise out of a mask, line by line, as they come into view. This runs after
-  // the libraries whether they loaded or not; without them the page stays as it is.
+  // the display sentences rise out of a mask, line by line, as they come into view, and the counts, the
+  // chart and the rules play once on sight. This runs after the libraries whether they loaded or not;
+  // without them the page stays as it is.
   // Lenis comes as a module: its script build keeps its parts in global variables (t, i, e, s), and
   // GSAP registers SplitText under the global name e.
   const root = document.documentElement;
@@ -622,12 +623,11 @@
     }
 
     const SPLIT = { lines: { duration: 0.8, stagger: 0.08 }, words: { duration: 0.6, stagger: 0.06 }, chars: { duration: 0.4, stagger: 0.01 } };
-    if (!window.SplitText) show();
-    else document.fonts.ready.then(() => {
-      if (calm.matches || !root.classList.contains("reveal-pending")) return show(); // too late: they show already
-      gsap.registerPlugin(SplitText);
+    document.fonts.ready.then(() => {
+      if (calm.matches || !root.classList.contains("reveal-pending")) return show(); // too late: everything shows already
       show();
-      for (const heading of document.querySelectorAll('[data-split="heading"]')) {
+      if (window.SplitText) gsap.registerPlugin(SplitText);
+      for (const heading of window.SplitText ? document.querySelectorAll('[data-split="heading"]') : []) {
         const type = heading.dataset.splitReveal || "lines";
         const split = SplitText.create(heading, {
           type: type === "lines" ? "lines" : type === "words" ? "lines, words" : "lines, words, chars",
@@ -653,9 +653,50 @@
         });
         undo.push(() => split.revert());
       }
+
+      // What plays once, when it comes into view: each is a paused tween, started on sight, and ended at
+      // once for paper or when less motion is asked for.
+      const sight = new Map();
+      const watcher = (options) => new IntersectionObserver((entries, self) => {
+        for (const entry of entries) if (entry.isIntersecting) { self.unobserve(entry.target); sight.get(entry.target).play(); }
+      }, options);
+      const seen = watcher({ rootMargin: "0px 0px -20% 0px" }); // a fifth of the way up the window
+      const whole = watcher({ threshold: 1 }); // as soon as all of it shows: a count must not stand at 0 in view
+      const onSight = (target, tween, by = seen) => { sight.set(target, tween); by.observe(target); };
+      const finish = () => { for (const tween of sight.values()) tween.progress(1); };
+      undo.push(finish);
+      addEventListener("beforeprint", finish);
+
+      // A count climbs to the figure printed in the page, which is put back as it was. A reader hears the figure.
+      for (const figure of document.querySelectorAll("[data-count]")) {
+        const printed = figure.textContent, at = { n: 0 };
+        figure.innerHTML = `<span aria-hidden="true">0</span><span class="ds-sr">${printed}</span>`;
+        onSight(figure, gsap.to(at, {
+          n: Number(printed.replace(/,/g, "")), duration: 1.4, ease: "expo.out", paused: true,
+          onUpdate: () => { if (figure.childElementCount) figure.firstChild.textContent = Math.round(at.n).toLocaleString("en-US"); },
+          onComplete: () => { figure.textContent = printed; },
+        }), whole);
+      }
+      // The year's bars grow from the baseline, January first. They are animated by the browser, not by
+      // GSAP, which rewrites a bar's style attribute: the stylesheet tells an empty week by that attribute.
+      const plot = document.querySelector(".chart__plot");
+      const bars = [...plot.children].map((bar, i) => bar.animate({ transform: ["scaleY(0)", "none"] }, { duration: 900, delay: i * 12, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" }));
+      for (const bar of bars) bar.pause();
+      onSight(plot, { play: () => bars.forEach((bar) => bar.play()), progress: () => bars.forEach((bar) => bar.finish()) });
+      // The rule under a section's title is drawn from the left as the title rises.
+      for (const head of document.querySelectorAll(".ds-section-head")) {
+        head.classList.add("is-drawn");
+        onSight(head.querySelector("h2"), gsap.fromTo(head, { "--drawn": "0%" }, { "--drawn": "100%", duration: 1.2, ease: "expo.out", paused: true }));
+      }
+      // Fig. 01: the line is drawn from the email to the invoice, and each station arrives as it passes.
+      const track = document.querySelector(".line__track");
+      track.classList.add("is-drawn");
+      onSight(track, gsap.timeline({ paused: true, onComplete: () => track.classList.remove("is-drawn") })
+        .fromTo(track, { "--drawn": "0%" }, { "--drawn": "100%", duration: 1.4, ease: "expo.out" })
+        .from(track.children, { autoAlpha: 0, y: 12, duration: 0.6, ease: "expo.out", stagger: 0.09, clearProps: "all" }, 0.05));
     });
 
-    // Less motion asked for while the page is open: the scroll goes back to the browser's and the sentences stand.
+    // Less motion asked for while the page is open: the scroll goes back to the browser's and everything stands.
     calm.addEventListener("change", () => {
       while (calm.matches && undo.length) undo.pop()();
     });
