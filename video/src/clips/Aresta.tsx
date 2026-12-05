@@ -2,7 +2,7 @@ import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
 import { PAGES, pageOf } from "../film/pages";
 import { COL, GUT, Ground, HEAD_RULE, M, Rise, RunningHead, SheetRow, ToneProvider, at, clamp, col, fig, inOut, span, useT, type Tone, TIGHT } from "../swiss/system";
-import { F, H, PAPER, W } from "../theme";
+import { ARCHIVO, F, H, PAPER, W } from "../theme";
 import git from "./aresta/commits.json";
 import repo from "./aresta/repo.json";
 import store from "./aresta/store.json";
@@ -52,7 +52,7 @@ const BAR_W = (COL - GUT) / 2;
 const dayX = (i: number) => col(0) + i * HALF;
 const TOP = 330; // the top of the tallest bar and of the figure
 const FLOOR = 540; // the chart's baseline
-const FIG = 212;
+const FIG = ARCHIVO ? 212 : 180; // Inter Tight's numerals stand taller in the em than Archivo's
 
 // ---- timing, in frames: cuts on beats and half beats
 const T = {
@@ -139,7 +139,7 @@ export const Aresta = () => {
             <div style={{ ...fig(FIG, -0.02), whiteSpace: "nowrap" }}>{fmt(total)}</div>
           </Rise>
         )}
-        <div style={{ ...at(col(9), TOP + Math.round(FIG * 0.7) + 14), font: `700 34px/1 ${F.display}`, letterSpacing: "-0.025em", whiteSpace: "nowrap", opacity: t(T.lower[1], T.lower[1] + 18) }}>
+        <div style={{ ...(ARCHIVO ? at(col(9), TOP + Math.round(FIG * 0.7) + 14) : { position: "absolute" as const, right: M, top: TOP + Math.round(FIG * 0.7) + 36 }), font: `700 34px/1 ${F.display}`, letterSpacing: "-0.025em", whiteSpace: "nowrap", opacity: t(T.lower[1], T.lower[1] + 18) }}>
           commits<span style={{ color: TONE.accent }}>/</span> {WORDS[DAYS.length]} days
         </div>
         <div style={{ ...at(col(0), FLOOR, span(12)), height: 1, background: TONE.text, transformOrigin: "left", transform: `scaleX(${t(T.lower[0], T.lower[0] + 24)})` }} />

@@ -25,6 +25,8 @@ const TONE: Tone = PAPER;
 const COMMITS = 949; // git rev-list --count HEAD
 const COMMANDS_IN_RUST = 232; // entries of tauri::generate_handler! in src-tauri/src/lib.rs
 const TABLES = 67; // the 40 migrations applied to an empty SQLite database
+// the quote engine ships inside the Desk: the page's three figures for it (site/index.html, 1.2)
+const ENGINE = { quotes: 90, versions: 175, commits: 349 };
 
 // ---- the three commands: what is typed, what the app opens, and its name in the running head
 const COMMANDS = [
@@ -44,7 +46,7 @@ const LINES = [enterAt(2), enterAt(2) + 9, enterAt(2) + 18, enterAt(2) + 27];
 const TOP = HEAD_RULE + 1; // the screen starts under the head rule
 const AXIS = 639; // and is cut here; the keyboard's half of the page is below
 const BASE = 1016; // the baseline the letters and the sheet share
-const ROW = 46; // a line of the sheet
+const ROW = 44; // a line of the sheet
 const LETTER = 460;
 const TRACKING = -0.025; // at the default the leg of the k stands on the i
 /** How far a letter's ink starts from its box, in em: the first letter of a word is set on the margin. */
@@ -142,10 +144,14 @@ export const DeskFilm = () => {
         <Rise from={7} style={at(col(8), AXIS + 30 + 60)}>
           <div style={statement}>Windows and Linux</div>
         </Rise>
-        <div style={{ ...at(col(8), AXIS + 168, span(4)), font: `400 21px/1.38 ${F.display}`, color: TONE.mute, whiteSpace: "nowrap", opacity: t(12, 30) }}>
+        <div style={{ ...at(col(8), AXIS + 162, span(4)), font: `400 21px/1.32 ${F.display}`, color: TONE.mute, whiteSpace: "nowrap", opacity: t(12, 30) }}>
           Tauri 2, <b style={strong}>Rust</b>, <b style={strong}>SQLite on the machine</b>: it quotes offline.
           <br />
           {COMMANDS_IN_RUST} Rust commands, {TABLES} tables, {COMMITS} commits since August.
+          <br />
+          <span style={{ opacity: t(enterAt(2) + 4, enterAt(2) + 22) }}>
+            <b style={strong}>Quote engine</b>: {ENGINE.quotes} quotes, {ENGINE.versions} versions, {ENGINE.commits} commits.
+          </span>
         </div>
         <div style={at(col(8), BASE - 3 * ROW, span(4))}>
           {COMMANDS.map((c, i) => {

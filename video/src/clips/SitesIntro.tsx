@@ -1,7 +1,7 @@
 import { interpolate, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
 import { pageOf } from "../film/pages";
-import { GUT, HEAD_RULE, ToneProvider, at, clamp, col, fig, inOut, outExpo, span, useT, type Tone, TIGHT } from "../swiss/system";
+import { GUT, HEAD_RULE, ToneProvider, at, clamp, col, fig, inOut, label, outExpo, span, useT, type Tone, TIGHT } from "../swiss/system";
 import { F, H, INKED, PAPER, W } from "../theme";
 
 // The opener of the sites. Four follow: one website and three shops. Where the apps' opener
@@ -74,10 +74,10 @@ const Head = ({ tone }: { tone: Tone }) => {
   const t = useT();
   return (
     <>
-      <div style={{ ...at(col(0), 38, span(12)), display: "grid", gridTemplateColumns: "repeat(4, 1fr)", columnGap: GUT, font: `400 19px/1 ${F.display}`, color: tone.text, opacity: t(2, 16) }}>
+      <div style={{ ...at(col(0), 38, span(12)), display: "grid", gridTemplateColumns: "repeat(4, 1fr)", columnGap: GUT, font: `400 22px/1 ${F.display}`, color: tone.text, opacity: t(2, 16) }}>
         <b>Maria Martins</b>
-        <span style={{ color: tone.mute }}>Sites and shops</span>
-        <span style={{ color: tone.mute }}>One website, three shops</span>
+        <span style={{ ...label(22), color: tone.mute, alignSelf: "center" }}>Sites and shops</span>
+        <span style={{ ...label(22), color: tone.mute, alignSelf: "center" }}>One website, three shops</span>
         <b style={{ textAlign: "right", color: tone.accent }}>/</b>
       </div>
       <div style={{ ...at(col(0), HEAD_RULE, span(12)), height: 1, background: tone.text, transformOrigin: "left", transform: `scaleX(${t(0, 22)})` }} />

@@ -176,13 +176,24 @@ I'm happy with, but we messed with the design style and we need to fine tune it"
 eleven grounds; rules the page's three rules for lines forbid; small text unreadable in the player)
 and that the page's argument is missing from the film (the line from an email to an invoice, Email
 Ops, Grok Bot); the ending says "The source is public" and runs jet, then mark, where Fig. 04 runs
-lockup, then jet. Nothing is rendered until Maria answers, through the content thread: (1) the
-film takes the page's faces (A, recommended) or keeps Archivo on the page's colours and lines (B);
-(2) the opening becomes the line of Fig. 02 with a moving plate per system, the Apps opener folded
-into it, or the Apps opener stays; (3) 1 min 58 s with ten projects (a new Email Ops chapter of
-four bars) or hold 1 min 48 s. In every answer: an Email Ops chapter on invented names with the
-page's figures, the ending as lockup then jet with no source line, and the page's words about the
-film made true through the generator. Open for her besides:
+lockup, then jet. Nothing is rendered as a film until Maria answers, through the content thread:
+(1) the film takes the page's faces (A, recommended) or keeps Archivo on the page's colours and
+lines (B; `REMOTION_FACE=archivo` renders it); (2) the opening is the line of Fig. 02 with a moving
+plate per system and the Apps opener folded into it, or the Apps opener stays; (3) about
+1 min 53 s with ten projects, or hold 1 min 48 s; (4) the ending runs as Fig. 04 does (lockup,
+"Museu" unwritten, the mark in paint, the pull-back, then the credits), or keeps the old push-in
+with the lockup in front of it. The branch holds the recommended version of all four, built up to
+the render (stills only; `video/work/recut/` has the sheets): the page's tokens in every chapter,
+the page's three rules for lines, `OpeningLine`, `EmailOps` on invented senders with the page's
+figures, the quote engine's three figures in the Desk scene, the ending recut, the cut list in the
+page's order (47 bars), page numbers and the film's length read from `cut.json`, and a second gate
+step, `site`, that holds the page's "Ten of these projects in 1 min 53 s" to the cut. Until this
+branch lands, `main` and production carry `film-v4` and the page's old words. After her answer:
+fit what is left by eye, render, `site-media.sh` (a new poster frame: the opening is whole on
+frame 0), contact sheet old against new, review, pull request, deploy with the film. One thing
+found on the way, for her: the IMACX site's portfolio passes through the frame with its client
+names and one client's logo, as the public site shows them, and the recut's brief says no client
+names. Open for her besides:
 the hero says 39 people at the factory (counted) where she said 50 from memory; the three crafts
 carry no years because the repo has no dated source for the logo. Every figure on the page and
 the command that counted it: `video/scripts/demo/local/page-v2-facts.md` (local, git-ignored). She also

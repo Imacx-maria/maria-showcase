@@ -121,10 +121,10 @@ const Figure = ({ p, land }: { p: number; land: number }) => {
 /** The running head of a page that is not a project: the slash stands where the page number does. */
 const Head = ({ tone, opacity }: { tone: Tone; opacity: number }) => (
   <div style={{ opacity }}>
-    <div style={{ ...at(col(0), 38, span(12)), display: "grid", gridTemplateColumns: "repeat(4, 1fr)", columnGap: GUT, font: `400 19px/1 ${F.display}`, color: tone.text }}>
+    <div style={{ ...at(col(0), 38, span(12)), display: "grid", gridTemplateColumns: "repeat(4, 1fr)", columnGap: GUT, font: `400 22px/1 ${F.display}`, color: tone.text }}>
       <b>Maria Martins</b>
-      <span style={{ ...label(19), color: tone.mute, alignSelf: "center" }}>Lisbon</span>
-      <span style={{ ...label(19), color: tone.mute, alignSelf: "center" }}>The CR7 logo</span>
+      <span style={{ ...label(22), color: tone.mute, alignSelf: "center" }}>Lisbon</span>
+      <span style={{ ...label(22), color: tone.mute, alignSelf: "center" }}>The CR7 logo</span>
       <b style={{ textAlign: "right", color: tone.accent }}>/</b>
     </div>
     <div style={{ ...at(col(0), HEAD_RULE, span(12)), height: 1, background: tone.text }} />

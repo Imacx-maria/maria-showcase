@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { AppV2Film } from "../clips/AppV2";
-import { AppsIntro } from "../clips/AppsIntro";
 import { Aresta } from "../clips/Aresta";
 import { Closing } from "../clips/Closing";
 import { DeskFilm } from "../clips/DeskFilm";
+import { EmailOps } from "../clips/EmailOps";
 import { FlowParty } from "../clips/FlowParty";
 import { GirlyThings } from "../clips/GirlyThings";
 import { GirlyThingsTech } from "../clips/GirlyThingsTech";
@@ -12,7 +12,7 @@ import { GithubYearFilm } from "../clips/GithubYear";
 import { Hermes } from "../clips/Hermes";
 import { ImacxSite } from "../clips/ImacxSite";
 import { Jocril } from "../clips/Jocril";
-import { Opening } from "../clips/Opening";
+import { OpeningLine } from "../clips/OpeningLine";
 import { SitesIntro } from "../clips/SitesIntro";
 import { SnapShift } from "../clips/SnapShift";
 import { WIPE, columnWipe } from "../swiss/system";
@@ -23,8 +23,8 @@ import cut from "./cut.json";
 // written from too: scripts/score.py). A chapter leaves by a hard cut on the bar, or by the
 // column wipe, during which it keeps rendering its held last state over the next chapter.
 const BODY: Record<string, ReactNode> = {
-  Opening: <Opening />,
-  AppsIntro: <AppsIntro />,
+  OpeningLine: <OpeningLine />,
+  EmailOps: <EmailOps />,
   SitesIntro: <SitesIntro />,
   GirlyThingsTech: <GirlyThingsTech />,
   AppV2Film: <AppV2Film />,

@@ -55,7 +55,7 @@ export const at = (x: number, y: number, w?: number): CSSProperties => ({ positi
 export const Rise = ({ from, children, style }: { from: number; children: ReactNode; style?: CSSProperties }) => {
   const t = useT();
   return (
-    <div style={{ overflow: "hidden", padding: "0 48px 0.1em", margin: "0 -48px -0.1em", ...style }}>
+    <div style={{ overflow: "hidden", padding: "0 48px 0.24em", margin: "0 -48px -0.24em", ...style }}>
       <div style={{ transform: `translateY(${(1 - t(from, from + 26)) * 106}%)` }}>{children}</div>
     </div>
   );
@@ -68,10 +68,10 @@ export const RunningHead = ({ where, what, page, of, enter }: { where: string; w
   const two = (n: number) => String(n).padStart(2, "0");
   return (
     <>
-      <div style={{ ...at(col(0), 38, span(12)), display: "grid", gridTemplateColumns: "repeat(4, 1fr)", columnGap: GUT, font: `400 19px/1 ${F.display}`, opacity: enter ? t(2, 20) : 1 }}>
+      <div style={{ ...at(col(0), 38, span(12)), display: "grid", gridTemplateColumns: "repeat(4, 1fr)", columnGap: GUT, font: `400 22px/1 ${F.display}`, opacity: enter ? t(2, 20) : 1 }}>
         <b>Maria Martins</b>
-        <span style={{ ...label(19), color: tone.mute, alignSelf: "center" }}>{where}</span>
-        <span style={{ ...label(19), color: tone.mute, alignSelf: "center" }}>{what}</span>
+        <span style={{ ...label(22), color: tone.mute, alignSelf: "center" }}>{where}</span>
+        <span style={{ ...label(22), color: tone.mute, alignSelf: "center" }}>{what}</span>
         <span style={{ textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
           <b>
             {page < 10 ? "0" : ""}

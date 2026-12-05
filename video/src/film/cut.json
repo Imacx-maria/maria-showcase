@@ -1,18 +1,12 @@
 [
   {
-    "id": "Opening",
+    "id": "OpeningLine",
     "bars": 2,
     "leave": "wipe",
     "energy": 0
   },
   {
-    "id": "AppsIntro",
-    "bars": 2,
-    "leave": "cut",
-    "energy": 1
-  },
-  {
-    "id": "AppV2Film",
+    "id": "EmailOps",
     "page": 1,
     "bars": 4,
     "leave": "cut",
@@ -26,9 +20,9 @@
     "energy": 2
   },
   {
-    "id": "Hermes",
+    "id": "AppV2Film",
     "page": 3,
-    "bars": 2,
+    "bars": 4,
     "leave": "cut",
     "energy": 2
   },
@@ -74,15 +68,22 @@
     "energy": 3
   },
   {
-    "id": "SnapShift",
+    "id": "Hermes",
     "page": 8,
+    "bars": 2,
+    "leave": "cut",
+    "energy": 2
+  },
+  {
+    "id": "SnapShift",
+    "page": 9,
     "bars": 2,
     "leave": "cut",
     "energy": 3
   },
   {
     "id": "FlowParty",
-    "page": 9,
+    "page": 10,
     "bars": 3,
     "leave": "cut",
     "energy": 2
