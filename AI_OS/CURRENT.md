@@ -16,7 +16,7 @@ the public, make the repo public, publish the profile README, send the applicati
 - The film: `video/out/film-v3.mp4` (local, git-ignored). Render: `npx remotion render src/index.ts Film out/film.mp4` in `video/`
 - The page: https://maria-showcase-opal.vercel.app, Vercel project `maria-showcase`, team `maria-martins-projects`. Every deployment asks for a Vercel login (`ssoProtection: all`) until Maria opens it: Project Settings, Deployment Protection, Vercel Authentication off
 - Deploying the page: from a box where the Vercel CLI is logged in to that team. `bash video/scripts/site-media.sh out/film.mp4` builds `site/media/film.mp4` (git-ignored) and the poster; then `npx vercel deploy --prod --yes --scope maria-martins-projects` in `site/`
-- Jet: its own thread and worktree, branch `claude/jet-model`, writes only under `3d/jet/`; frames land in `3d/jet/frames/` (git-ignored), and `bash video/scripts/jet-frames.sh` turns them into the film's footage
+- Jet: model and closing shot under `3d/jet/` (`3d/jet/README.md`), built in its own thread on `claude/jet-model`; frames land in `3d/jet/frames/` (git-ignored), and `bash video/scripts/jet-frames.sh` turns them into the film's footage
 
 ## Known Working Behavior
 
@@ -48,11 +48,13 @@ the public, make the repo public, publish the profile README, send the applicati
 - Footage: every chapter has a capture script (`video/scripts/capture-*.sh`) that films the real site or app frame by frame on a virtual clock into `video/public/captures/` (git-ignored). App V2 and Desk are filmed on invented names (`video/scripts/demo/`); the real-name lists stay in the ignored `video/scripts/demo/local/`.
 - Every number on screen was counted with a command; the commands are beside the numbers in `video/src/data/apps-facts.json`, `video/src/data/girly-things-measured.json`, `video/src/clips/aresta/*.json`, `video/src/clips/imacx-site/*.json` and the header of each chapter file.
 - The logo exists as vector in `assets/logo/` (three SVGs), checked against the source PNG (`assets/logo/README.md`).
+- The jet is a scripted Blender 5.3 model with its closing shot: 270 frames, 1920x1080, 30 fps, 16-bit PNG, about 21 s a frame on the GPU (Cycles, HIP). Preview `3d/jet/shot/jet-hero-preview.mp4`, contact sheet `3d/jet/shot/jet-hero-contact-sheet.jpg`. Local and git-ignored: the frames and the photo comparison sheets `3d/jet/compare/`.
 - Stills sheet for any composition: `bash video/scripts/stills.sh <Id> <cols> <frames...>`; frames out of a render: `bash video/scripts/pull-frames.sh <video> <name> <cols> <frames...>`.
 
 ## Known Broken Or Unproven Behavior
 
 - Maria has not seen the second pass, and has not heard the score.
+- The jet shot was checked as paused frames and frame-to-frame differences; nobody has watched it playing on its own.
 - The score was written and levelled by measurement only (loudness, band balance); no ear has judged it.
 - The page is not public and the repo is private, so the "Source" links on the page and in the end card do not open for a stranger yet.
 - Before the repo goes public: GitHub still serves, by its hash, an unreferenced commit of the task branch that held a private-network address and an ssh user name in a capture script (the branch was squashed and force-pushed; no branch or tag points at it). The history of `main` also holds a workstation name and one path on another machine in two docs. Neither is a credential. Maria decides between two routes, and the repo stays private until the route she chose is finished and checked:
@@ -91,6 +93,12 @@ score above 7 is a Developer Award.
 Jet: Bombardier Global Express XRS, LX-GOL. Livery "Carboneum" by Happy Design, painted figure
 included. The logo sits port side, forward of the door: black stencil letters, gold stroke on the
 7, no "MUSEU". The reference photos (`refs/jet/`, local only) are never published.
+Measured on the door close-up for the model: cap height 0.248 m, 71 mm ahead of the door
+outline, pinstripe pitch 0.13 m. The port-side photo of October 2026 shows the logo about
+0.26 m higher and smaller; the model follows the close-up and the three-quarter photo. The
+painted figure is a plain dark shape with no number (Maria, 2026-12-05: it stays, it is the
+real livery and sets up the ending): outline `_figure_outline()` in `3d/jet/jetlib/decals.py`,
+object `figure`. It is on screen, small, until the camera passes it at about 6 s.
 
 ## Next Safe Action
 

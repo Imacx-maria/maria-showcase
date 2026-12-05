@@ -38,3 +38,8 @@ __pycache__/
 /video/public/audio/
 # The page's copy of the film is built from a render (video/scripts/site-media.sh) and deployed, not committed
 /site/media/film.mp4
+# Jet comparison sheets contain third-party reference photos: local only
+/3d/jet/compare/
+# Jet frame sequences and scratch renders
+/3d/jet/frames/
+/3d/jet/work/
