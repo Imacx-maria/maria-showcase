@@ -25,7 +25,7 @@ compare. The film, the score and `cut.json` are untouched until she is satisfied
 - Repo: GitHub `Imacx-maria/maria-showcase`, private until launch
 - The film: `video/out/film-v4.mp4` (local, git-ignored): the second pass with the jet's corrected frames (main gear fixed, painted figure kept). The page is deployed from it. Render: `npx remotion render src/index.ts Film out/film.mp4` in `video/`
 - The page: https://maria-showcase-opal.vercel.app, Vercel project `maria-showcase`, team `maria-martins-projects`. Every deployment asks for a Vercel login (`ssoProtection: all`) until Maria opens it: Project Settings, Deployment Protection, Vercel Authentication off
-- Page V2, preview only: https://maria-showcase-ib27wsavd-maria-martins-projects.vercel.app (behind the same Vercel login). Made with `npx vercel deploy --yes` (no `--prod`) from a copy of `site/` on the branch. A new preview gets a new address
+- Page V2, preview only: https://maria-showcase-9d78e5agp-maria-martins-projects.vercel.app (behind the same Vercel login). Made with `npx vercel deploy --yes` (no `--prod`) from a copy of `site/` on the branch. A new preview gets a new address
 - Deploying the page: from a box where the Vercel CLI is logged in to that team. `bash video/scripts/site-media.sh out/film.mp4` builds `site/media/film.mp4` (git-ignored) and the poster; then `npx vercel deploy --prod --yes --scope maria-martins-projects` in `site/`
 - Jet: model and closing shot under `3d/jet/` (`3d/jet/README.md`), built in its own thread on `claude/jet-model`; frames land in `3d/jet/frames/` (git-ignored), and `bash video/scripts/jet-frames.sh` turns them into the film's footage
 
