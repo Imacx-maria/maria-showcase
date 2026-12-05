@@ -55,6 +55,7 @@ the public, make the repo public, publish the profile README, send the applicati
 - Maria has not seen the second pass, and has not heard the score.
 - The score was written and levelled by measurement only (loudness, band balance); no ear has judged it.
 - The page is not public and the repo is private, so the "Source" links on the page and in the end card do not open for a stranger yet.
+- Before the repo goes public: GitHub still serves, by its hash, an unreferenced commit of the task branch that held a private-network address and an ssh user name in a capture script (the branch was squashed and force-pushed; no branch or tag points at it). The history of `main` also holds a workstation name and one path on another machine in two docs. Neither is a credential. The clean way to launch is to recreate the repository from the final tree (one commit) under the same name; the other is to ask GitHub Support to purge the unreferenced commit. Maria decides.
 - Flow Party's own domain now serves an unrelated gambling page: never link or film it. The footage is the Internet Archive copy of 26 February 2024, and the take stops before the speakers' photos.
 - Girly Things: the first page's footage shows the brand's own photo of a woman holding a planner (what the live site shows; Maria's call). On the measured page, mobile LCP (2.96 s) is past Lighthouse's 2.5 s limit and is left off the chart; the hero image is the element.
 - Jocril: the shop's own listing says "3 referências" while its sitemap has 346 product pages; the film says "346 product pages". Maria confirms the number.
@@ -92,6 +93,6 @@ included. The logo sits port side, forward of the door: black stencil letters, g
 ## Next Safe Action
 
 Maria watches `video/out/film-v3.mp4` and opens the page (logged in to Vercel), then says what to
-change. Launch, in order, when she is happy: Vercel Authentication off; repo public
+change. Launch, in order, when she is happy: the history decision above; Vercel Authentication off; repo public
 (`gh repo edit Imacx-maria/maria-showcase --visibility public --accept-visibility-change-consequences`);
 profile README (`profile/README.md` goes into a public repo named `Imacx-maria`); send the form.
