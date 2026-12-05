@@ -53,12 +53,14 @@ def main():
         bpy.ops.wm.save_as_mainfile(filepath=str(HERE / "work" / "hero.blend"), compress=True)
     for frame in frames:
         path = out / f"jet_{frame:04d}.png"
-        if path.exists() and path.stat().st_size > 0:
+        if path.exists():
             continue
         t0 = time.time()
         scene.frame_set(frame)
-        scene.render.filepath = str(path)
+        part = out / f"part_{frame:04d}.png"
+        scene.render.filepath = str(part)
         bpy.ops.render.render(write_still=True)
+        part.replace(path)                 # a frame takes its name only once it is whole
         print(f"FRAME {frame} {time.time() - t0:.1f}s {path}", flush=True)
 
 

@@ -38,10 +38,9 @@ Frames are 16-bit PNG, 1920x1080, 270 of them at 30 fps, in `3d/jet/frames/` (gi
 ## Checking against the photos
 
 The reference photos are third-party and stay out of the repository (`refs/jet/` in the main
-checkout). `tools/check.sh <camera> <photo> <tag> [crop]` rebuilds the model with the figure,
-renders it from the matched camera and writes an overlay into `3d/jet/compare/`, which is
-git-ignored because those sheets contain the photos. The photo tools refuse any other output
-folder.
+checkout). `tools/check.sh <camera> <photo> <tag> [crop]` rebuilds the model, renders it
+from the matched camera and writes an overlay into `3d/jet/compare/`, which is git-ignored
+because those sheets contain the photos. The photo tools refuse any other output folder.
 
 ## Measured, assumed
 
@@ -59,6 +58,5 @@ folder.
   lower. They run faintly to the tailcone.
 - Starboard side: 14 windows, mirrored glazing, no hatch. Not checked against a photo.
 - Registration typeface: Bahnschrift, as a stand-in for a face that could not be identified.
-- The figure aft of the door is in the livery and not in the film: `VISION.md` rules out a
-  likeness. `build.py -- --figure` paints it, as a plain dark figure with no number, into a
-  separate file (`work/jet-figure.blend`) that only the photo checks use.
+- The figure aft of the door is the painted one, arms out, as a plain dark shape with no
+  number: the outline is `_figure_outline()` in `jetlib/decals.py`, the object `figure`.
