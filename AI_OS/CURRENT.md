@@ -56,6 +56,11 @@ she asked for on 2026-12-05 and her notes on it of the same day.
 - "we should move the video right below the hero because people like to watch videos more than see
   text": the film's player sits between the hero and the three crafts, as Fig. 01; the line is
   Fig. 02, the year Fig. 03.
+- "we have excessive horizontal lines across our design ... we must reduce the horizontal lines and
+  make it coherent": three rules for lines, written at the top of `site/styles.css`. Ink is the
+  page's frame (topbar, the rule under each section's head, the footer's rule) and drawings; a
+  hairline falls between the rows of a list and nowhere else; columns, plates, captions and bars
+  carry no line. 83 lines became 55, ink 41 became 12.
 
 What changed from her recipes, and why, is in the branch's commit messages.
 
