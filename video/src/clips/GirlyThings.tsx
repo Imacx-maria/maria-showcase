@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
+import { PAGES, pageOf } from "../film/pages";
 import { GUT, Ground, HEAD_RULE, Rise, RunningHead, SheetRow, ToneProvider, at, clamp, col, fig, inOut, span, useT, useTone, type Tone, TIGHT } from "../swiss/system";
 import { F, PAPER } from "../theme";
 
@@ -141,7 +142,7 @@ export const GirlyThings = () => {
           <SheetRow from={SHEET + 24} item="Period" value="19 Sep to 30 Nov 2026" labelWidth={span(1) + GUT} />
         </div>
 
-        <RunningHead where="girly-things.com" what="Online shop, 2026" page={6} of={9} enter />
+        <RunningHead where="girly-things.com" what="Online shop, 2026" page={pageOf("GirlyThings")} of={PAGES} enter />
       </Ground>
     </ToneProvider>
   );

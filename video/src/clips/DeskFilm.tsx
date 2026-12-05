@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
+import { PAGES, pageOf } from "../film/pages";
 import { COL, GUT, Ground, HEAD_RULE, M, Rise, RunningHead, ToneProvider, at, clamp, col, fig, inOut, outExpo, span, useT, type Tone, TIGHT } from "../swiss/system";
 import { F, PAPER } from "../theme";
 
@@ -128,7 +129,7 @@ export const DeskFilm = () => {
         <Screen />
         {/* the cut between the screen and the keys */}
         <div style={{ ...at(col(0), AXIS, span(12)), height: 1, background: TONE.text, transformOrigin: "left", transform: `scaleX(${t(2, 30)})` }} />
-        <RunningHead where="IMACX Desk" what={frame < typeAt(0) ? "Desktop app, 2026" : now.what} page={2} of={9} enter />
+        <RunningHead where="IMACX Desk" what={frame < typeAt(0) ? "Desktop app, 2026" : now.what} page={pageOf("DeskFilm")} of={PAGES} enter />
 
         <Letters />
 

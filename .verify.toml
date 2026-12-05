@@ -5,4 +5,10 @@
 name = "lint"
 run = "qlty check --no-fix --upstream {base}"
 
+# The page's generated blocks and typed figures (the year, the scheme, the film's length and
+# its count of projects) must agree with their sources.
+[[step]]
+name = "site"
+run = "node video/scripts/site-system.mjs --check"
+
 # No tests found yet. Add a `tests` step when this project has them.

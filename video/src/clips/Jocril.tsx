@@ -1,5 +1,6 @@
 import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
+import { PAGES, pageOf } from "../film/pages";
 import { COL, GUT, Ground, HEAD_RULE, Rise, RunningHead, SheetRow, ToneProvider, at, clamp, col, fig, inOut, outExpo, span, useT, useTone, type Tone, TIGHT } from "../swiss/system";
 import { F, INKED } from "../theme";
 
@@ -198,7 +199,7 @@ export const Jocril = () => {
   return (
     <ToneProvider value={TONE}>
       <Ground>
-        <RunningHead where="loja.jocril.pt" what={frame < T.sheet ? "Online shop" : frame < T.page ? "Catalogue" : frame < T.cart ? "Product" : "Checkout"} page={5} of={9} enter />
+        <RunningHead where="loja.jocril.pt" what={frame < T.sheet ? "Online shop" : frame < T.page ? "Catalogue" : frame < T.cart ? "Product" : "Checkout"} page={pageOf("Jocril")} of={PAGES} enter />
 
         {/* what this is: the first two rows of the right half */}
         <Rise from={0} style={at(col(6) - 8, TOP - 0.045 * 190)}>

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
+import { PAGES, pageOf } from "../film/pages";
 import { GUT, Ground, Rise, RunningHead, ToneProvider, at, clamp, col, fig, outExpo, span, useT, type Tone } from "../swiss/system";
 import { F, INKED } from "../theme";
 
@@ -55,7 +56,7 @@ export const EmailOps = () => {
   return (
     <ToneProvider value={TONE}>
       <Ground>
-        <RunningHead where="Email Ops" what="Agent system, 2026" page={1} of={10} enter />
+        <RunningHead where="Email Ops" what="Agent system, 2026" page={pageOf("EmailOps")} of={PAGES} enter />
         <Rise from={2} style={at(col(0), 108)}>
           <div style={head}>
             Email Ops<span style={{ color: TONE.accent }}>/</span> it proposes, I decide

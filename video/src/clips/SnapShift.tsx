@@ -1,5 +1,6 @@
 import { Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
+import { PAGES, pageOf } from "../film/pages";
 import { Ground, HEAD_RULE, Rise, RunningHead, SheetRow, ToneProvider, at, clamp, col, fig, span, useT, type Tone, TIGHT } from "../swiss/system";
 import { F, H, INKED, W } from "../theme";
 import telemetry from "./snapshift/telemetry.json";
@@ -140,7 +141,7 @@ export const SnapShift = () => (
       <Play />
       <Title />
       <Telemetry />
-      <RunningHead where="snapshift-ecru.vercel.app" what="Browser game, 2026" page={8} of={9} enter />
+      <RunningHead where="snapshift-ecru.vercel.app" what="Browser game, 2026" page={pageOf("SnapShift")} of={PAGES} enter />
     </Ground>
   </ToneProvider>
 );

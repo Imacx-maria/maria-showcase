@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
+import { PAGES, pageOf } from "../film/pages";
 import { GUT, Ground, HEAD_RULE, Rise, RunningHead, SheetRow, ToneProvider, at, clamp, col, inOut, outExpo, span, useT, type Tone, TIGHT } from "../swiss/system";
 import { F, H, INKED } from "../theme";
 
@@ -96,7 +97,7 @@ export const Hermes = () => {
   return (
     <ToneProvider value={TONE}>
       <Ground>
-        <RunningHead where="Hermes" what="Android messenger, 2026" page={3} of={9} enter />
+        <RunningHead where="Hermes" what="Android messenger, 2026" page={pageOf("Hermes")} of={PAGES} enter />
 
         {/* the plate: roster first, then one conversation, stepped through on the beat */}
         <div style={{ position: "absolute", left: PLATE.x, top: PLATE.y, width: PLATE.w, height: VIEW, overflow: "hidden", clipPath: `inset(0 0 ${(1 - open) * 100}% 0)` }}>

@@ -4,6 +4,7 @@
 //   video/src/data/github-2026.json    -> the block between the year-chart markers in site/index.html
 //   video/scripts/site-scheme.mjs      -> the block between the scheme markers (Email Ops, drawn wide and narrow)
 //   assets/logo/cr7-museu-lockup.svg   -> the block between the lockup markers (Fig. 04)
+//   video/src/film/cut.json            -> the film's length and its count of projects, as typed in the page (checked, not written)
 // It checks first and writes nothing if the figures typed in the page disagree with their sources,
 // or if a pair of markers does not bound its block and only its block.
 import { readFileSync, writeFileSync } from "node:fs";
@@ -102,7 +103,12 @@ for (const block of blocks) {
 
 // ---- the figures typed in the page must be the data's
 const [asOfYear, asOfMonth, asOfDay] = year.asOf.split("-").map(Number);
-const facts = { total: fmt(total), active: String(active), streak: String(longest), days: String(days), asof: `${asOfDay} ${MONTHS[asOfMonth - 1]} ${asOfYear}`, ...schemeFacts };
+// the film: its length is its bars (72 frames a bar at 30 a second: video/src/film/beats.ts, video/src/theme.ts) and its projects are the pages its running heads count to
+const cut = JSON.parse(read("video/src/film/cut.json"));
+const filmSeconds = Math.round((cut.reduce((sum, part) => sum + part.bars, 0) * 72) / 30);
+const NUMBER = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+const film = { "film-length": `${Math.floor(filmSeconds / 60)} min ${filmSeconds % 60} s`, "film-projects": NUMBER[Math.max(...cut.map((part) => part.page ?? 0))] };
+const facts = { total: fmt(total), active: String(active), streak: String(longest), days: String(days), asof: `${asOfDay} ${MONTHS[asOfMonth - 1]} ${asOfYear}`, ...schemeFacts, ...film };
 for (const [name, value] of Object.entries(facts)) {
   const found = [...page.matchAll(new RegExp(`data-fact="${name}">([^<]*)<`, "g"))];
   if (!found.length || found.some((match) => match[1] !== value)) problems.push(`${name} should read ${value}`);
@@ -112,6 +118,18 @@ if (page.includes('data-fact="running"') && running !== longest) problems.push(`
 if (problems.length) {
   console.error(`site/index.html disagrees with its sources, nothing was written: ${problems.join("; ")}`);
   process.exit(1);
+}
+// --check, for the gate (.verify.toml): write nothing, and fail if a run would change the page or its tokens
+if (process.argv.includes("--check")) {
+  const lf = (text) => text.replaceAll("\r\n", "\n");
+  const next = blocks.reduce((text, block) => `${text.slice(0, text.indexOf(block.begin) + block.begin.length)}\n      ${block.html}\n      ${text.slice(text.indexOf(block.end))}`, page);
+  const stale = [lf(next) !== lf(page) && "site/index.html", lf(read("site/tokens.css")) !== lf(css) && "site/tokens.css"].filter(Boolean);
+  if (stale.length) {
+    console.error(`${stale.join(" and ")} would change: run node video/scripts/site-system.mjs`);
+    process.exit(1);
+  }
+  console.log(`site: generated blocks and typed figures agree with their sources (film: ${film["film-length"]}, ${film["film-projects"].toLowerCase()} projects)`);
+  process.exit(0);
 }
 write("site/tokens.css", css);
 for (const block of blocks) page = `${page.slice(0, page.indexOf(block.begin) + block.begin.length)}\n      ${block.html}\n      ${page.slice(page.indexOf(block.end))}`;

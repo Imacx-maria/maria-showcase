@@ -1,5 +1,6 @@
 import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
+import { PAGES, pageOf } from "../film/pages";
 import { COL, GUT, Ground, HEAD_RULE, M, Rise, RunningHead, SheetRow, ToneProvider, at, clamp, col, fig, inOut, span, useT, type Tone, TIGHT } from "../swiss/system";
 import { F, H, PAPER, W } from "../theme";
 import git from "./aresta/commits.json";
@@ -108,7 +109,7 @@ export const Aresta = () => {
   return (
     <ToneProvider value={TONE}>
       <Ground>
-        <RunningHead where="aresta-online.vercel.app" what={`Online store, ${YEAR}`} page={7} of={9} enter />
+        <RunningHead where="aresta-online.vercel.app" what={`Online store, ${YEAR}`} page={pageOf("Aresta")} of={PAGES} enter />
 
         {/* what it is: the left half of the band */}
         <Rise from={2} style={at(col(0) - 3, 96)}>

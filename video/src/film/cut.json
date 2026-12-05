@@ -13,18 +13,21 @@
   },
   {
     "id": "AppV2Film",
+    "page": 1,
     "bars": 4,
     "leave": "cut",
     "energy": 2
   },
   {
     "id": "DeskFilm",
+    "page": 2,
     "bars": 2,
     "leave": "cut",
     "energy": 2
   },
   {
     "id": "Hermes",
+    "page": 3,
     "bars": 2,
     "leave": "cut",
     "energy": 2
@@ -37,42 +40,49 @@
   },
   {
     "id": "ImacxSite",
+    "page": 4,
     "bars": 4,
     "leave": "cut",
     "energy": 3
   },
   {
     "id": "Jocril",
+    "page": 5,
     "bars": 3,
     "leave": "cut",
     "energy": 2
   },
   {
     "id": "GirlyThings",
+    "page": 6,
     "bars": 3,
     "leave": "cut",
     "energy": 3
   },
   {
     "id": "GirlyThingsTech",
+    "page": 6,
     "bars": 2,
     "leave": "cut",
     "energy": 2
   },
   {
     "id": "Aresta",
+    "page": 7,
     "bars": 3,
     "leave": "cut",
     "energy": 3
   },
   {
     "id": "SnapShift",
+    "page": 8,
     "bars": 2,
     "leave": "cut",
     "energy": 3
   },
   {
     "id": "FlowParty",
+    "page": 9,
     "bars": 3,
     "leave": "cut",
     "energy": 2

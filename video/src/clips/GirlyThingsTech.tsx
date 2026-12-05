@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import measured from "../data/girly-things-measured.json";
 import { BAR, BEAT } from "../film/beats";
+import { PAGES, pageOf } from "../film/pages";
 import { GUT, Ground, Rise, RunningHead, SheetRow, ToneProvider, at, col, fig, inOut, span, useT, type Tone, TIGHT } from "../swiss/system";
 import { F, PAPER } from "../theme";
 
@@ -173,7 +174,7 @@ export const GirlyThingsTech = () => {
           <span>SEO: the {seo.pages} pages of sitemap.xml, as the server sends them</span>
         </div>
 
-        <RunningHead where="girly-things.com" what="Measured" page={6} of={9} />
+        <RunningHead where="girly-things.com" what="Measured" page={pageOf("GirlyThingsTech")} of={PAGES} />
       </Ground>
     </ToneProvider>
   );

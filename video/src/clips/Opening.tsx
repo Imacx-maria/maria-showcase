@@ -1,5 +1,6 @@
 import { interpolate, useCurrentFrame } from "remotion";
 import { BAR } from "../film/beats";
+import { PAGES } from "../film/pages";
 import { Ground, HEAD_RULE, M, Rise, RunningHead, ToneProvider, at, clamp, col, fig, inOut, span, useT, type Tone, TIGHT } from "../swiss/system";
 import { F, H, PAPER, W } from "../theme";
 
@@ -46,7 +47,7 @@ export const Opening = () => {
           })}
           <line x1={col(0)} y1={AXIS} x2={col(0) + span(12) * t(44, 74)} y2={AXIS} stroke={TONE.text} strokeWidth={1} />
         </svg>
-        <RunningHead where="Lisbon" what="Selected work, 2026" page={0} of={9} enter />
+        <RunningHead where="Lisbon" what="Selected work, 2026" page={0} of={PAGES} enter />
 
         <Rise from={14} style={at(col(0) - INSET, TOP)}>
           <div style={fig(NAME, TRACK)}>Maria</div>

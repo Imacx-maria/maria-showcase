@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
+import { PAGES, pageOf as pageNumber } from "../film/pages";
 import { COL, Ground, HEAD_RULE, RunningHead, ToneProvider, at, clamp, col, fig, inOut, span, useT, type Tone, TIGHT } from "../swiss/system";
 import { F, H, PAPER, W } from "../theme";
 import car from "./imacx-site/car.json";
@@ -244,7 +245,7 @@ export const ImacxSite = () => {
           );
         })}
 
-        <RunningHead where="www.imacx.pt" what="Website, 2026" page={4} of={9} enter />
+        <RunningHead where="www.imacx.pt" what="Website, 2026" page={pageNumber("ImacxSite")} of={PAGES} enter />
       </Ground>
     </ToneProvider>
   );

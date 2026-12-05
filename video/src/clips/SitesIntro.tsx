@@ -1,5 +1,6 @@
 import { interpolate, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
+import { pageOf } from "../film/pages";
 import { GUT, HEAD_RULE, ToneProvider, at, clamp, col, fig, inOut, outExpo, span, useT, type Tone, TIGHT } from "../swiss/system";
 import { F, H, INKED, PAPER, W } from "../theme";
 
@@ -11,12 +12,12 @@ import { F, H, INKED, PAPER, W } from "../theme";
 // Stacks: each repository's manifest, as listed in AI_OS/CURRENT.md.
 export const SITES_INTRO_FRAMES = 1 * BAR;
 
-type Site = { no: string; name: string; kind: string; tone: Tone; stack: [string, string, string] };
+type Site = { id: string; name: string; kind: string; tone: Tone; stack: [string, string, string] };
 const SITES: Site[] = [
-  { no: "04", name: "IMACX", kind: "Website", tone: PAPER, stack: ["HTML, CSS", "GSAP ScrollTrigger", "Lenis"] },
-  { no: "05", name: "Jocril", kind: "Online shop", tone: INKED, stack: ["Next.js 16", "Payload CMS 3", "Postgres"] },
-  { no: "06", name: "Girly Things", kind: "Online shop", tone: PAPER, stack: ["Next.js 16", "Payload CMS 3", "Postgres"] },
-  { no: "07", name: "Aresta", kind: "Online store", tone: INKED, stack: ["Next.js 16", "Payload CMS 4", "Supabase Postgres"] },
+  { id: "ImacxSite", name: "IMACX", kind: "Website", tone: PAPER, stack: ["HTML, CSS", "GSAP ScrollTrigger", "Lenis"] },
+  { id: "Jocril", name: "Jocril", kind: "Online shop", tone: INKED, stack: ["Next.js 16", "Payload CMS 3", "Postgres"] },
+  { id: "GirlyThings", name: "Girly Things", kind: "Online shop", tone: PAPER, stack: ["Next.js 16", "Payload CMS 3", "Postgres"] },
+  { id: "Aresta", name: "Aresta", kind: "Online store", tone: INKED, stack: ["Next.js 16", "Payload CMS 4", "Supabase Postgres"] },
 ];
 
 // ---- geometry: four columns of three, each running off the bottom
@@ -43,7 +44,7 @@ const Column = ({ site, i }: { site: Site; i: number }) => {
 
         {/* the chapter's page number, rising out of the baseline all four stand on */}
         <div style={{ ...at(x - FIGURE * 0.045, BASE - TOP - FIGURE * 0.744), height: FIGURE * 0.744 + 6, width: span(3) + 40, overflow: "hidden" }}>
-          <div style={{ ...fig(FIGURE), transform: `translateY(${(1 - t(start + 1, start + 17, outExpo)) * FIGURE * 0.78}px)` }}>{site.no}</div>
+          <div style={{ ...fig(FIGURE), transform: `translateY(${(1 - t(start + 1, start + 17, outExpo)) * FIGURE * 0.78}px)` }}>{String(pageOf(site.id)).padStart(2, "0")}</div>
         </div>
         <div style={{ ...at(x, BASE - TOP + 34), font: `700 58px/1 ${F.display}`, letterSpacing: TIGHT, whiteSpace: "nowrap", opacity: text, transform: `translateY(${(1 - text) * 10}px)` }}>
           {site.name}
@@ -89,7 +90,7 @@ export const SitesIntro = () => {
   return (
     <div style={{ position: "absolute", inset: 0, background: page.bg, fontFamily: F.display, overflow: "hidden" }}>
       {SITES.map((site, i) => (
-        <Column key={site.no} site={site} i={i} />
+        <Column key={site.id} site={site} i={i} />
       ))}
       <Head tone={page} />
     </div>

@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BAR, BEAT } from "../film/beats";
+import { PAGES, pageOf } from "../film/pages";
 import { COL, Ground, HEAD_RULE, Rise, RunningHead, ToneProvider, WIPE, at, clamp, col, columnWipe, fig, inOut, span, useT, useTone, type Tone, TIGHT } from "../swiss/system";
 import { F, H, INKED, W } from "../theme";
 
@@ -223,7 +224,7 @@ export const FlowParty = () => {
           </AbsoluteFill>
         ) : null}
         <div style={{ position: "absolute", left: 0, top: 0, width: W, height: HEAD_RULE, background: TONE.bg }} />
-        <RunningHead where="awwwards.com/sites/flow-party" what={frame < TURN + 6 ? "Webflow site, 2024" : "Judged on its code"} page={9} of={9} enter />
+        <RunningHead where="awwwards.com/sites/flow-party" what={frame < TURN + 6 ? "Webflow site, 2024" : "Judged on its code"} page={pageOf("FlowParty")} of={PAGES} enter />
       </Ground>
     </ToneProvider>
   );
