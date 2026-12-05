@@ -77,8 +77,10 @@ port side, forward of the door: black stencil letters, gold stroke on the 7, no 
 Measured on the door close-up for the model: cap height 0.248 m, 71 mm ahead of the door
 outline, pinstripe pitch 0.13 m. The port-side photo of October 2026 shows the mark about
 0.26 m higher and smaller; the model follows the close-up and photo 09. The figure aft of
-the door is in the model as a plain dark figure with no number; it is on screen, small, until
-the camera passes it at about 6 s, and out of frame for the last 3 s.
+the door is in the model as a plain dark figure with no number, and stays (Maria, 2026-12-05:
+it is the real livery and sets up the ending). Its outline is `_figure_outline()` in
+`3d/jet/jetlib/decals.py`, object `figure`. It is on screen, small, until the camera passes it
+at about 6 s, and out of frame for the last 3 s.
 
 ## Next Safe Action
 
@@ -86,5 +88,4 @@ Maria judges GitHub year v3 (`video/out/github-year-v3.mp4`). Then carry the Swi
 12-column grid, the running head, big figures, rules, one accent) to the project chapters: App V2
 and IMACX Desk on demo data, the IMACX site, Girly Things, Aresta Online (Maria: can be shown).
 Whether the book survives as separators inside a Swiss film is Maria's call. The jet: Maria
-watches `3d/jet/shot/jet-hero-preview.mp4` and decides whether the figure aft of the door stays
-in frame.
+watches `3d/jet/shot/jet-hero-preview.mp4`.
