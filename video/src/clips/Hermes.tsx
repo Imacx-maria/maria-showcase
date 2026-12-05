@@ -11,7 +11,7 @@ import flow from "./hermes/flow.json";
 // bots, one conversation and its approval (the preview, the run, the receipt), the groups, one
 // room, the menu, the cron jobs. Every change of screen follows a tap, drawn where it landed.
 // On the left, what the app is and its facts; on the right, the six things the flow shows, each
-// arriving with its screen.
+// arriving with the screen it is said over.
 //
 // Footage: the built app on an emulator, on its built-in sample data, photographed step by step
 // by scripts/capture-hermes.sh; hermes/flow.json says where each tap landed. The app has no
@@ -35,7 +35,10 @@ const ARRIVES = [0, 2 * BEAT, 5 * BEAT, 6 * BEAT, 8 * BEAT, 9 * BEAT, 10 * BEAT,
 const TAP = 8; // a tap is drawn for this many frames before its screen arrives
 const STEPS = flow.steps.map((step, i) => ({ ...step, at: ARRIVES[i] }));
 
-// ---- what the flow shows, said beside it; each arrives with the screen that shows it
+// ---- what the flow shows, said beside it. Each arrives with a screen, by its place in the flow:
+// the first four with the screen that shows them; Rooms with the list of rooms, a beat before one
+// is opened; Cron with the menu its entry is tapped in, a beat before the jobs, which are the
+// scene's last two beats and too short to read a new line over
 const SAID: { word: string; line: string; step: number }[] = [
   { word: "Roster", line: "Ten bots, each with its own face", step: 0 },
   { word: "Preview", line: "Every action previews first, then asks", step: 1 },
@@ -100,7 +103,7 @@ export const Hermes = () => {
           <SheetRow from={2 * BAR} item="Built" value={`${Math.round(COMMITS * t(2 * BAR, 2 * BAR + 26, outExpo))} commits, ${TESTS} unit tests`} labelWidth={span(1) + GUT} hot />
         </div>
 
-        {/* right: what the flow shows, each line arriving with its screen */}
+        {/* right: what the flow shows, each line arriving with the screen SAID gives it */}
         {SAID.map((s, i) => {
           const from = Math.max(6, STEPS[s.step].at);
           const lit = i === said;

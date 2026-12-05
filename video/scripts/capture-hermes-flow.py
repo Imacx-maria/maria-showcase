@@ -41,11 +41,11 @@ def demo(arguments):
 
 
 def centre_of(text):
-    """Where the app draws `text`: the centre of the first node that carries exactly it."""
+    """Where the app draws `text`: the centre of the app's first node that carries exactly it."""
     adb("shell uiautomator dump /sdcard/hermes-flow.xml")
     tree = ET.fromstring(remote("adb shell cat /sdcard/hermes-flow.xml"))
     for node in tree.iter("node"):
-        if node.get("text") == text:
+        if node.get("package") == PACKAGE and node.get("text") == text:
             x0, y0, x1, y1 = map(int, re.findall(r"\d+", node.get("bounds")))
             return (x0 + x1) // 2, (y0 + y1) // 2
     raise SystemExit(f'the screen does not show "{text}"')
@@ -77,25 +77,34 @@ def step(name, tap=None, wait=2.5, at_once=False):
     steps.append(entry)
 
 
+def give_back():
+    """Leave the device as it was found. Each command on its own: one that fails must not keep the rest from running."""
+    for command in (f"shell am force-stop {PACKAGE}", "shell am broadcast -a com.android.systemui.demo -e command exit", "shell wm density reset", "shell wm size reset"):
+        try:
+            adb(command)
+        except subprocess.CalledProcessError as error:
+            print(f"left as it is: adb {command} ({error})", file=sys.stderr)
+
+
 out.mkdir(parents=True, exist_ok=True)
 remote(f"adb install -r -g '{apk}'")
-adb(f"shell wm size {SIZE[0]}x{SIZE[1]}")
-adb(f"shell wm density {DENSITY}")
-time.sleep(3)
-# a quiet status bar: the device's own time, wifi and a full battery
-adb("shell settings put global sysui_demo_allowed 1")
-demo("-e command exit")
-demo("-e command enter")
-demo(f"-e command clock -e hhmm {adb('shell date +%H%M').strip()}")
-demo("-e command notifications -e visible false")
-demo("-e command network -e wifi show -e level 4 -e mobile hide -e satellite hide")
-demo("-e command battery -e level 100 -e plugged false")
-# a fresh install, then the app's own sample data: nothing on the network
-adb(f"shell am force-stop {PACKAGE}")
-adb(f"shell pm clear {PACKAGE}")
-adb(f"shell am start -n {ACTIVITY} --es screen sample")
-
 try:
+    adb(f"shell wm size {SIZE[0]}x{SIZE[1]}")
+    adb(f"shell wm density {DENSITY}")
+    time.sleep(3)
+    # a quiet status bar: the device's own time, wifi and a full battery
+    adb("shell settings put global sysui_demo_allowed 1")
+    demo("-e command exit")
+    demo("-e command enter")
+    demo(f"-e command clock -e hhmm {adb('shell date +%H%M').strip()}")
+    demo("-e command notifications -e visible false")
+    demo("-e command network -e wifi show -e level 4 -e mobile hide -e satellite hide")
+    demo("-e command battery -e level 100 -e plugged false")
+    # a fresh install, then the app's own sample data: nothing on the network
+    adb(f"shell am force-stop {PACKAGE}")
+    adb(f"shell pm clear {PACKAGE}")
+    adb(f"shell am start -n {ACTIVITY} --es screen sample")
+
     step("01-roster", wait=4)
     step("02-chat", tap="rune")
     step("03-running", tap="→ run", at_once=True)
@@ -107,10 +116,7 @@ try:
     step("09-menu", tap="≡", wait=1.5)
     step("10-cron", tap="cron jobs", wait=3.5)
 finally:
-    adb(f"shell am force-stop {PACKAGE}")
-    demo("-e command exit")
-    adb("shell wm density reset")
-    adb("shell wm size reset")
+    give_back()
 
 manifest = {
     "read": datetime.date.today().isoformat(),
