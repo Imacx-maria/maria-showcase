@@ -28,6 +28,14 @@ Do not read `AI_OS/HANDOFFS/`, `AI_OS/RUNS/`, `AI_OS/AUDITS/`, or
 - Durable decisions: `AI_OS/DECISIONS.md`.
 - Old attempts and handoffs: cold storage; use indexes first.
 
+## Domain Glossary
+No database. Film terms (clip, beat, lower-third, the mark, LX-GOL) are defined in `VISION.md` Vocabulary.
+
+## Build & Verification Commands
+- `python scripts/verify.py`: the project gate; run before calling work done.
+- Blender 5.3: `"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --background --python <script>`.
+- Video: [open] set when the video package lands (`video/`).
+
 ## Work Rules
 
 - Keep edits scoped to the requested owner surface.
