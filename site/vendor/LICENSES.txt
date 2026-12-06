@@ -1,0 +1,9 @@
+Vendored third-party libraries (self-hosted for zero external runtime requests and immutable caching):
+
+- GSAP 3.15.1 (gsap-3.15.1.min.js, ScrollTrigger-3.15.1.min.js, SplitText-3.15.1.min.js)
+  Source: https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/
+  License: Standard GSAP License (https://gsap.com/standard-license)
+
+- Lenis 1.2.3 (lenis-1.2.3.min.mjs)
+  Source: https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.min.mjs
+  License: MIT License (https://github.com/darkroomengineering/lenis/blob/main/LICENSE)

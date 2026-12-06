@@ -57,8 +57,9 @@ her yes on the page and told her so): the motion she asked for on 2026-12-05 and
 of the same day.
 
 - From her two recipes: Lenis 1.2.3 eases the wheel's scroll, and the hero claim and the five
-  section titles rise out of a line mask as they come into view (GSAP 3.15 SplitText and
-  ScrollTrigger, from jsDelivr). Still hers to decide: the libraries self-hosted or from jsDelivr.
+  section titles rise out of a line mask as they come into view (GSAP 3.15.1 SplitText and
+  ScrollTrigger, self-hosted under `site/vendor/` as of 2026-12-06 so the page makes zero third-party
+  requests).
 - "create some animations to make this lively": the 22 plain counts (`data-count`) climb once to
   the value printed in the page; the year's bars grow; the rule under each section title and the
   factory's line are drawn.
@@ -70,9 +71,11 @@ of the same day.
   whole aircraft; it loops while in view and has Pause. The clip is `site/media/cr7-jet.mp4`
   (575 kB, frames 270 to 30 of the jet shot, reversed; fetched when the plate comes near), its still
   `site/media/cr7-jet.jpg`; both are in the repo and must be copied to a deploy folder with the page.
-- "it doesn't need to be reduced motion": nothing on the page reads `prefers-reduced-motion` any
-  more; the motion plays for every visitor. What stays: without JavaScript, with a library blocked
-  or hanging, and on paper, every heading, number, bar and drawing is simply there.
+- Motion & reduced motion (updated 2026-12-06 on Maria's approval): normal visitors get the full
+  motion experience as before, while visitors with OS-level `prefers-reduced-motion: reduce` get
+  instant text visibility, no smooth-scroll hijacking, and paused Fig. 01/04/05 players with Play
+  controls. Without JavaScript, with a library blocked, and on paper, every heading, number, bar
+  and drawing is simply there.
 - "the chart with the email ops must really work": the scheme plays while any of its figure shows
   (it used to stop when the middle of the drawing left the window), and the words of the step being
   played stand under the drawing, held to the window's bottom edge while the drawing is taller than
@@ -141,7 +144,21 @@ What changed from her recipes, and why, is in the commit messages of pull reques
 - Maria watched `film-v5`, `film-v6` and `film-v7` and gave notes on each. `film-v8` she approved on the content thread's report of it (2026-12-05: "all approved"); whether she watched it playing is not recorded here. Whether she has heard the score is not known. The agent that built the film cannot play video or hear audio: it was checked as frame strips, so the pace of the Email Ops round (moves of ten to twelve frames) is judged by nobody yet.
 - The jet shot was checked as paused frames and frame-to-frame differences; nobody has watched it playing on its own.
 - The score was written and levelled by measurement only (loudness, band balance); no ear has judged it.
-- The system's `mute` (#7c7870) is 3.8:1 on paper, under the 4.5:1 that WCAG AA asks of small text; the page uses it only for mono metadata, as the system says. A Lighthouse accessibility audit will count it.
+- Performance, WCAG 2.2 AA accessibility, SEO, and security pass (2026-12-06, approved by Maria):
+  `site/styles.css` overrides `--mute` (`#635f58`, 5.53:1 on paper / 5.01:1 on raised plate) and
+  small-text/badge vermillion (`--accent-text: #c4270a`, 5.02:1 on paper / 4.55:1 on raised plate;
+  `--accent-on-ink: #f45d3f`) while leaving `brand/anatomy-of-less/tokens.json` untouched and keeping
+  `#e63312` on large numerals and graphics. Added skip-to-content link, ≥24 px interactive target
+  hit areas, `cursor: pointer`, label-in-name fix on the Grid button, `Maria <br>Martins` h1 spacing,
+  and WebVTT chapters/captions tracks (`site/media/film-chapters.vtt`, `film-captions.vtt`).
+  Inlined minified CSS and generated JSON-LD `@graph` (`WebSite`, `ProfilePage`, `Person`,
+  `VideoObject` with `Clip` key moments, `ItemList`) via `video/scripts/site-system.mjs`; moved
+  runtime JS to `site/app.js` and `site/motion.mjs` with cache-busting `?v=<sha8>`; optimized
+  `site/media/poster.webp` (38 KB vs 157 KB JPEG) and `cr7-jet.avif`/`webp`; added `robots.txt`,
+  `sitemap.xml`, `404.html`, crawlable SVG/PNG favicons + `apple-touch-icon.png`, and `site/vercel.json`
+  with strict SHA-256 CSP, security headers, 1-year `immutable` caching on versioned fonts/vendor/JS,
+  and revalidating cache (`max-age=3600, stale-while-revalidate=86400`) on stable `/media/*` URLs. Local proof: Lighthouse
+  13.7.0 `100 / 100 / 100 / 100` on mobile and desktop, 0 WCAG 2.2 AA contrast or target-size fails.
 - The repo went public with its history as it is, on Maria's order (2026-12-06: "make it public"; the routes offered before it were to recreate the repository from the final tree, or to ask GitHub Support for a purge). So two things are public and stay so unless she asks for one of those routes: GitHub serves, to whoever has its hash, an unreferenced commit of a task branch that held a private-network address and an ssh user name in a capture script (the branch was squashed and force-pushed; no branch or tag points at it); and the history of `main` holds a workstation name and one path on another machine in two docs. Neither is a credential. The content thread scanned the tree and the history of `main` before the change: no token, key, email or network address.
 - Review follow-up, not done, public now: eight tracked capture scripts under `video/scripts/` default to one workstation's checkout paths. They are paths, not secrets; the scripts should take the path as an argument.
 - Flow Party's own domain now serves an unrelated gambling page: never link or film it. The footage is the Internet Archive copy of 26 February 2024, and the take stops before the speakers' photos.
@@ -196,7 +213,7 @@ approved `film-v8` cut, the repo is public, the profile README is published. Rea
 with no login: the page 200, the film 200 with the bytes of `site/media/film.mp4` and 206 on a
 range request, the poster 200; the content thread ran the player in a browser with no session at
 desk and phone width (fonts loaded, it plays, seeks, loops, no page errors, no overflow).
-Still open for her, none of it in the way of the form: the libraries self-hosted or from jsDelivr;
+Still open for her, none of it in the way of the form:
 the hero says 39 people at the factory (counted) where she said 50 from memory; the three crafts
 carry no years because the repo has no dated source for the logo. Every figure on the page and
 the command that counted it: `video/scripts/demo/local/page-v2-facts.md` (local, git-ignored).

@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00.000 --> 00:04.800
+[Synthesised electronic score, no voiceover]
+Opening: One factory line from Email to Invoice across four software systems built by Maria Martins.
+
+00:04.800 --> 00:14.400
+01 · Email Ops: Animated system diagram. Unread mail enters Read, Rebuild (with App V2 state), Propose, Maria approves by number through Grok Bot, and Ticket logs, acts, and reads back. It never sends.
+
+00:14.400 --> 00:19.200
+02 · IMACX Desk: Desktop app for Windows and Linux built with Tauri 2, Rust, and SQLite. Command palette and offline quote engine.
+
+00:19.200 --> 00:28.800
+03 · IMACX App V2: Web app built with Next.js 16, React 19, TypeScript, and Supabase Postgres. 87 tables, 235 row-level-security policies, 3,663 unit tests, 149 end-to-end tests.
+
+00:28.800 --> 00:31.200
+Sites and shops: IMACX site, Jocril shop, and Girly Things.
+
+00:31.200 --> 00:40.800
+04 · IMACX site: Static HTML, GSAP, Lenis, WebGL2, and Three.js. Scrolling assembles a 102-part cardboard racing car and reveals the production matrix.
+
+00:40.800 --> 00:45.600
+05 · Jocril shop: Next.js 16, Payload CMS 3, Postgres. 346 product pages, storefront, product view, cart, and checkout.
+
+00:45.600 --> 00:52.800
+06 · Girly Things: Next.js 16, React 19, Payload 3, Postgres. Three storefront pages scrolling side by side.
+
+00:52.800 --> 00:57.600
+06 · Girly Things, measured: Lighthouse mobile 95 / 100 / 100 / 100, desktop 100 across all four categories, 52 sitemap URLs.
+
+00:57.600 --> 01:14.400
+07 · Hermes messenger: Android app in Kotlin, Jetpack Compose, and WebRTC. Five flows: bot roster, approval preview and receipt, live voice session, multi-bot room, and scheduled jobs.
+
+01:14.400 --> 01:19.200
+08 · SnapShift: Browser game built with Three.js, TypeScript, Vite, and 27 Blender models to teach Git through play.
+
+01:19.200 --> 01:26.400
+09 · Flow Party: Webflow site built in a team of six. Awwwards Site of the Day (7.72) and Developer Award (7.2).
+
+01:26.400 --> 01:38.400
+GitHub, 2026: 7,039 contributions across 184 active days, 47-day running streak.
+
+01:38.400 --> 01:55.200
+Closing: The Museu CR7 lockup transitions along the slant of the 7 to the painted mark on a Blender model of Cristiano Ronaldo's Bombardier Global Express XRS jet. End card credits Maria Martins for the logo and brand image, and closes on an original celebration pictogram.
