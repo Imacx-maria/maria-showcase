@@ -1,6 +1,6 @@
 # Current State
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 ## Active Goal
 
@@ -25,9 +25,10 @@ starts it has to grab the person. the video is fast, animations work better than
 chapter is now the page's Fig. 05, moving. The film is set in the page's faces, colours and rules for lines,
 runs in the page's order, opens on the line from an email to an invoice and ends in Fig. 04's
 order. Maria approved `film-v8` on the content thread's report of it (2026-12-05: "all approved").
-The page is deployed with it behind Vercel login. What is left is the launch, and every step
-of it is hers: open the page to the public, make the repo public, publish the profile README, send
-the application (https://grok.com/builders?apply=true: GitHub profile and "Links to your work").
+The page is public with it since 2026-12-06, on Maria's order ("make it public"): Vercel
+Authentication is off. The repo is public and the profile README is published, the same day. Left
+of the launch is one step, and it is hers: sending the application
+(https://grok.com/builders?apply=true: GitHub profile and "Links to your work").
 
 Page V2 is the page (Maria, 2026-12-05: "V2, keep the developer line, name Grok Bot"). It keeps
 the design system and changes structure and copy: one claim in the hero ("A print factory runs
@@ -93,9 +94,9 @@ What changed from her recipes, and why, is in the commit messages of pull reques
 
 ## Active Branch / Deployment / Workspace
 
-- Repo: GitHub `Imacx-maria/maria-showcase`, private until launch
+- Repo: GitHub `Imacx-maria/maria-showcase`, public since 2026-12-06 on Maria's order ("make it public"), with its history as it is. The profile README is published the same day: public repo `Imacx-maria/Imacx-maria`, one commit, its `README.md` equal to `profile/README.md` here; https://github.com/Imacx-maria shows it. A change to `profile/README.md` reaches the profile only when it is copied there
 - The film: `video/out/film-v8.mp4` (local, git-ignored): the recut to the page, with Email Ops as the page's scheme in motion. The page is deployed from it. `video/out/film-v7.mp4` (Email Ops as a table of five messages), `video/out/film-v6.mp4` (Aresta in, Hermes on four bars), `video/out/film-v5.mp4` (the first recut) and `video/out/film-v4.mp4` (the cut before it) are kept for comparison only. Render: `npx remotion render src/index.ts Film out/film-v8.mp4` in `video/`
-- The page: https://maria-showcase-opal.vercel.app, Vercel project `maria-showcase`, team `maria-martins-projects`. Every deployment asks for a Vercel login (`ssoProtection: all`) until Maria opens it: Project Settings, Deployment Protection, Vercel Authentication off
+- The page: https://maria-showcase-opal.vercel.app, Vercel project `maria-showcase`, team `maria-martins-projects`. Public since 2026-12-06 on Maria's order ("make it public"): Vercel Authentication is off (`ssoProtection: null`; it was `all`), so every address of a deployment answers without a login. Nothing else in the project's settings changed. To close it again: `npx vercel project protection enable maria-showcase --sso --scope maria-martins-projects`
 - Deploying the page: from a box where the Vercel CLI is logged in to that team. `bash video/scripts/site-media.sh out/film-v8.mp4` builds `site/media/film.mp4` (git-ignored) and the poster (the film's first frame, tracked); then `npx vercel deploy --prod --yes --scope maria-martins-projects` in `site/`
 - Jet: model and closing shot under `3d/jet/` (`3d/jet/README.md`), built in its own thread on `claude/jet-model`; frames land in `3d/jet/frames/` (git-ignored), and `bash video/scripts/jet-frames.sh` turns them into the film's footage
 
@@ -141,15 +142,14 @@ What changed from her recipes, and why, is in the commit messages of pull reques
 - The jet shot was checked as paused frames and frame-to-frame differences; nobody has watched it playing on its own.
 - The score was written and levelled by measurement only (loudness, band balance); no ear has judged it.
 - The system's `mute` (#7c7870) is 3.8:1 on paper, under the 4.5:1 that WCAG AA asks of small text; the page uses it only for mono metadata, as the system says. A Lighthouse accessibility audit will count it.
-- Before the repo goes public: GitHub still serves, by its hash, an unreferenced commit of the task branch that held a private-network address and an ssh user name in a capture script (the branch was squashed and force-pushed; no branch or tag points at it). The history of `main` also holds a workstation name and one path on another machine in two docs. Neither is a credential. Maria decides between two routes, and the repo stays private until the route she chose is finished and checked:
-  - Recreate the repository from the final tree (one commit) under the same name. This clears both. Check: `git log --oneline --all` shows one commit, and `gh api repos/Imacx-maria/maria-showcase/commits/cb71602` answers "No commit found".
-  - Ask GitHub Support to purge the unreferenced commit. A request sent is not a purge done: the same `gh api` call must answer "No commit found" first. This route leaves the workstation name and the path in the history of `main`; Maria then either accepts those two as public, in writing here, or takes the first route after all.
+- The repo went public with its history as it is, on Maria's order (2026-12-06: "make it public"; the routes offered before it were to recreate the repository from the final tree, or to ask GitHub Support for a purge). So two things are public and stay so unless she asks for one of those routes: GitHub serves, to whoever has its hash, an unreferenced commit of a task branch that held a private-network address and an ssh user name in a capture script (the branch was squashed and force-pushed; no branch or tag points at it); and the history of `main` holds a workstation name and one path on another machine in two docs. Neither is a credential. The content thread scanned the tree and the history of `main` before the change: no token, key, email or network address.
+- Review follow-up, not done, public now: eight tracked capture scripts under `video/scripts/` default to one workstation's checkout paths. They are paths, not secrets; the scripts should take the path as an argument.
 - Flow Party's own domain now serves an unrelated gambling page: never link or film it. The footage is the Internet Archive copy of 26 February 2024, and the take stops before the speakers' photos.
 - Girly Things: the first page's footage shows the brand's own photo of a woman holding a planner (what the live site shows; Maria's call). On the measured page, mobile LCP (2.96 s) is past Lighthouse's 2.5 s limit and is left off the chart; the hero image is the element.
 - Jocril: the shop's own listing says "3 referências" while its sitemap has 346 product pages; the film says "346 product pages". Maria confirms the number. The words on the two shops' pages ("Acrylic displays, made to order", the storefront's own headline; "Your print on 12,356 products" for Aresta) and their sheet rows were chosen by the agent, for her to accept or replace. So were the Hermes page's six sheet rows (Talks to, Network, Voice, Stack, Designed, Built) and the opener's head "One website, two shops". Accepted by Maria on 2026-12-05 ("all approved", on the content thread's report of `film-v8`), as they are: the Hermes page's five card titles ("Ten bots, each with its own face", "Preview first, then a yes", "Voice, measured", which is the walkthrough's, "Several bots, one room", "A prompt on a schedule") and the caption under the phone; and the film's choices in the Email Ops scheme: the line under each part's name left out (seven lines), the sentence under the head cut to "A sales desk run by agents, with a person deciding.", the colour (parts solid grey, her in paper, vermillion for what is live), the opening page's plate cut to four parts (Read, Rebuild, Propose, Ticket). With them go the page's section numbers left out, "It never sends." set large and the table of five invented senders gone. Jocril is closed (Maria, 2026-12-05: "jocril is fine").
 - Aresta is out of the film because it is not live yet (Maria, 2026-12-05); the page's Aresta lines stay. When it launches, the composition `Aresta` is the scene to put back: three bars, its pages across their whole width. Two things to know then: its homepage hero is the store's own photograph of a woman holding a tote bag, and its product page carried an unfilled placeholder in the store's text, `[[30 % do valor do artigo]]`, in six frames of the glide.
 - IMACX: the film never shows the site's portfolio, which names ten clients and shows one client's logo: `ImacxSite` leaves frames 97 to 136 of the page take out (`takeAt`) and the scroll cuts from the process to the production matrix. Maria can say "keep the portfolio". Lighthouse desktop performance is 89 from one run.
-- Vercel keeps every earlier deployment at its own address (`maria-showcase-<hash>-maria-martins-projects.vercel.app`), each serving the film of its day, and turning Vercel Authentication off opens them too. The 17 older ones (`film-v7` and every cut before it, `film-v4` among them) were deleted on 2026-12-05 on Maria's yes ("all approved"); one deployment is left, the live one, which serves `film-v8` and holds both production addresses. Every deploy after that leaves the one before it at its own address again. So, as the last thing before Vercel Authentication comes off: `npx vercel ls maria-showcase --scope maria-martins-projects`, then `npx vercel remove <deployment address> --safe` for each one no alias points at (the deployment's address, never the project's name, which would remove the project), and the list read back.
+- Vercel keeps every earlier deployment at its own address (`maria-showcase-<hash>-maria-martins-projects.vercel.app`), each serving the film of its day, and with Vercel Authentication off every one of them is public. The 17 older ones (`film-v7` and every cut before it, `film-v4` among them) were deleted on 2026-12-05 on Maria's yes ("all approved"); one deployment was left, the live one, which serves `film-v8` and holds both production addresses, and it was the only one when the page opened on 2026-12-06. Every deploy from now on leaves the one before it public at its own address. So, after each deploy: `npx vercel ls maria-showcase --scope maria-martins-projects`, then `npx vercel remove <deployment address> --safe` for each one no alias points at (the deployment's address, never the project's name, which would remove the project), and the list read back.
 - `film-v4`, the cut before this one, must not be published or deployed again: it shows that portfolio, and its App V2 footage carries real brand names in job titles and one client's email address, which the name list of the time missed (found by reading the frames with OCR on 2026-12-05). The names check that goes with any new App V2 or Desk footage: read the frames (OCR), search them for every real name in the local lists, and read the distinct lines by eye, because the list only knows the names somebody wrote into it.
 - Hermes: the app works, against Maria's own Hermes host on her private network, with live voice (Maria, 2026-12-05: "the app exists, it's worked, it works, it's connected to my Hermes and my Tailscale network, it has voice, it's fully functional"); the film says so in the present tense. Four of its five parts are the built app on its sample data. The live voice part is the scripted session of the app's design prototype, because the built app shows a session only against her realtime key and a reachable host (without a key its voice sheet, which has the same parts as the prototype's, says "connecting" for about a second and ends); the film draws the tap on the built app's own voice button, then plays the prototype's session about one and a half times as fast as the prototype does, and its caption reads "Screens: the app on its sample data; live voice from its design prototype". A take of the built app in a real session is still possible and is hers to ask for: her key in the emulator session, a microphone source, a reachable host. On screen: one of her machines by name (in one line of the conversation through the approval part, in one line of the voice transcript, and dimmed in the prototype's status bar), a sample model label ("grok-4.6") and invented companies (acme, globex, initech). The transfers and settings screens are left out because they list her machines by name. The chapter is named Hermes: Maria wrote "the hermes App = Rune App", and on 2026-12-05 approved keeping the name Hermes in the film ("all approved", on the content thread's recommendation). Desk's quote builder shows the fixture's line items and prices.
 - The page's copy of the film is not in the repository, so a Git-connected Vercel deploy would publish the page without it.
@@ -190,13 +190,15 @@ object `figure`. It is on screen, small, until the camera passes it at about 6 s
 
 ## Next Safe Action
 
-The launch, which is Maria's. Nothing is public yet. The film is approved in its `film-v8` cut
-(2026-12-05). Open for her before or with it: the libraries self-hosted or from jsDelivr;
+Sending the form, which is Maria's (https://grok.com/builders?apply=true). Everything before it
+is done, on her order of 2026-12-06 ("make it public"): the page is public with the film in its
+approved `film-v8` cut, the repo is public, the profile README is published. Read back that day
+with no login: the page 200, the film 200 with the bytes of `site/media/film.mp4` and 206 on a
+range request, the poster 200; the content thread ran the player in a browser with no session at
+desk and phone width (fonts loaded, it plays, seeks, loops, no page errors, no overflow).
+Still open for her, none of it in the way of the form: the libraries self-hosted or from jsDelivr;
 the hero says 39 people at the factory (counted) where she said 50 from memory; the three crafts
 carry no years because the repo has no dated source for the logo. Every figure on the page and
-the command that counted it: `video/scripts/demo/local/page-v2-facts.md` (local, git-ignored). Launch, in order, when she is happy, each step only after the one before it is done: the
-history decision above, carried out and checked as written there (deciding is not enough);
-the deployment list checked to hold only the live one (the older ones were deleted on
-2026-12-05; a deploy since then leaves one more, see above); Vercel Authentication off; repo public
-(`gh repo edit Imacx-maria/maria-showcase --visibility public --accept-visibility-change-consequences`);
-profile README (`profile/README.md` goes into a public repo named `Imacx-maria`); send the form.
+the command that counted it: `video/scripts/demo/local/page-v2-facts.md` (local, git-ignored).
+After any new deploy: remove the deployment it replaces (see above), because it is public at its
+own address.
