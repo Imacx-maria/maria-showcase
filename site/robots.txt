@@ -1,0 +1,6 @@
+# Maria Martins — Selected Work, 2026
+# Public personal showcase: search engines and AI assistants are welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://maria-showcase-opal.vercel.app/sitemap.xml

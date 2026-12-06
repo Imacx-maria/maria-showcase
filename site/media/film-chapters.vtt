@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00.000 --> 00:04.800
+Opening — One line, from an email to an invoice
+
+00:04.800 --> 00:14.400
+01 · Email Ops — Agent pipeline with human approval
+
+00:14.400 --> 00:19.200
+02 · IMACX Desk — Offline desktop app (Tauri 2, Rust, SQLite)
+
+00:19.200 --> 00:28.800
+03 · IMACX App V2 — Production web app (Next.js 16, React 19, Supabase)
+
+00:28.800 --> 00:31.200
+Sites and shops — Overview
+
+00:31.200 --> 00:40.800
+04 · IMACX site — 102-part WebGL2 & Three.js assembly
+
+00:40.800 --> 00:45.600
+05 · Jocril shop — 346 product pages (Next.js 16, Payload CMS)
+
+00:45.600 --> 00:52.800
+06 · Girly Things — Storefront (Next.js 16, Payload 3)
+
+00:52.800 --> 00:57.600
+06 · Girly Things, measured — Lighthouse 95 / 100 / 100 / 100
+
+00:57.600 --> 01:14.400
+07 · Hermes messenger — Android, Kotlin, Jetpack Compose, WebRTC voice
+
+01:14.400 --> 01:19.200
+08 · SnapShift — Three.js & Blender browser game
+
+01:19.200 --> 01:26.400
+09 · Flow Party — Awwwards Site of the Day & Developer Award
+
+01:26.400 --> 01:38.400
+GitHub, 2026 — 7,039 contributions across 184 active days
+
+01:38.400 --> 01:55.200
+Closing — Museu CR7 logo & Bombardier Global Express XRS model
